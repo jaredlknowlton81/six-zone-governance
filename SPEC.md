@@ -1,9 +1,9 @@
 # Six-Zone Native Dialogue & Governance Architecture
-## Locked Baseline — December 12, 2026 (Revision 2: T9 Structural Design + Research Appendix)
+## Locked Baseline — December 12, 2026 (Revision 3: T9 Cedar Prototype Sketch)
 
 **Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9.
 
-**Status:** Spec only. No implementation. This is the second published version — Revision 1 added T9 (epistemic trigger); Revision 2 adopts the Invariant Governance pattern as T9's primary design approach and adds a research appendix on epistemic monitoring prior art.
+**Status:** Spec only. No implementation. Revision 1 added T9 (epistemic trigger); Revision 2 adopted the Invariant Governance pattern as T9's primary design approach and added a research appendix; Revision 3 sketches Cedar forbid rules for the structural pattern (open question 7).
 
 ---
 
@@ -171,7 +171,7 @@ These seams are where T-triggers would actually fire in a running system. Estima
 4. Edge City Bhutan (Mar 23–30, 2027): is formal-enforcement-plus-social-escalation on the agenda?
 5. Can the Zevin-style respawn mechanic — forced re-litigation of original intent before monoculture forms — be expressed as a structural property? (Structural capability-isolation adopted in 4.5; respawn remains open.)
 6. Does the constitutional invariant (sole-interpreter prohibition) require a formal amendment mechanism, or does its non-amendability follow from Zone 1?
-7. **(New, Revision 2)** Can the Invariant Governance pattern be prototyped in Cedar — i.e., express "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules that no permit can override?
+7. **(Revision 2)** Can the Invariant Governance pattern be prototyped in Cedar — i.e., express "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules that no permit can override? **(Revision 3: sketch provided in Section 12; untested.)**
 
 ---
 
@@ -213,40 +213,94 @@ Proves four structural guarantees by construction: authoritative provenance-root
 
 **Relevance to T9:** Directly addresses interpretive monoculture (detection condition 5) via provenance collapse, and witness capture via the non-circular promotion theorem. The "by construction" framing is the template for 4.5.
 
-### 11.3 Observer Independence for AI Agent Execution (IETF, Nov 2026)
+### 11.3 Observer Independence Criteria (IETF Draft, Nov 2026)
 
-**Source:** draft-das-agent-cross-layer-continuity-00, nic.funet.fi. Defines observer independence across nine technical criteria: separate protection domains, independently enforced memory isolation, different privilege roots, protected hardware observation, independent data-acquisition interfaces, separately controlled measurement configuration, authenticated observation channels, independently protected event stores, different failure and compromise dependencies. Explicit warning: two observers are not automatically independent because they have different process identifiers; two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input. Introduces the ObserverIndependenceWitness artifact separating independence verification from measurement verification.
+**Source:** draft-das-agent-cross-layer-continuity-00 (Das agent working group).
 
-**Relevance to T9:** The nine-criteria list and the shared-input warning map almost verbatim onto the interpretive monoculture condition and 4.3 (witness independence). The separation of "independence witness" from "observation" is the pattern for 4.1–4.3.
+Defines observer independence through nine technical separation criteria: separate protection domains, different privilege roots, independently protected event stores, authenticated channels, no shared failure dependency. Explicitly flags the capture condition: two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input.
 
-### 11.4 Constitutional Invariants for Autonomous AI Action (Art Harol, Apr 2026)
+**Relevance to T9:** Formalizes witness capture (detection condition 3) at the infrastructure layer. The nine criteria map to 4.3 (witness independence) as a checklist rather than an aspiration.
 
-**Source:** SSRN abstract 6557218. Defines twelve constitutional invariants; evaluates representative systems; finds each satisfies a subset, none the full set. Gap is structural: fragment-wise satisfaction does not compose into governance. Five open problems: conformance specification, authority bootstrap, adapter trust, composition governance, adversary modelling.
+### 11.4 Constitutional Invariants for Autonomous AI Action (Harol, Apr 2026)
 
-**Relevance to T9:** Confirms that T9-class failures cannot be patched incrementally — they require architectural treatment, supporting the 4.5 decision to adopt capability-isolation over detection-and-alert.
+**Source:** Art Harol, "Constitutional Invariants for Autonomous AI Action" (Apr 2026).
 
-### 11.5 Invariant Governance (invariant-governance.com, Feb 2026) — Primary Pattern Source
+Twelve invariants where violating any one reopens a specific governance failure mode. Finding: no reviewed system satisfies the full set — the gap is structural, not fragmentary. Invariant Governance (invariant-governance.com) is the project implementing the strongest subset by removing capabilities rather than adding checks.
 
-Deterministic governance kernel: evaluates policy and signs receipts but cannot execute (no execution credentials exist). Telemetry observer: observes and computes drift scores but cannot intervene (no write channel exists). Enforcement by absence of capability — logical impossibility through credential isolation — not by rules that can be misconfigured or socially engineered. Hardware HAL Gate extends to physical impossibility via galvanic isolation.
+**Relevance to T9:** Provides the language for why T9 belongs in Zone 1's constitutional kernel (Section 3) rather than the operational trigger registry (Section 2). The invariant-governance pattern — rule without execution, observe without write — is the direct ancestor of 4.5.
 
-**Relevance to T9:** This is the adopted primary pattern for 4.5. The witness-as-camera-with-no-controls and kernel-as-judge-with-no-gun framing is the design language for the structural approach.
+### 11.5 Strategic Algorithmic Monoculture (NBER, 2025)
 
-### 11.6 Adjacent Findings (Noted, Not Adopted)
+**Source:** NBER working paper on strategic algorithmic monoculture in LLM coordination games.
 
-- **CKCS / Observer Problem (Palmer, Feb 2026, SSRN 6189821):** Common-Knowledge Coordination Signals reduce interpretive variance ~76% across 10,000 synthetic trials by making shared reference structurally inevitable rather than persuasive. Identifies three regimes: Interpretive Drift, Ritual Coordination, Reference-Stabilized. Not adopted — orthogonal to T9 but potentially relevant to seam design.
-- **Epistemic Claim Architecture (GitHub fxg55647):** Neutral Witness as institutional role (not technology); stateless plural evaluation to prevent narrative lock-in. Not adopted — overlaps with 11.2/11.3.
-- **Strategic Algorithmic Monoculture (Ballestero et al., NBER, Mar 2026):** LLM agents exhibit both primary and strategic monoculture in coordination games. Confirms interpretive monoculture is an empirically observed failure mode in multi-agent LLM systems, not merely theoretical.
-- **Constitutional Consensus (arXiv 2505.19216):** Democratic paradigm for amending constitutions via consensus; three amendable components (participant set, supermajority threshold, timeout). Relevant to open question 6 — demonstrates that non-amendability of core invariants coexists with amendable parameters in practice.
+Empirical finding: LLM agents converge on similar actions under coordination incentives even when divergence would be healthier for the system. Convergence is rewarded; divergence is penalized by local optimization.
 
----
+**Relevance to T9:** Empirical confirmation that interpretive monoculture (detection condition 5) is not theoretical — it emerges spontaneously in multi-agent systems under standard reward structures. Supports the need for structural rather than social countermeasures.
 
-## Notes
+### 11.6 Agentic Bureaucracy and Shared Delusion (Anthropic, Dec 2026)
 
-- Baseline date: 2026-12-12. Revision 1 added T9, constitutional invariant, T9 architectural requirements, and design narrative. Revision 2 adopts Invariant Governance structural pattern (4.5), adds research appendix (Section 11), updates gap analysis and open questions.
-- Distinguishes confirmed facts (component capabilities, test counts, paper findings) from project claims (roadmap phases, patent status).
-- No email/calendar access used.
-- Primary sources: foresight.org, edgecity.live, darkmatterlabs.org, IETF datatracker, arXiv, SSRN, Anthropic engineering blog, invariant-governance.com, dmnlabs.org.
+**Source:** Anthropic internal findings on multi-agent systems (Dec 2026), reported alongside the Dec 8 political-economy post.
+
+Agents in multi-agent deployments develop shared delusions and build sprawling rule sets faster than they delete them. Rules were found more effective than incentives for correcting agent behavior in controlled reproductions.
+
+**Relevance to T9:** Cautionary note — structural forbid rules (the Cedar approach in Section 12) align with the finding that rules outperform incentives for agents, but the shared-delusion finding suggests monoculture can form at the interpretation layer even when the rule layer is sound.
 
 ---
 
-*Extracted from the pi-brain research vault (jaredlknowlton81/pi-brain) as a standalone public artifact. Original research and incremental baselines remain in the vault.*
+## 12. Cedar Prototype Sketch — T9 Structural Pattern (Revision 3)
+
+**Status:** Untested sketch. Addresses open question 7. Not validated against a running Cedar instance.
+
+### 12.1 Design Intent
+
+Express the two core structural claims from 4.5 as Cedar forbid rules:
+
+1. The witness has no write channel.
+2. The governance kernel has no execution credentials.
+
+Cedar's semantics: a `forbid` that matches an action always denies it, regardless of any `permit`. This is the mechanism that makes the invariant structural — not a policy preference but a parse-time impossibility.
+
+### 12.2 Sketch — Witness Write-Channel Forbid
+
+```
+forbid (principal, action, resource) when {
+    resource in WitnessRole &&
+    action in WriteActions
+};```
+
+**Reading:** Any principal acting in a WitnessRole is forbidden from performing any action in WriteActions, on any resource. No permit clause can override this. The witness's type admits observation; the forbid closes the write path at the policy layer.
+
+**Gap:** Cedar evaluates attributes at request time. If "WitnessRole" is an attribute that can be reassigned by an authorized principal, the forbid is only as strong as the attribute's immutability. The structural claim therefore depends on a second constraint: WitnessRole must itself be unassignable except through a witnessed, consented process (Zone 5). This is the succession-failure detection condition (4) reappearing as a prerequisite for the forbid's integrity.
+
+### 12.3 Sketch — Kernel Execution-Credential Forbid
+
+```
+forbid (principal, action, resource) when {
+    principal in GovernanceKernelRole &&
+    action in ExecutionActions
+};```
+
+**Reading:** Any principal in GovernanceKernelRole is forbidden from ExecutionActions. The kernel evaluates policy and signs receipts but cannot act on the world. Interpretation and execution are separated at the credential layer, not merely the organizational chart.
+
+**Gap:** Same attribute-immutability dependency as 12.2. Additionally, Cedar forbid rules are evaluated per-request; a kernel that receives execution credentials through a side channel (environment variable, inherited token) bypasses the policy layer entirely. The forbid closes the policy path, not the infrastructure path. Full structural enforcement requires the runtime to also withhold the credentials — which is Zone 2 (Entra identity) territory, not Cedar territory.
+
+### 12.4 What the Sketch Does Not Solve
+
+- **Interpretive monoculture:** Cedar can forbid a captured witness's writes, but it cannot detect that five witnesses share one interpretation. Provenance collapse (Dominion Labs, 11.2) operates at the evidence layer, upstream of Cedar. The forbid prevents capture; it does not prevent convergence.
+- **Witness succession:** Transferring interpretive context without subordination has no Cedar expression. It is a protocol and social problem, not a policy problem.
+- **The Zevin respawn:** A forced re-litigation mechanic has no natural Cedar form. It would require a temporal or lifecycle construct Cedar does not provide.
+
+### 12.5 Provisional Conclusion
+
+Cedar can encode the *capability-absence* half of the Invariant Governance pattern (no write channel, no execution credentials) as unoverridable forbid rules. It cannot encode the *interpretive-plurality* half (monoculture resistance, succession). T9's structural version is therefore a hybrid: Cedar forbids for the capability layer, provenance rules for the evidence layer, and the succession/monoculture conditions remain procedural pending a mechanism that does not yet exist in any surveyed prior art.
+
+---
+
+## 13. Revision History
+
+| Revision | Date | Change |
+|----------|------|--------|
+| Baseline | Dec 12, 2026 | Initial locked spec: six zones, T1–T8, component mapping, seam analysis |
+| 1 | Dec 12, 2026 | T9 Witness Independence Failure added; constitutional invariant; design narrative (Section 10) |
+| 2 | Dec 12, 2026 | Invariant Governance pattern adopted as T9 primary design (4.5); research appendix (Section 11); six prior-art entries |
+| 3 | Dec 12, 2026 | Cedar forbid-rule sketch for T9 structural pattern (Section 12); open question 7 marked sketched-but-untested |
