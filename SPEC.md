@@ -1,9 +1,9 @@
 # Six-Zone Native Dialogue & Governance Architecture
-## Locked Baseline — December 12, 2026
+## Locked Baseline — December 12, 2026 (Revision 1: T9 Witness Independence Failure)
 
-**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T8.
+**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9.
 
-**Status:** Spec only. No implementation. This is the first published version of a unified technical-plus-social escalation registry.
+**Status:** Spec only. No implementation. This is the first published version of a unified technical-plus-social escalation registry, now including T9 (epistemic trigger).
 
 ---
 
@@ -25,11 +25,11 @@ Timestamped, hash-linked record of every observation, interpretation, decision, 
 Every inter-zone handoff requires consent. Material protocol changes require explicit authorization from consenting parties. Maps to: Das EP-51 non-delegable owner veto; AgentCore separation-of-duties approval (different principal approves than authored).
 
 ### Zone 6 — Feedback, Escalation & Remediation
-Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T8 trigger registry. Maps to: Gavel tiered autonomy 0–3 + liveness monitor; Agentic Circuit Breaker escalate-and-recover step.
+Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T9 trigger registry. Maps to: Gavel tiered autonomy 0–3 + liveness monitor; Agentic Circuit Breaker escalate-and-recover step.
 
 ---
 
-## 2. T1–T8 Escalation Trigger Registry
+## 2. T1–T9 Escalation Trigger Registry
 
 | ID | Trigger | Condition | Response |
 |----|---------|-----------|----------|
@@ -41,12 +41,33 @@ Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T8 
 | T6 | Verified Contradiction or Retry Exhaustion | Contradiction is verified or a process exhausts its prescribed retry budget | Stop treating repeated retries as resolution; preserve evidence; re-escalate with full context |
 | T7 | Correlated Infrastructure Failure | Multiple failures appear active within shared infrastructure | Investigate common dependency; authorize intrusive recovery; meet the common dependency and track recovery and verification |
 | T8 | Policy Review Trigger | Three consecutive deadline overruns within 30-day rolling window | Require witnessed policy review; preserve the most recent requirements; need cite-and-review records; require corrective action |
+| T9 | Witness Independence Failure | System can no longer demonstrate consequential decisions remain independently reviewable by someone other than the authority exercising them | Restore independent witness capacity; apply proportionate restrictions on irreversible decisions during review |
 
-**Assembly note:** No off-the-shelf component covers T1–T8 as a unified registry. Assemble from Gavel liveness monitor (SLA timers), Anthropic conflict-classification logic (T5/T6), custom dispute ledger (T7), and custom taxonomy (T1–T4, T8).
+**Assembly note:** No off-the-shelf component covers T1–T9 as a unified registry. Assemble from Gavel liveness monitor (SLA timers), Anthropic conflict-classification logic (T5/T6), custom dispute ledger (T7), custom taxonomy (T1–T4, T8), and custom epistemic monitoring (T9).
+
+### T9 Detection Conditions
+
+- **Witness withdrawal:** A designated independent witness becomes inactive or withdraws.
+- **Witness displacement:** A witness is excluded, bypassed, or rendered unable to challenge decisions.
+- **Witness capture:** The witness becomes dependent on the authority they are supposed to scrutinize.
+- **Witness succession failure:** The original witness disappears without an independently validated transfer of institutional context.
+- **Interpretive monoculture:** Multiple participants remain, but all rely on the same interpretation of the system's original intent. Five people agreeing does not establish independent oversight if all five received their understanding from the same source.
+
+### T5 vs T9 Distinction
+
+| Dimension | T5: Unresolved Reconciliation | T9: Witness Independence Failure |
+|-----------|------------------------------|----------------------------------|
+| Failure | Conflict persists | Independent scrutiny disappears |
+| Visibility | Usually observable | May be invisible |
+| Participants | Still engaged | May be silent or absent |
+| Primary risk | Inability to resolve disagreement | Inability to recognize drift |
+| Required response | Reconciliation | Restore independent witness capacity |
+
+T5 assumes a relationship under strain — someone objects, reconciliation remains unresolved, the system has an observable conflict. T9 can happen without conflict, without misconduct, and without a single failed transaction. Everyone follows the rules. Every handoff is authorized. Every movement is logged. Yet the person capable of recognizing that the system has drifted from its original purpose is no longer participating. The system retains its procedural memory while losing its interpretive memory.
 
 ---
 
-## 3. Governance Principles (1–7)
+## 3. Governance Principles (1–7) + Constitutional Invariant
 
 1. Dialogue is not authorization.
 2. No objection recorded does not mean authorization.
@@ -58,9 +79,31 @@ Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T8 
 
 **Deployment requirement:** Deployment and implementation capabilities require independent verification.
 
+### Constitutional Invariant (non-amendable by operational rule)
+
+**No authority should become the sole surviving interpreter of the legitimacy of its own decisions.**
+
+The deepest failure isn't that someone changes the original intent. It's that the system eventually loses the ability to remember that the original intent could be questioned. A system needs witnesses not only to remember what happened, but to preserve the possibility that its current understanding is wrong.
+
 ---
 
-## 4. Component Mapping (Open-Source / Production)
+## 4. T9 Architectural Requirements
+
+### 4.1 Witness Continuity
+The system must know who independently understands its original intent, not merely who currently holds authority.
+
+### 4.2 Witness Succession
+No single participant should be irreplaceable as the sole holder of institutional interpretation. Context must be transferable without making the successor subordinate to the person transferring it.
+
+### 4.3 Witness Independence
+A witness must retain the practical ability to disagree, record dissent, and challenge an otherwise procedurally valid decision.
+
+### 4.4 Safeguard — Proportionate Restriction
+Witness absence should not automatically invalidate every decision. It triggers a review condition, with proportionate restrictions on decisions that could irreversibly alter the system.
+
+---
+
+## 5. Component Mapping (Open-Source / Production)
 
 | Zone | Component | Type | Caveat |
 |------|-----------|------|--------|
@@ -69,21 +112,22 @@ Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T8 
 | 3 | W3C Verifiable Credentials (Hyland-AWS passport) | Credential check | Two gateway points |
 | 4 | S3 Object Lock / DarkMatter proof engine | Immutable log | DarkMatter: no independent witness co-sign today |
 | 5 | Das EP-51 / AgentCore SoD | Consent gate | EP-51: non-delegable owner veto |
-| 6 | Gavel tiers 0–3 + Circuit Breaker | Escalation runtime | Degrade mode (autonomy drop) not in diagram |
+| 6 | Gavel tiers 0–3 + Circuit Breaker | Escalation runtime | Degrade mode (autonomy drop) not in diagram; T9 epistemic monitoring not in any off-the-shelf component |
 
 ---
 
-## 5. Seam Interfaces (Custom Build Required)
+## 6. Seam Interfaces (Custom Build Required)
 
 1. **Cedar ↔ W3C credentials:** Cedar does not natively evaluate W3C Verifiable Credential presentations. Bridge: credential-to-Cedar attribute translation layer.
 2. **Entra ↔ provenance chain:** Entra identity events do not emit hash-linked audit entries. Bridge: event-to-receipt adapter writing to S3 Object Lock or DarkMatter bundle.
 3. **T3 clustered-exit → Gavel governance chain:** No routing from multi-agent departure clustering into a governance review chain. Bridge: departure-event aggregator feeding Gavel tier escalation.
+4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe feeding Zone 6 escalation — estimated additional weekend prototype effort beyond the original three seams.
 
-These three seams are where T-triggers would actually fire in a running system. Estimated integration effort: weekend prototype.
+These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype.
 
 ---
 
-## 6. External Parallel Tracks (Not in Tracker Set)
+## 7. External Parallel Tracks (Not in Tracker Set)
 
 - **Sangam Kumar Das (IETF drafts, Nov 2026):** Cross-organizational agent supervision. Self-expiring authority, threshold membership, independent enforcement points, EP-51 owner veto. Reference implementation: 188/188 tests passed. Families: EP-41/42 supervisor formation, EP-45/46 policy compatibility (strict intersection), EP-51/52 native-effect admission. Sub-claims E23-S001–S100. E23-S079: irreversible ops require fresh remediation authorization. E23-S065: contradictory receipts → DISPUTED, not newest-timestamp.
 - **Autonomous Intelligence / ChronaGate:** 61-day red team, zero unauthorized executions. Pre-execution authorization grants.
@@ -94,27 +138,49 @@ These three seams are where T-triggers would actually fire in a running system. 
 
 ---
 
-## 7. Gap Analysis
+## 8. Gap Analysis
 
 - **Technical enforcement:** Converging (Das, Gavel, ChronaGate, Circuit Breaker).
 - **Social escalation (T5/T6):** Anthropic only; no enforcement substrate.
-- **Unified T1–T8 registry:** Nobody. This diagram is first known attempt.
+- **Unified T1–T9 registry:** Nobody. This diagram is first known attempt.
 - **Independent verification of witnesses:** Partial everywhere (DarkMatter admits no co-sign; Das claims it; Gavel has attestation but not third-party).
+- **T9 epistemic monitoring:** No existing component. Witness continuity, succession, and capture detection are greenfield.
+- **Structural witness-loss resistance:** Open question whether T9 can be made architectural (expensive to produce) rather than merely procedural (detected after the fact).
 
 ---
 
-## 8. Open Questions for Next Baseline
+## 9. Open Questions for Next Baseline
 
 1. Does Das E23-S098 renegotiation epoch map to T8 policy-review trigger, or is there a structural hole?
 2. Can Gavel's liveness monitor express T1 (exit obstruction) as a timeout-on-departure invariant?
 3. Who operates the independent witness for zone-4 provenance in a non-DarkMatter deployment?
 4. Edge City Bhutan (Mar 23–30, 2027): is formal-enforcement-plus-social-escalation on the agenda?
+5. Can T9 be expressed as a structural property (making witness loss architecturally expensive) rather than a post-hoc detection trigger — analogous to how Zevin's respawn mechanic prevents interpretive monoculture by design?
+6. Does the constitutional invariant (sole-interpreter prohibition) require a formal amendment mechanism, or does its non-amendability follow from Zone 1?
+
+---
+
+## 10. Design Narrative — Collaborative Authorship Under Incomplete Knowledge
+
+The architecture's deepest purpose is not preventing failure. It is keeping the future open.
+
+Three stories explore the same problem:
+
+| Work | The burden | The possibility |
+|------|-----------|----------------|
+| Strange New Worlds | Knowing the future | Friendship makes the present meaningful |
+| Tomorrow, and Tomorrow, and Tomorrow | Repeatedly losing and recovering possible selves | Creation makes continuity possible |
+| Six-zone governance | Distributing authority across independent actors | Cooperation makes legitimate change possible |
+
+The other person isn't there to change your fate for you. They're there to prevent your understanding of that fate from becoming your entire world. Local authority means each person retains authorship of their own decisions. Consent-based handoffs mean another person can participate in revision without automatically acquiring ownership. The movement log means neither participant has to carry the entire history alone. Disagreement means two people can hold incompatible interpretations without one having to erase the other.
+
+The hopeful element isn't that everything can be repaired. It's that no single person has to be the sole custodian of what happens next.
 
 ---
 
 ## Notes
 
-- Baseline date: 2026-12-12. Incremental updates only on material changes.
+- Baseline date: 2026-12-12. Revision 1 adds T9, constitutional invariant, T9 architectural requirements, and design narrative. Incremental updates only on material changes.
 - Distinguishes confirmed facts (component capabilities, test counts) from project claims (roadmap phases, patent status).
 - No email/calendar access used.
 - Primary sources: foresight.org, edgecity.live, darkmatterlabs.org, IETF datatracker, arXiv (Containment Framework), Anthropic engineering blog.
