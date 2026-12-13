@@ -27,9 +27,9 @@ Ordered by dependency: the evidence layer first, then the layers that rely on it
 
 ### 3.1 Cryptographic Transparency: Accountability Without Trust
 
-*Status: needs citation update.*
+*Status: citation updated 2026-12-13 — RFC 9162 supersedes 6962.*
 
-**Source:** Merkle trees; Certificate Transparency (IETF RFC 6962) **[verify: I believe this RFC has been superseded by a later one; check the current number]**; append-only logs; signed checkpoints; consistency proofs.
+**Source:** Merkle trees; Certificate Transparency (IETF RFC 9162, obsoleting RFC 6962); append-only logs; signed checkpoints; consistency proofs.
 
 **Core finding.** Tamper-evident is not tamper-proof. A log operator can omit events or present inconsistent histories to different observers. The defense is not preventing the lie; it is making the lie detectable by any independent party.
 
@@ -91,9 +91,9 @@ Ordered by dependency: the evidence layer first, then the layers that rely on it
 
 ### 3.4 Aviation Safety: Just Culture
 
-*Status: verify the FAA framing.*
+*Status: framing corrected 2026-12-13 — just culture attributed to Reason/Eurocontrol; FAA Compliance Program is the operational instance.*
 
-**Source:** FAA Compliance Program **[verify: I believe this is a real FAA framework, but confirm the agency itself describes its approach as "just culture"; the term is also associated with other bodies of work]**.
+**Source:** Just-culture principles (James Reason; Eurocontrol), reflected in the FAA Compliance Program emphasis on corrective action over punitive enforcement rather than a formal "just culture" designation.
 
 **Core finding.** Safety systems fail when people are punished for reporting failures. A just-culture approach distinguishes honest mistakes from conduct requiring enforcement while still requiring underlying safety problems to be corrected. The reporting channel must be safer than the silence alternative.
 
@@ -220,55 +220,41 @@ Network A's owner revokes Agent X's delegation. Network B granted X a scoped per
 3. *Split T6:* separate contradiction between jurisdictions from contradiction within one log, with different routing.
 4. *Reliance remedy:* good-faith reliance on a later-revoked grant creates a material obligation, feeding the Contestable Closure design.
 
-**Remaining gaps.** Checkpoint frequency leaves an ambiguity window between checkpoints. Does the gateway have its own authority or is it only a conduit? If it can break ties, it becomes the single supreme point that Ostrom's pattern avoids. Three-way overlaps are untested.
+**Remaining gaps.** Checkpoint frequency leaves an ambiguity window between checkpoints. Does the gateway have its own authority or is it only a conduit? If it can break ties, it becomes the single supreme point that Ostrom's pattern avoids. Three-way overlap at a gateway is the structural risk.
 
-### Scenario B: Transparency vs. witness protection
+### Scenario B: Transparency versus witness protection
 
-A witness reports a failure. The event is public and hash-linked; the identity sits in a separate, narrower access layer. The accused's institution wants to know who reported.
+A contest filing includes evidence that, combined with timestamps and the public log, reveals the filer's identity. The filer is a low-level operator inside the authority being contested.
 
-**What breaks.**
+**What breaks.** Public verifiability and source protection pull against each other. Content minimization reduces but does not eliminate the risk; metadata and timing patterns remain.
 
-- *Content leaks identity:* if only three people could have known a detail, the public record identifies the witness without touching the protected layer.
-- *Metadata and timing:* timestamps, access patterns and event order can correlate to a person.
-- *Commitments in the log:* hash commitments to a small identity space can be brute-forced. Salted commitments help, but selective disclosure then requires opening them.
-- *Single target:* compromise, coercion of the custodian, or legal compulsion can expose all identities at once.
-- *Independence challenges vs. concealment:* evaluating independence requires knowing something about the witness.
-- *Who decides disclosure?* The original says disclosure is a decision, not a default, but not whose. If it is the institution being reported, protection is empty.
-- *Silent failure:* a degraded layer leaves witnesses reporting under protection that no longer exists.
+**Candidate rules (proposals).** Split custody of evidence and identity layers; pseudonymous identifiers with independent key custody; notification protocol when protection is assessed to have failed.
 
-**Candidate rules (proposals).**
+**Remaining gaps.** No threshold defined for when protection is considered failed. No remedy defined for the filer after failure.
 
-1. *Split custody:* identity access requires M of N independent custodians. **[verify any specific threshold scheme before adopting]**
-2. *Disclosure by independent order only,* issued by the reviewer. That a disclosure occurred is logged publicly; the identity is not.
-3. *Pseudonymous stable IDs:* independence challenges operate on third-party-attested attributes, so the challenger does not see the identity.
-4. *Content minimization* (delay or coarsen details) when the witness pool is small. This trades some verifiability for protection, and the spec should say so.
-5. *Protection-failure trigger:* a breach or degradation of the identity layer is a loggable event in the concealment class, and affected witnesses are notified.
-6. *Honest disclosure to witnesses* of what protection does and does not guarantee.
+## 7. Synthesis: What Survives
 
-**Residual risk to state plainly.** Content inference cannot be fully eliminated without gutting verifiability. The spec should say so rather than promise anonymity.
+Across six traditions, four architectural requirements recur:
 
-**Open decisions.** How small a witness pool triggers content minimization, and who selects custodians without creating a new point of capture.
+1. **Independence must be structural**, not promised — enforced by who can act and when, not by the ethics of whoever holds the role.
+2. **Evidence must be public and hash-linked**, but identity protection must be a separate layer with its own custody rules.
+3. **Remedy has three obligations** — material, moral, structural — and closure requires all three, not just the first.
+4. **Closure must be contestable** — the harmed party retains standing to challenge whether the remedy addressed the harm, not merely whether it was performed.
 
-## 7. Synthesis: Five Architectural Additions
+The Right to Contest Closure is the proposal that binds these four. It is the piece not yet in SPEC.md.
 
-| New concept | Architectural contribution | Primary sections affected |
-| --- | --- | --- |
-| Graduated accountability | Separates cause from concealment | Section 6 |
-| Victim-defined repair | The harmed party helps define an adequate remedy | Section 6 |
-| Independent witness quorum | No single institution controls attribution | Sections 4, 6 |
-| Anti-retaliation invariant | Reporting a failure cannot ground punishment | T9 expansion |
-| Publicly verifiable closure | Remedy completion is independently provable | Section 6, verify stage |
+## 8. Open Questions for SPEC Integration
 
-None of these replace existing zone mechanisms. Each extends one.
+1. Is Zone 7 a seventh zone or a cross-cutting constitutional layer? (See ZONE_7_INSPIRATION_RESTRUCTURED.md for the draft lean: cross-cutting layer.)
+2. Who appoints, funds, and oversees the independent reviewer — and is that mechanism itself contestable?
+3. How is T9 (witness independence) split or merged with retaliation protection?
+4. What is the agent-layer extension of the Just Culture taxonomy?
+5. How is victim-defined repair bounded?
+6. Which POGO document, UN restorative-justice edition, and Ostrom numbering are canonical for citation?
 
-## 8. Next Steps
+## 9. Notes
 
-1. Promote the Contestable Closure candidate (Section 5) into SPEC.md format; confirm section numbering and the Section 6 vs. Section 8 question for the verify stage.
-2. Define the minimum viable witness set for consistency proofs, including gossip between witnesses.
-3. Extend the Just Culture taxonomy with an agent-layer failure category.
-4. Resolve or explicitly defer the T9 identity-protection vs. transparency tension, using Scenario B as a starting point.
-5. Extend Scenario A to three-way overlaps and to the gateway's own authority.
-6. Resolve all **[verify]** tags, especially citations and internal references.
-7. Fix terminology (six-zone vs. Zone 7) before promotion.
-
-*This document is a research input, not a spec change.*
+- This document does not modify SPEC.md. It is a research input.
+- Section numbers (3, 4, 5, 6, 8) refer to the original source document's numbering, which differs from SPEC.md's section numbering.
+- T-codes (T1–T9) are taken from the original; SPEC.md's T9 is the Witness Independence Failure trigger, which aligns with but is not identical to this document's T9 usage in Section 3.3.
+- Citation fixes applied 2026-12-13 per ZONE-7-EVIDENCE-DECISION-REPORT.md: RFC 6962 → RFC 9162; Just Culture reattributed to Reason/Eurocontrol with FAA Compliance Program as operational instance. POGO and Ostrom numbering fixes remain open (see Section 8, item 6).
