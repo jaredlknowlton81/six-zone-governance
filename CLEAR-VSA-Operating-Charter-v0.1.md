@@ -68,6 +68,24 @@ Examine assumptions, risks, evidence, and gaps. Every material claim is tagged: 
 ### R — Review
 Evaluate what happened against what was agreed. Renew, amend, or withdraw consent. Produce the next-cycle record.
 
+**Proposed — ARC-informed Review.** Review is not only an evaluation of outcomes against prior agreement. It is a structured reflective cycle that can change direction:
+
+- **Appreciate the Past** — What happened, what was accomplished, what was costly or surprising (evidence first).
+- **Reflect on the Present** — What has changed about priorities, values, or capacity since the Vision was set.
+- **Create the Future** — Translate the reflection into renewed, amended, or retired Vision / Strategy / Action.
+
+Required reflective prompts (at least annually for Vision-level decisions; more frequently for operational stops):
+
+1. What have we learned that we have not yet incorporated into decisions?
+2. What has changed about our priorities since we established the original Vision?
+3. What should we stop doing because accumulated experience has shown us something different?
+
+The second and third questions give Review a delete permission the rest of the framework lacks. Operational stops may occur in any cycle. Vision-level retirement (the claim that "this whole direction was wrong") is deliberately scarce: it requires a full CLEAR cycle, explicit recording, and a cost in attention so that it retains meaning.
+
+**Hybrid reflection (Proposed).** Individual participants may run a personal ARC cycle; the results feed the collective Review as evidence, not as automatic authority. The interpretation of what the experience *means* remains with the human participants (or the designated Decider). AI may surface patterns, contradictions, and alternative readings; it does not own the meaning or the decision to retire a Vision. This boundary is consistent with the right-to-leave pattern and with "capability does not establish authority" (Core Principle 4).
+
+See `ARC-Reflective-Review-Proposal.md` for the full reasoning, the Forte source mapping, and the cadence design.
+
 **Required artifact per cycle (Proposed):** a written record capturing the five stages, tagged claims, flagged contradictions, and the renewal decision.
 
 ---
@@ -79,6 +97,8 @@ Evaluate what happened against what was agreed. Renew, amend, or withdraw consen
 - **Cycle length** is set at invitation and may be amended only through a CLEAR cycle.
 - At each cycle boundary, participants explicitly renew, amend, or exit. Silence is not renewal.
 - **Material changes** (new participants, expanded scope, new delegations, system configuration changes for AI participants) trigger an out-of-cycle CLEAR review rather than waiting for the boundary.
+
+**Proposed — cadence distinction.** Operational Review (stop / amend specific Actions or Strategy elements) can occur at any cycle boundary. Vision-level Review that can retire the directional frame is rarer and higher-cost by design. Frequency is set at invitation and itself subject to Review; default should favor scarcity over continuous re-litigation. A group that stops something every quarter is not reflecting — it is churning.
 
 **Unresolved:** Default cycle length if parties do not specify one.
 
