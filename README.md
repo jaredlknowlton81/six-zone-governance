@@ -2,52 +2,55 @@
 
 A governance architecture for multi-agent systems where authority stays local, every inter-zone handoff requires consent, and exit obstruction is a first-class escalation trigger — not an afterthought.
 
-## The Problem
+This repository has evolved from a six-zone spec into a three-tier constitutional architecture. The distinction that matters: the machinery of governance versus the conditions that make participation in that machinery legitimate.
 
-Multi-agent systems are converging on technical enforcement (policy languages, identity infra, credential checks) but almost nobody has a unified registry for social escalation: what happens when an agent can't leave, when permissions persist after revocation, when multiple agents depart at once, when a governance arrangement fails. This spec is the first known attempt to treat those as one coherent system.
+## The Constitutional Architecture
 
-## The Six Zones
+### Outer Frame · Constitutional
 
-1. **Constitutional Kernel** — Non-negotiable guarantees. Protect autonomy and technical effectiveness. Prevent unauthorized overrides of foundational rights. (Maps to Cedar policy language: forbid rules no permit can override.)
+**Zone 7 — Accountability** — Attribution · Remedy · Non-retaliation. The conditions under which the system remains answerable to its participants. Accountability is not a peer zone; it is the condition that makes the other altitudes enforceable.
 
-2. **Local Sovereignty** — Community decision-making authority and infrastructure. Permission-committed bridges between local nodes. Explicitly authorized handoffs only. (Maps to Microsoft Entra automatic agent identities.)
+### Constitutional Ring
 
-3. **Cross-Network Interoperability** — Explicit scope, expiry, and revocation of permissions. Prevent silent authority transfer. (Maps to W3C Verifiable Credentials checked at gateway points.)
+- **Zone 1 — Right to Leave** — Exit as a precondition of legitimate consent.
+- **Zone 6 — Preservation Infrastructure** — Continuity without coercive dependence (housing, livelihood, memory, identity).
 
-4. **Movement Log & Evidence Provenance** — Timestamped, hash-linked record of every observation, interpretation, decision, outcome, closure. (Maps to S3 Object Lock or DarkMatter sealed proof bundles.)
+### Operational Body
 
-5. **Local Governance & Consent** — Every inter-zone handoff requires consent. Material protocol changes require explicit authorization. (Maps to Das EP-51 non-delegable owner veto.)
+- **Zones 2–5** — Character, community world model, knowledge structures, living intelligence. The processes through which the system actually functions.
 
-6. **Feedback, Escalation & Remediation** — Detect, timestamp, preserve, route, review, remediate, verify, close. Eight trigger types (T1–T8). (Maps to Gavel tiered autonomy plus Agentic Circuit Breaker.)
+### Enforcement Grammar
 
-## Escalation Triggers (T1–T8)
+**T1–T9 Trigger Registry** — Trigger conditions, attribution pipeline (Cedar → Generation → Gavel), three cost classes (material, moral, structural), and the Meaningful-Exit Test. Attached to the frame, not inside any single zone.
 
-| ID | Trigger | Core Condition |
-|----|---------|---------------|
-| T1 | Exit Obstruction | Participant cannot leave freely or without penalty |
-| T2 | Permission Persistence | Permissions remain after expiry or revocation |
-| T3 | Clustered Exits | Multiple agents leave within a relevant period |
-| T4 | Viability Failure | Community or governance arrangement fails |
-| T5 | Unresolved Reconciliation | Condition remains unresolved beyond requirements |
-| T6 | Verified Contradiction | Contradiction verified or retry budget exhausted |
-| T7 | Correlated Infrastructure Failure | Multiple failures in shared infrastructure |
-| T8 | Policy Review Trigger | Three consecutive deadline overruns in 30 days |
+## The Foundational Proposition
 
-## Governance Principles
+> A governance system may revise the procedures by which its constitutional guarantees are maintained, but it may not use those procedures to extinguish the practical ability of participants to exercise those guarantees.
 
-1. Dialogue is not authorization.
-2. No objection recorded does not mean authorization.
-3. Authority remains local unless explicitly and narrowly delegated.
-4. Majority decisions cannot override reserved local authority.
-5. Material protocol changes require technically effective, explicit consent and non-punitive process.
-6. Material protocol changes require explicit consent from the parties whose consent is required.
-7. Escalation must be evidence-based, reviewable, and accountable.
+> No participant should have to surrender their right to leave in order to protect others from the foreseeable consequences of the system's design.
+
+## Document Index
+
+| File | Role |
+|------|------|
+| [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
+| [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
+| [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
+| [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. |
+| [ZONE-7-EVIDENCE-DECISION-REPORT.md](ZONE-7-EVIDENCE-DECISION-REPORT.md) | Evidence base and decision record for Zone 7. |
+| [ZONE_7_INSPIRATION.md](ZONE_7_INSPIRATION.md) | Source material and inspiration for the accountability ring. |
+| [EXTERNAL-ANCHOR.md](EXTERNAL-ANCHOR.md) | External references and anchor points. |
+| [ARC-Reflective-Review-Proposal.md](ARC-Reflective-Review-Proposal.md) | Reflective review proposal. |
+| [SECTION-13-DIAGRAM.md](SECTION-13-DIAGRAM.md) | Diagram specification. |
+| [CLEAR-VSA-Operating-Charter-v0.1.md](CLEAR-VSA-Operating-Charter-v0.1.md) | CLEAR-VSA operating charter. |
+| [CLEAR-VSA-v0.2-Human-AI-Extension.md](CLEAR-VSA-v0.2-Human-AI-Extension.md) | Human-AI extension. |
+| [BREAK-ROOM-GAME-SCALING.md](BREAK-ROOM-GAME-SCALING.md) | Break-room game scaling notes. |
 
 ## Status
 
-Spec only. No implementation. Locked baseline December 12, 2026. Distinguishes confirmed facts (component capabilities, test counts) from project claims (roadmap phases, patent status).
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Distinguishes confirmed facts from project claims.
 
-Full spec: [SPEC.md](SPEC.md)
+Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
 ## License
 
