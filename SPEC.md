@@ -1,9 +1,9 @@
 # Six-Zone Native Dialogue & Governance Architecture
-## Locked Baseline — December 12, 2026 (Revision 1: T9 Witness Independence Failure)
+## Locked Baseline — December 12, 2026 (Revision 2: T9 Structural Design + Research Appendix)
 
 **Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9.
 
-**Status:** Spec only. No implementation. This is the first published version of a unified technical-plus-social escalation registry, now including T9 (epistemic trigger).
+**Status:** Spec only. No implementation. This is the second published version — Revision 1 added T9 (epistemic trigger); Revision 2 adopts the Invariant Governance pattern as T9's primary design approach and adds a research appendix on epistemic monitoring prior art.
 
 ---
 
@@ -101,6 +101,20 @@ A witness must retain the practical ability to disagree, record dissent, and cha
 ### 4.4 Safeguard — Proportionate Restriction
 Witness absence should not automatically invalidate every decision. It triggers a review condition, with proportionate restrictions on decisions that could irreversibly alter the system.
 
+### 4.5 Structural Design Approach (Revision 2 decision)
+
+**Decision:** T9 is implemented primarily as a structural property, not a post-hoc detection trigger. The governing pattern is drawn from Invariant Governance (invariant-governance.com, Feb 2026): violations are made impossible by the absence of capability, not by the presence of restrictions.
+
+Applied to T9:
+
+- **The witness has no write channel.** Like Invariant Governance's telemetry observer — a security camera with no controls — the witness can see everything but cannot modify state. This makes witness capture structurally expensive: there is no path for the authority to co-opt the witness through the witness's own interface, because the witness's interface admits no writes.
+- **The governance kernel cannot execute.** The kernel that evaluates policy and signs receipts has no execution credentials. It can rule but cannot act. This separates interpretation from action at the capability layer, so no single actor can both decide and witness.
+- **Independence is enforced by credential isolation, not policy configuration.** Two observers are not independent because they have different process IDs; they are independent because they have different privilege roots and no shared failure dependency. (IETF draft-das-agent-cross-layer-continuity-00, Nov 2026, explicitly warns that two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input.)
+
+**What remains procedural:** Detection conditions (withdrawal, displacement, succession failure, monoculture) still fire as alerts for human review. The structural layer prevents the *silent* failure modes; the procedural layer handles the noisy ones. Proportionate restriction (4.4) remains the bridge between the two.
+
+**Open question carried forward:** Whether the Zevin-style respawn mechanic — a forced re-litigation of original intent before monoculture can form — can be expressed as an additional structural property. Not adopted in this revision; flagged for prototype evaluation.
+
 ---
 
 ## 5. Component Mapping (Open-Source / Production)
@@ -121,9 +135,9 @@ Witness absence should not automatically invalidate every decision. It triggers 
 1. **Cedar ↔ W3C credentials:** Cedar does not natively evaluate W3C Verifiable Credential presentations. Bridge: credential-to-Cedar attribute translation layer.
 2. **Entra ↔ provenance chain:** Entra identity events do not emit hash-linked audit entries. Bridge: event-to-receipt adapter writing to S3 Object Lock or DarkMatter bundle.
 3. **T3 clustered-exit → Gavel governance chain:** No routing from multi-agent departure clustering into a governance review chain. Bridge: departure-event aggregator feeding Gavel tier escalation.
-4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe feeding Zone 6 escalation — estimated additional weekend prototype effort beyond the original three seams.
+4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe feeding Zone 6 escalation — estimated additional weekend prototype effort beyond the original three seams. **Revision 2 note:** The structural approach (4.5) reduces but does not eliminate this seam — capability isolation must still be wired into the runtime.
 
-These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype.
+These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype, now scoped to wiring structural isolation rather than building detection from scratch.
 
 ---
 
@@ -134,7 +148,7 @@ These seams are where T-triggers would actually fire in a running system. Estima
 - **Gavel:** Open-source governance runtime. Proposal → policy check → sandbox evidence → deterministic review → independent attestation → independent approval → scoped execution token → verified outcome. Tiered autonomy 0–3. Constitutional invariants.
 - **Agentic Circuit Breaker:** Six runtime functions — observe, evaluate, contain, degrade, escalate, recover. Degrade = autonomy drop, middle path between fail-closed and remediation.
 - **Containment Framework (Dec 2026 paper):** Five controls — verification gates, blast-radius limits, checkpointing with compensation, abstention with human escalation, independent audit traces.
-- **Anthropic political-economy post (Dec 8, 2026):** Tragedy of commons, free-riding mapped to agent swarms. Quota rules and individual accountability tested in controlled reproductions.
+- **Anthropic political-economy post (Dec 8, 2026):** Tragedy of commons, free-riding mapped to agent swarms. Quota rules and individual accountability tested in controlled reproductions. Related: Anthropic internal multi-agent bureaucracy findings (Dec 2026) — agents building sprawling rule sets, shared delusions; rules more effective than incentives for agents.
 
 ---
 
@@ -144,8 +158,8 @@ These seams are where T-triggers would actually fire in a running system. Estima
 - **Social escalation (T5/T6):** Anthropic only; no enforcement substrate.
 - **Unified T1–T9 registry:** Nobody. This diagram is first known attempt.
 - **Independent verification of witnesses:** Partial everywhere (DarkMatter admits no co-sign; Das claims it; Gavel has attestation but not third-party).
-- **T9 epistemic monitoring:** No existing component. Witness continuity, succession, and capture detection are greenfield.
-- **Structural witness-loss resistance:** Open question whether T9 can be made architectural (expensive to produce) rather than merely procedural (detected after the fact).
+- **T9 epistemic monitoring:** No existing component for detection. **Revision 2:** Structural approach adopted from Invariant Governance pattern; detection conditions retained for noisy failure modes.
+- **Structural witness-loss resistance:** Partially resolved — capability-isolation pattern identified and adopted as primary approach (4.5). Zevin-style respawn mechanic remains open.
 
 ---
 
@@ -155,8 +169,9 @@ These seams are where T-triggers would actually fire in a running system. Estima
 2. Can Gavel's liveness monitor express T1 (exit obstruction) as a timeout-on-departure invariant?
 3. Who operates the independent witness for zone-4 provenance in a non-DarkMatter deployment?
 4. Edge City Bhutan (Mar 23–30, 2027): is formal-enforcement-plus-social-escalation on the agenda?
-5. Can T9 be expressed as a structural property (making witness loss architecturally expensive) rather than a post-hoc detection trigger — analogous to how Zevin's respawn mechanic prevents interpretive monoculture by design?
+5. Can the Zevin-style respawn mechanic — forced re-litigation of original intent before monoculture forms — be expressed as a structural property? (Structural capability-isolation adopted in 4.5; respawn remains open.)
 6. Does the constitutional invariant (sole-interpreter prohibition) require a formal amendment mechanism, or does its non-amendability follow from Zone 1?
+7. **(New, Revision 2)** Can the Invariant Governance pattern be prototyped in Cedar — i.e., express "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules that no permit can override?
 
 ---
 
@@ -178,12 +193,59 @@ The hopeful element isn't that everything can be repaired. It's that no single p
 
 ---
 
+## 11. Research Appendix — Epistemic Monitoring Prior Art (Revision 2)
+
+Four lines of prior art inform the T9 structural approach. All were located December 12, 2026.
+
+### 11.1 Decentralized Epistemic Monitoring (Sen, Vardhan, Agha, Rosu — UIUC, 2004)
+
+**Source:** "On Specifying and Monitoring Epistemic Properties of Distributed Systems," WODA 2004, ICSE satellite workshop. osl.cs.illinois.edu/publications/woda04.html.
+
+Epistemic temporal logic (xDTL) monitors safety properties at runtime in open distributed systems (actors) with essentially zero extra network messages. Each node maintains a symbolic knowledge vector updated from incoming messages; monitoring is local. Key property: monitoring overhead is minimal by design — witness presence is structurally cheap rather than procedurally enforced. This is the closest existing mechanism to making independent observation inexpensive enough to be default rather than exceptional.
+
+**Relevance to T9:** Supports 4.1 (witness continuity) — the system can know who understands what without a dedicated monitoring channel.
+
+### 11.2 Systemic Epistemic Governance (Dominion Labs, Aug 2025)
+
+**Source:** dmnlabs.org/research/systemic-epistemic-governance/
+
+Proves four structural guarantees by construction: authoritative provenance-rootedness, non-circular promotion, execution safety, soft-tier non-authority. Separation result: non-autonomous authoritative escalation — no amount of internal derivation can move an error into authority without a fresh qualifying promotion. Independence enforced at four levels: syntactic (proved: E ∩ Γ = ∅), provenance (by construction: same-source evidence collapses to one representative — ten readings of one document are one witness, not ten), statistical, and adversarial (confirmation through a channel the actor does not control, demonstrated empirically).
+
+**Relevance to T9:** Directly addresses interpretive monoculture (detection condition 5) via provenance collapse, and witness capture via the non-circular promotion theorem. The "by construction" framing is the template for 4.5.
+
+### 11.3 Observer Independence for AI Agent Execution (IETF, Nov 2026)
+
+**Source:** draft-das-agent-cross-layer-continuity-00, nic.funet.fi. Defines observer independence across nine technical criteria: separate protection domains, independently enforced memory isolation, different privilege roots, protected hardware observation, independent data-acquisition interfaces, separately controlled measurement configuration, authenticated observation channels, independently protected event stores, different failure and compromise dependencies. Explicit warning: two observers are not automatically independent because they have different process identifiers; two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input. Introduces the ObserverIndependenceWitness artifact separating independence verification from measurement verification.
+
+**Relevance to T9:** The nine-criteria list and the shared-input warning map almost verbatim onto the interpretive monoculture condition and 4.3 (witness independence). The separation of "independence witness" from "observation" is the pattern for 4.1–4.3.
+
+### 11.4 Constitutional Invariants for Autonomous AI Action (Art Harol, Apr 2026)
+
+**Source:** SSRN abstract 6557218. Defines twelve constitutional invariants; evaluates representative systems; finds each satisfies a subset, none the full set. Gap is structural: fragment-wise satisfaction does not compose into governance. Five open problems: conformance specification, authority bootstrap, adapter trust, composition governance, adversary modelling.
+
+**Relevance to T9:** Confirms that T9-class failures cannot be patched incrementally — they require architectural treatment, supporting the 4.5 decision to adopt capability-isolation over detection-and-alert.
+
+### 11.5 Invariant Governance (invariant-governance.com, Feb 2026) — Primary Pattern Source
+
+Deterministic governance kernel: evaluates policy and signs receipts but cannot execute (no execution credentials exist). Telemetry observer: observes and computes drift scores but cannot intervene (no write channel exists). Enforcement by absence of capability — logical impossibility through credential isolation — not by rules that can be misconfigured or socially engineered. Hardware HAL Gate extends to physical impossibility via galvanic isolation.
+
+**Relevance to T9:** This is the adopted primary pattern for 4.5. The witness-as-camera-with-no-controls and kernel-as-judge-with-no-gun framing is the design language for the structural approach.
+
+### 11.6 Adjacent Findings (Noted, Not Adopted)
+
+- **CKCS / Observer Problem (Palmer, Feb 2026, SSRN 6189821):** Common-Knowledge Coordination Signals reduce interpretive variance ~76% across 10,000 synthetic trials by making shared reference structurally inevitable rather than persuasive. Identifies three regimes: Interpretive Drift, Ritual Coordination, Reference-Stabilized. Not adopted — orthogonal to T9 but potentially relevant to seam design.
+- **Epistemic Claim Architecture (GitHub fxg55647):** Neutral Witness as institutional role (not technology); stateless plural evaluation to prevent narrative lock-in. Not adopted — overlaps with 11.2/11.3.
+- **Strategic Algorithmic Monoculture (Ballestero et al., NBER, Mar 2026):** LLM agents exhibit both primary and strategic monoculture in coordination games. Confirms interpretive monoculture is an empirically observed failure mode in multi-agent LLM systems, not merely theoretical.
+- **Constitutional Consensus (arXiv 2505.19216):** Democratic paradigm for amending constitutions via consensus; three amendable components (participant set, supermajority threshold, timeout). Relevant to open question 6 — demonstrates that non-amendability of core invariants coexists with amendable parameters in practice.
+
+---
+
 ## Notes
 
-- Baseline date: 2026-12-12. Revision 1 adds T9, constitutional invariant, T9 architectural requirements, and design narrative. Incremental updates only on material changes.
-- Distinguishes confirmed facts (component capabilities, test counts) from project claims (roadmap phases, patent status).
+- Baseline date: 2026-12-12. Revision 1 added T9, constitutional invariant, T9 architectural requirements, and design narrative. Revision 2 adopts Invariant Governance structural pattern (4.5), adds research appendix (Section 11), updates gap analysis and open questions.
+- Distinguishes confirmed facts (component capabilities, test counts, paper findings) from project claims (roadmap phases, patent status).
 - No email/calendar access used.
-- Primary sources: foresight.org, edgecity.live, darkmatterlabs.org, IETF datatracker, arXiv (Containment Framework), Anthropic engineering blog.
+- Primary sources: foresight.org, edgecity.live, darkmatterlabs.org, IETF datatracker, arXiv, SSRN, Anthropic engineering blog, invariant-governance.com, dmnlabs.org.
 
 ---
 
