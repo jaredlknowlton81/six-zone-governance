@@ -1,0 +1,58 @@
+# Custodial Failure Triggers (T1–T8 Formal Definitions)
+**Date:** December 14, 2026
+**Status:** Draft — maps CUSTODIAL-AGENCY-SUBLAYER.md (C1–C5) onto the T1–T8 trigger registry in SPEC.md
+**Related:** CUSTODIAL-AGENCY-SUBLAYER.md, SPEC.md (Zone 6), right-to-leave repo
+
+## Design Rule
+Each custodial requirement (C1–C5) produces one or more machine-readable trigger definitions. A trigger fires when a boolean condition on the custodial arrangement evaluates to true. Firing produces: (1) an event logged to the Movement Log (Zone 4), (2) an escalation to the defined remediation path (Zone 6), (3) invocation of the right-to-leave transfer protocol where applicable.
+
+## Trigger Definitions
+
+### T-C1: Title-Control Blur
+- **Fires when:** The founding document does not formally separate legal title from decision rights, OR a trustee action exercises both title and control in a single transaction without beneficiary-class notification.
+- **Source requirement:** C1
+- **Severity:** Critical
+- **Remediation:** Forced amendment of the founding document within 30 days, or T1 transfer to successor custodian.
+- **Right-to-leave hook:** Beneficiary class may invoke transfer protocol immediately upon firing.
+
+### T-C2: Valuation Blackout
+- **Fires when:** No published valuation method exists at asset transfer, OR 90 days elapse without a valuation report during an active reporting interval.
+- **Source requirement:** C2
+- **Severity:** High
+- **Remediation:** Trustee must publish valuation within 14 days. Repeated firing (2x) escalates to beneficiary veto activation (T-C3).
+- **Right-to-leave hook:** None direct — informational trigger feeding T-C3.
+
+### T-C3: Veto Override
+- **Fires when:** A trustee decision changing asset purpose or risk profile proceeds without beneficiary-class veto window, OR a veto is exercised and the trustee proceeds anyway.
+- **Source requirement:** C3
+- **Severity:** Critical
+- **Remediation:** Decision reversed. Trustee suspended pending review. Second firing triggers T-C4.
+- **Right-to-leave hook:** Veto override is itself a T1 exit-obstruction event — transfer protocol available.
+
+### T-C4: Exit Obstruction
+- **Fires when:** Trustee blocks beneficiary access to information, blocks the T-C3 veto, commingles held assets, OR refuses a T1-triggered transfer.
+- **Source requirement:** C4
+- **Severity:** Critical — terminal
+- **Remediation:** Forced transfer of asset to successor custodian chosen by beneficiary class, with full provenance handover within 72 hours. Trustee loses custodial standing.
+- **Right-to-leave hook:** This IS the right-to-leave protocol in custodial form. The transfer mechanism is external to trustee control by construction.
+
+### T-C5: Perpetual Custody
+- **Fires when:** A custodial term expires without explicit beneficiary-class renewal consent, OR no sunset term exists in the founding document.
+- **Source requirement:** C5
+- **Severity:** High
+- **Remediation:** Asset transfers to direct beneficiary control by default rule, or dissolves per published dissolution protocol. Renewal requires documented consent, not silence.
+- **Right-to-leave hook:** Silence-as-consent is prohibited. Non-response defaults to transfer, not renewal.
+
+## Cross-Trigger Chains
+- T-C2 (repeated) → T-C3: valuation failure erodes the information base the veto depends on.
+- T-C3 (second firing) → T-C4: veto override is exit obstruction.
+- T-C1 → T-C4: title-control blur with no remediation path collapses directly to terminal trigger.
+- T-C5 alone does not chain to T-C4, but T-C5 + any T-C1–T-C3 firing in the same term does.
+
+## Machine-Readability Notes
+Each trigger is expressed as: condition (boolean over custodial state), severity enum, remediation action enum, and optional transfer-protocol flag. State inputs required: founding document hash, last valuation timestamp, veto-window status, commingling flag, term-expiry date. These map to fields in the Movement Log schema.
+
+## Open Questions
+1. Should T-C4's 72-hour transfer window be shortened for digital assets versus physical equity?
+2. Does the beneficiary-class sampling protocol (from C3 open question 1) need its own trigger for sampling failure?
+3. Should terminal triggers (T-C4) require a supermajority of the beneficiary class to confirm, or does single-instance firing suffice?
