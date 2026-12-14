@@ -33,6 +33,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 | File | Role |
 |------|------|
+| [DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md](DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md) | Proposed developmental sequencing: Crawl (individual integrity) → Walk (relational integrity) → Run (institutional integrity). Gates Run activation on demonstrated lower-layer capabilities. Pending audit. |
 | [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
 | [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
 | [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
@@ -49,7 +50,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Distinguishes confirmed facts from project claims.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
