@@ -37,6 +37,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 | [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
 | [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
 | [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. |
+| [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md) | Dami Lee architectural lens bridge — five themes (power, exit, compartmentalization, visibility, human scale) mapped to Zones 1–7 and T1–T9. Locked 2026-12-13. |
 | [ZONE-7-EVIDENCE-DECISION-REPORT.md](ZONE-7-EVIDENCE-DECISION-REPORT.md) | Evidence base and decision record for Zone 7. |
 | [ZONE_7_INSPIRATION.md](ZONE_7_INSPIRATION.md) | Source material and inspiration for the accountability ring. |
 | [EXTERNAL-ANCHOR.md](EXTERNAL-ANCHOR.md) | External references and anchor points. |

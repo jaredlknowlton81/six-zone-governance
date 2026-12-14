@@ -65,6 +65,16 @@ This is T1 Exit Obstruction as a rom-com premise. The Meaningful-Exit Test fails
 
 It is the anti-pattern wearing the shape of the pattern: a right on paper, impossible in practice.
 
+## Architectural Lens Cross-Reference (Dami Lee, 2026-12-13)
+
+Dami Lee’s architectural storytelling supplies a complementary “lived form” test for the same films already mapped here. Her recurring questions—how built (or designed) environments distribute authority, enable or obstruct exit, conceal responsibility through compartmentalization, and determine whether visibility produces real accountability—map directly onto the six-zone / right-to-leave frame.
+
+- **Andor / Ferrix**: human-scale resistance architecture versus the Empire’s control geometry; exit costs are personal and structural (T1); Luthen’s network is compartmentalization as both survival tool and moral hazard.
+- **Ex Machina / The Platform**: designed dependency and visibility-without-power.
+- **Coruscant-style vertical control** (referenced in her planet-city work): pure Architecture-as-Power, where height, light, mobility, and infrastructure become the enforcement layer.
+
+The core claim that bridges the two approaches: a governance system is not fully real until its physical and organizational design still allows participants to exercise the constitutional guarantees (especially the right to leave) without catastrophic personal cost. See companion note [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md) for the full five-theme mapping to Zones 1–7 and T1–T9.
+
 ## What None of These Films Have
 
 Zone 7. Every one stages the exit or its absence, but none builds the accountability ring around what the exit costs the people left behind. That is the gap the architecture fills.
