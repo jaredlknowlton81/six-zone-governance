@@ -82,6 +82,38 @@ The physical-manifestation counterpart has two layers, both tested in Tanzania b
 
 The distinction matters for the registry: Elsa fails T-C6 through missing process (no contest step installed). Aletheia fails it through missing topology (no witness channel exists at all). One is a bug; the other is the architecture.
 
+## LIOS v0.1 (2026) — The Learning Loop as Film Architecture
+
+LIOS — Living Intelligence Operating System — is not a single film but a five-film corpus with an explicit architecture: challenge, experiment, evidence, pattern, research, shared learning, funding, replication across nodes, collective intelligence. Where the nine films above each stage a failure mode, LIOS stages the positive case: what a consent-compatible learning system looks like when it works. That makes it the first mapping in this file that is not a cautionary tale.
+
+### Inventing Tomorrow (PBS) — Local Sovereignty as Experiment
+
+Young people in Oaxaca identify real problems in their communities, design solutions, test ideas, adapt, and share their learning. The film is Zone 2 in documentary form — a single node running its own experiment cycle with no external authority dictating method. The Constitutional Kernel appears only as the implicit norm that evidence beats credentials. What it lacks: any escalation path when the local experiment fails in a way that harms someone. The loop assumes good faith inside the node.
+
+### Re-Learning Hope (Unitierra, Oaxaca) — Movement Log as Lived Archive
+
+Education woven into community life, culture, and place rather than filed into institutions. This is the Movement Log and Provenance zone operating as lifestyle — patterns accumulate because they are lived, not stored. The Anti-Diffusion Rule is implicit: learning stays with the people who generated it. The gap is the same as Inventing Tomorrow's — no contest step for someone inside the community who disagrees with what the collective has decided to remember.
+
+### Challenge for Change (NFB / Fogo Island) — Cross-Network Interoperability
+
+The National Film Board of Canada put cameras in communities' hands. The films surfaced shared concerns and sparked conversations that led to community-driven solutions, traveling laterally between communities in different countries. This is Zone 4 — interoperability without hierarchy — staged as media practice rather than protocol. The meaningful contribution: it proves lateral knowledge transfer can happen without a coordinating authority, which is the standing open question in the interoperability zone. What it does not solve: who funds the next round when the pattern is proven, and what happens to the community that adopted a pattern that failed.
+
+### For Tomorrow (UNDP Accelerator Labs) — Feedback, Escalation, Remediation with Budget
+
+Five grassroots innovators in different countries show how local knowledge arises locally and travels through networks. Local nodes surface problems, the network compares, resources flow to what works. This is T1 through T8 logic with funding attached — the closest thing in the LIOS corpus to a Zone 7, because the escalation is not just narrative, it is financial. The failure mode it does not address: the node that surfaces a problem and is not selected. The Meaningful-Exit Test for the non-funded is unexamined.
+
+### Intentional Community (Brazier's Park) — Governance as Lifestyle
+
+A portrait of a long-running intentional community in the UK that explicitly treats communal life as an ongoing social experiment. This resists zoning because the governance is not a layer — it is the medium. It touches Local Governance and Consent but sits in the gap between kernel and edges, the same territory Elysian's Zone B occupies. The open question it poses for the architecture: can consent be continuous when the container is the relationship itself?
+
+### What LIOS Adds
+
+Four of five films map to four of six zones. Constitutional Kernel and Right-to-Leave have no LIOS film. LIOS assumes the loop already exists — it has no exit story and no founding constitution. It is the architecture of staying, not of leaving. That is not a criticism; it is the complement. The right-to-leave pattern supplies what LIOS cannot: the condition under which the loop may be refused.
+
+### What LIOS Does Not Have
+
+A remedy loop for the community that hosts an experiment that harms someone. A contest step inside the collective intelligence layer. A version of the Meaningful-Exit Test for the node that is not funded. LIOS is film-first — legible to outsiders, slow to operationalize — which is the inverse of the six-zone kernel's problem.
+
 ## Architectural Lens Cross-Reference (Dami Lee, 2026-12-13)
 
 Dami Lee's architectural storytelling supplies a complementary "lived form" test for the same films already mapped here. Her recurring questions—how built (or designed) environments distribute authority, enable or obstruct exit, conceal responsibility through compartmentalization, and determine whether visibility produces real accountability—map directly onto the six-zone / right-to-leave frame.
@@ -107,6 +139,7 @@ The version where the exit right is the design principle from frame one — wher
 - Is the absence of Zone 7 in cinema itself evidence of something about how stories — and institutions — prefer sacrifice to accountability?
 - Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
 - Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path to restore it?
+- LIOS inverts the question: what happens when the loop has no exit at all — is the architecture of staying complete without the architecture of leaving?
 
 ## Sources
 
@@ -121,3 +154,4 @@ The version where the exit right is the design principle from frame one — wher
 - *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
 - Elsa Health Assistant: Inspired Ideas, UNICEF Innovation Fund pilot, Tanzania. Reported coverage: ~30 providers, ~5,000 patients/month, 85% accuracy across 50 conditions, English and Swahili.
 - Aletheia: 3B-parameter model, 27,000 East African clinical cases, on-device inference, zero connectivity, 80% top-one accuracy. AI in Austere Medicine (@aiamp).
+- LIOS v0.1: "Films that Bring the Vision to Life" one-sheet. Five-film corpus (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) plus three nested loops (Individual, Ecosystem, Collective) and AI dimension (HER as mirror). Elysian companion sheet: Human Development Through Connected Infrastructure, Zones A–C, central principle that the system becomes progressively less necessary as human capability increases.
