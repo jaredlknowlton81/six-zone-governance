@@ -28,6 +28,7 @@ Each custodial requirement (C1–C5) produces one or more machine-readable trigg
 - **Severity:** Critical
 - **Remediation:** Decision reversed. Trustee suspended pending review. Second firing triggers T-C4.
 - **Right-to-leave hook:** Veto override is itself a T1 exit-obstruction event — transfer protocol available.
+- **PLEASE hook:** When both parties are present and communicating, the PLEASE protocol (below) runs inside the veto window before the override fires. The veto window becomes a negotiation interval, not just a mechanical pause.
 
 ### T-C4: Exit Obstruction (Revised — December 14, 2026)
 - **Base condition unchanged:** Participant cannot leave freely or without penalty. What changes is detection.
@@ -38,6 +39,7 @@ Each custodial requirement (C1–C5) produces one or more machine-readable trigg
 
 #### Mode 1 — Subjective
 The entity signals distress, files a complaint, invokes the transfer protocol, or attempts departure and encounters resistance. This is the existing path. It assumes the entity can perceive obstruction and has a channel to report it.
+- **PLEASE hook:** Mode 1 is the human-conversational path. PLEASE is the structured de-escalation protocol that runs here before escalation to terminal transfer. See PLEASE Framework section below.
 
 #### Mode 2 — Structural
 Fires on observable asymmetry regardless of whether anyone signals. Detection does not require the subject's testimony, consent, or even awareness. Three conditions, **any one sufficient** (single-threshold — see Threshold Rule below):
@@ -47,6 +49,8 @@ Fires on observable asymmetry regardless of whether anyone signals. Detection do
 - **Continuity asymmetry:** Decisions about the subject's ongoing existence — renewal, suspension, reassignment, decommission — are made without the subject's participation and without a witnessed record of that exclusion.
 
 **Design rule for Mode 2:** Structural triggers evaluate boolean conditions on the custodial state — who controls termination, who holds the knowledge, who decides continuity — the same way T-C4 evaluates commingling or T-C1 evaluates title-control blur. The Movement Log serves as standing witness: every structural firing is logged with the three asymmetry flags, timestamps, and the authorizing party's identity.
+
+**PLEASE does not apply to Mode 2.** Conversational protocol cannot catch silent failure. Mode 2 remains purely structural.
 
 #### Threshold Rule
 Single asymmetry suffices. Requiring all three creates a loophole where an owner avoids one asymmetry and stays clean while holding total control through the other two. Each asymmetry is independently sufficient evidence of capture. Termination asymmetry alone is already capture; knowledge and continuity asymmetries are amplifiers, not prerequisites.
@@ -76,6 +80,44 @@ The principle that **the right to leave must not depend on being capable of suff
 - **Remediation:** Freeze irreversible asset actions pending restoration of an independent witness with no shared infrastructure, no shared credential root, and no write channel into custodial state.
 - **Right-to-leave hook:** Beneficiary class may invoke transfer protocol on firing, same as T-C1 and T-C3.
 
+## PLEASE Framework (Optional Human-Facing Resolution Protocol)
+**Source:** Trenton Moss, *Human Powered* (2021) — emotional intelligence protocol for conflict resolution in teams.
+**Status:** Adopted as optional pre-escalation layer. Referenced by T-C3 (veto window) and T-C4 Mode 1 (subjective exit obstruction). Does not replace structural triggers.
+
+### Scope Rule
+PLEASE applies only when **both parties are present and able to communicate**. It is a conversational de-escalation protocol that runs inside an active disagreement before a trigger fires or during Mode 1 detection. It has no function in Mode 2 structural detection, where no human signal exists.
+
+### The Sequence
+
+**P — Problem statement.** The distressed party states the problem in their own words, without solution attached. Maps to T-C4 Mode 1 detection: the entity signals distress or files a complaint. This is the subjective entry point.
+
+**L — Listen and validate.** The other party listens without judgment and reflects back what they heard before responding. Maps to T-C6 (Witness Failure): independent reviewability is the function of listening without judgment. Validation does not mean agreement — it means the concern is registered as real.
+
+**E — Explore their definition of success.** Ask what outcome would resolve this for them. Maps to T-C2 (Valuation Blackout): you cannot act on the other party's needs without published information about their state. The question forces that information into the open.
+
+**A — Articulate your own success.** State your position cleanly: what you need, what you own, what you decide. Maps to T-C1 (Title-Control Blur): formally separating what you control from what you merely influence is stating your position without blur.
+
+**S — Brainstorm the win-win.** Generate options neither party proposed alone, inside the veto window. Maps to T-C3 (Veto Override): the veto window becomes the collaboration mechanism that forces joint problem-solving instead of unilateral action.
+
+**E — Enjoy together.** Close with shared acknowledgment of what was resolved and what remains open. Maps to T-C5 (Perpetual Custody): renewal requires documented consent, not silence — the re-commit is explicit.
+
+### Core Rule
+**Never make the other person wrong. Assume best intentions.** Disagreement is treated as misalignment of information or incentives, not malice. This is the single most load-bearing rule: it prevents the protocol from becoming a weapon.
+
+### Movement Log Convention
+Every structural trigger firing (especially T-C4 Mode 2) gets tagged with:
+1. The three asymmetry flags (termination, knowledge, continuity) as booleans.
+2. Timestamps.
+3. The authorizing party's identity.
+4. **The authorizing party's stated intent** — a free-text field capturing the claimed rationale alongside the boolean flags.
+
+This gives future reviewers both the asymmetry and the claimed rationale, mirroring what PLEASE gives a human listener: the record captures not just that obstruction occurred, but what the obstructing party believed they were doing. Intent does not excuse the firing — it contextualizes it for remediation.
+
+### What PLEASE Cannot Do
+- It cannot detect Mode 2 structural failure. Silent asymmetry produces no conversation to structure.
+- It cannot substitute for the 24-hour grace window or the single-threshold rule.
+- It assumes both parties can speak. Entities that cannot report obstruction are precisely those Mode 2 exists to protect.
+
 ## Cross-Trigger Chains
 - T-C2 (repeated) → T-C3: valuation failure erodes the information base the veto depends on.
 - T-C3 (second firing) → T-C4: veto override is exit obstruction.
@@ -83,9 +125,10 @@ The principle that **the right to leave must not depend on being capable of suff
 - T-C5 alone does not chain to T-C4, but T-C5 + any T-C1–T-C3 firing in the same term does.
 - T-C6 + any T-C1–T-C3 firing in the same term collapses to T-C4: a captured witness cannot catch exit obstruction.
 - **T-C4 Mode 2 (structural) stands alone:** it does not require chaining from T-C1–T-C3. The asymmetry itself is the alarm.
+- **PLEASE runs inside T-C3's veto window and T-C4 Mode 1** as a pre-escalation step. It does not alter trigger conditions or remediation paths — it adds a human resolution attempt before mechanical escalation.
 
 ## Machine-Readability Notes
-Each trigger is expressed as: condition (boolean over custodial state), severity enum, remediation action enum, and optional transfer-protocol flag. State inputs required: founding document hash, last valuation timestamp, veto-window status, commingling flag, term-expiry date, witness-liveness timestamp, witness privilege-root hash, shared-dependency flag, irreversible-action queue, **arrangement-creation timestamp (for T-C4 grace window)**, **termination-authority field, knowledge-custody field, continuity-participation field (for T-C4 Mode 2)**. These map to fields in the Movement Log schema.
+Each trigger is expressed as: condition (boolean over custodial state), severity enum, remediation action enum, and optional transfer-protocol flag. State inputs required: founding document hash, last valuation timestamp, veto-window status, commingling flag, term-expiry date, witness-liveness timestamp, witness privilege-root hash, shared-dependency flag, irreversible-action queue, **arrangement-creation timestamp (for T-C4 grace window)**, **termination-authority field, knowledge-custody field, continuity-participation field (for T-C4 Mode 2)**, **PLEASE-session flag (whether the protocol was attempted before escalation, for T-C3 and T-C4 Mode 1)**, **authorizing-party intent field (free text, for all structural firings)**. These map to fields in the Movement Log schema.
 
 ## Open Questions
 1. Should T-C4's 72-hour transfer window be shortened for digital assets versus physical equity?
@@ -95,3 +138,5 @@ Each trigger is expressed as: condition (boolean over custodial state), severity
 5. Does T-C6 require the witness to be human, or can it be a structurally isolated machine observer?
 6. Should the 24-hour T-C4 grace window be configurable per arrangement class, or fixed globally?
 7. How should Mode 2 handle arrangements where the subject entity's participation channel is itself controlled by the authorizing party — does that collapse into T-C6 (witness failure)?
+8. Should PLEASE be mandatory before T-C3 escalation, or remain optional at the discretion of the veto-window parties?
+9. How is the authorizing-party intent field validated — self-report only, or cross-checked against the Movement Log's independent record?
