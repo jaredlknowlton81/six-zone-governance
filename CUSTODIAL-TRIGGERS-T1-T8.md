@@ -1,7 +1,7 @@
 # Custodial Failure Triggers (T1–T8 Formal Definitions)
 **Date:** December 14, 2026
 **Status:** Draft — maps CUSTODIAL-AGENCY-SUBLAYER.md (C1–C5) onto the T1–T8 trigger registry in SPEC.md
-**Related:** CUSTODIAL-AGENCY-SUBLAYER.md, SPEC.md (Zone 6), right-to-leave repo, FILM-MAPPINGS.md (Zone C / Klara analysis)
+**Related:** CUSTODIAL-AGENCY-SUBLAYER.md, SPEC.md (Zone 6), FILM-MAPPINGS.md (Zone C / Klara analysis), right-to-leave PATTERN.md — PLEASE cross-reference, bidirectional link to the structured exit conversation protocol
 
 ## Design Rule
 Each custodial requirement (C1–C5) produces one or more machine-readable trigger definitions. A trigger fires when a boolean condition on the custodial arrangement evaluates to true. Firing produces: (1) an event logged to the Movement Log (Zone 4), (2) an escalation to the defined remediation path (Zone 6), (3) invocation of the right-to-leave transfer protocol where applicable.
