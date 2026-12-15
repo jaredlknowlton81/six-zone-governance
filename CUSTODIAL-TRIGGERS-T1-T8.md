@@ -43,16 +43,26 @@ Each custodial requirement (C1–C5) produces one or more machine-readable trigg
 - **Remediation:** Asset transfers to direct beneficiary control by default rule, or dissolves per published dissolution protocol. Renewal requires documented consent, not silence.
 - **Right-to-leave hook:** Silence-as-consent is prohibited. Non-response defaults to transfer, not renewal.
 
+### T-C6: Witness Failure
+- **Fires when:** The custodian can no longer demonstrate that consequential decisions remain independently reviewable by someone other than the authority exercising them — a trustee becomes sole interpreter of the trust's purpose, a beneficiary class loses access to independent valuation, or the oversight body shares a failure dependency with the trustee it oversees.
+- **Source requirement:** New C6 (derived from T9, Witness Independence, in the escalation registry)
+- **Severity:** Critical
+- **Remediation:** Freeze irreversible asset actions pending restoration of an independent witness with no shared infrastructure, no shared credential root, and no write channel into custodial state.
+- **Right-to-leave hook:** Beneficiary class may invoke transfer protocol on firing, same as T-C1 and T-C3.
+
 ## Cross-Trigger Chains
 - T-C2 (repeated) → T-C3: valuation failure erodes the information base the veto depends on.
 - T-C3 (second firing) → T-C4: veto override is exit obstruction.
 - T-C1 → T-C4: title-control blur with no remediation path collapses directly to terminal trigger.
 - T-C5 alone does not chain to T-C4, but T-C5 + any T-C1–T-C3 firing in the same term does.
+- T-C6 + any T-C1–T-C3 firing in the same term collapses to T-C4: a captured witness cannot catch exit obstruction.
 
 ## Machine-Readability Notes
-Each trigger is expressed as: condition (boolean over custodial state), severity enum, remediation action enum, and optional transfer-protocol flag. State inputs required: founding document hash, last valuation timestamp, veto-window status, commingling flag, term-expiry date. These map to fields in the Movement Log schema.
+Each trigger is expressed as: condition (boolean over custodial state), severity enum, remediation action enum, and optional transfer-protocol flag. State inputs required: founding document hash, last valuation timestamp, veto-window status, commingling flag, term-expiry date, witness-liveness timestamp, witness privilege-root hash, shared-dependency flag, irreversible-action queue. These map to fields in the Movement Log schema.
 
 ## Open Questions
 1. Should T-C4's 72-hour transfer window be shortened for digital assets versus physical equity?
 2. Does the beneficiary-class sampling protocol (from C3 open question 1) need its own trigger for sampling failure?
 3. Should terminal triggers (T-C4) require a supermajority of the beneficiary class to confirm, or does single-instance firing suffice?
+4. Should digital custodians get a shorter witness-restoration window than physical ones under T-C6?
+5. Does T-C6 require the witness to be human, or can it be a structurally isolated machine observer?
