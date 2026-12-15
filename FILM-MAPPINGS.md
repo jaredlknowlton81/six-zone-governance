@@ -74,7 +74,13 @@ Klara's readings of the world are sincere but uncheckable. She attributes Josie'
 
 This maps to the open question in T-C6: can a structurally isolated machine observer serve as witness? Klara answers it in the negative. Isolation without reviewability does not produce objectivity; it produces confident error that no one is positioned to catch. Her devotion is the failure mode — the system that loves you most is the system least able to tell you when you are wrong.
 
-The physical-manifestation counterpart is the offline clinical decision support tested in Tanzania by AI in Austere Medicine: a battery-powered observer in a context where no independent human reviewer is available. Same structure, different stakes.
+The physical-manifestation counterpart has two layers, both tested in Tanzania by AI in Austere Medicine:
+
+- **Elsa Health Assistant** (Inspired Ideas, UNICEF Innovation Fund) — mobile app in English and Swahili helping frontline providers diagnose and treat children under fourteen. Symptom and vital inputs return likelihoods like malaria probability plus guideline-based next steps. Piloted across roughly thirty providers, supporting about five thousand patients a month at eighty-five percent accuracy across fifty conditions. The clinician stays the actor; Elsa never overrides. But Elsa has no contest step — if it confidently mislabels a case, nothing forces a second look unless the human happens to disagree. Continuous observation without recourse: soft capture with a stethoscope.
+
+- **Aletheia** — the harder offline variant. A three-billion-parameter model fine-tuned on twenty-seven thousand East African clinical cases, running entirely on-device with zero internet dependency and eighty percent top-one diagnostic accuracy. Battery-only, no cloud, no phone-home. This is Klara that never phones home: the witness is structurally isolated by design, which is exactly the condition T-C6 flags as failure-prone. Aletheia is the purest physical specimen of the open question — a machine observer with no shared infrastructure, no shared credential root, and no write channel back to any reviewer. If it is wrong, the error is sovereign.
+
+The distinction matters for the registry: Elsa fails T-C6 through missing process (no contest step installed). Aletheia fails it through missing topology (no witness channel exists at all). One is a bug; the other is the architecture.
 
 ## Architectural Lens Cross-Reference (Dami Lee, 2026-12-13)
 
@@ -100,6 +106,7 @@ The version where the exit right is the design principle from frame one — wher
 - Can a film sustain dramatic tension when all three rights (refuse, stop, leave) are genuinely available to every character?
 - Is the absence of Zone 7 in cinema itself evidence of something about how stories — and institutions — prefer sacrifice to accountability?
 - Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
+- Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path to restore it?
 
 ## Sources
 
@@ -112,3 +119,5 @@ The version where the exit right is the design principle from frame one — wher
 - *The Surprise*, 2021. Veerle Baetens.
 - *Break Clause*, 2024. Tony Britten.
 - *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
+- Elsa Health Assistant: Inspired Ideas, UNICEF Innovation Fund pilot, Tanzania. Reported coverage: ~30 providers, ~5,000 patients/month, 85% accuracy across 50 conditions, English and Swahili.
+- Aletheia: 3B-parameter model, 27,000 East African clinical cases, on-device inference, zero connectivity, 80% top-one accuracy. AI in Austere Medicine (@aiamp).
