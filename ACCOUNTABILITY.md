@@ -67,7 +67,7 @@ If exercising exit costs the node any of the five, the exit is recorded as **obs
 
 ---
 
-## 7. Routing to Existing Triggers (T1–T9)
+## 7. Routing to Existing Triggers (T1–T10)
 
 | ID | Trigger | Remedy Addition |
 |----|---------|----------------|
@@ -80,6 +80,7 @@ If exercising exit costs the node any of the five, the exit is recorded as **obs
 | T7 | Correlated Infrastructure Failure | Cross-zone case: cost distributes proportionally to each zone's share of the correlated dependency, proven by the movement log, not self-reported. |
 | T8 | Policy Review Trigger | Freezes the offending zone's authority transfers until remediated. |
 | T9 | Witness Independence Failure | Structural cost to the designers of the witness-isolation seam; no remedy restores a witness that was never structurally independent. |
+| T10 | Witness Overreach | Block contested through independent review; witness substitution mandatory if overreach is verified. The Gavel-witness's block is itself subject to the contest step it enforces. |
 
 ---
 
@@ -117,22 +118,29 @@ That is why the log's hash-linking maps to an external seal — S3 Object Lock o
 
 ---
 
-## 11. Open Question — The Recursion
+## 11. Resolved — The Recursion
 
-Who enforces the enforcer when the accountability layer itself fails?
+**Status: RESOLVED (Dec 14, 2026).** Who enforces the enforcer when the accountability layer itself fails? Answer: the Gavel-witness — a constitutional function with blocking authority over provisional closure, permitted implementations (human, agent, rotating role), six minimum independence requirements, and a contestable block via T10. See ZONE-7-GAVEL-WITNESS.md.
 
-Zone 7 routes cost to actors, but an actor who controls Zone 7's routing controls the attribution. This is T9's witness problem applied to remedy: the system that attributes cost must itself be witnessed by something it cannot capture.
-
-Candidate approaches (not adopted):
-- External arbitration pool with no zone affiliation (mirrors T9's credential-isolation pattern)
-- Threshold attribution: cost assignment requires N-of-M independent signers from outside the owing zone
-- Cryptographic commitment: attribution rules frozen at deployment, changeable only through the same consent process as the Constitutional Kernel
-
-Flagged for prototype evaluation alongside the Zevin-style respawn mechanic.
+The prior candidate approaches (external arbitration pool, threshold attribution, cryptographic commitment) are superseded. The witness does not own final judgment — it owns the power to prevent an unsupported judgment from becoming provisionally closed. Its block is itself contestable, so the gate cannot become a throne. Substitution is mandatory if independence is compromised.
 
 ---
 
-## 12. Revised Altitude Table
+## 12. Zone 7 File Index
+
+| File | Role |
+|------|------|
+| ZONE-7-GAVEL-WITNESS.md | Constitutional witness function: independence, blocking authority, substitution, attestation format |
+| ZONE-7-FUNDING-CLASSIFICATION.md | Actual-access threshold, independent disposal, reassessment triggers |
+| ZONE-7-RE-CONTESTATION.md | Three-tier reopening: bounded ordinary, anytime for new evidence, no expiration for continuing harm |
+| ZONE-7-VISUAL-RENDERING.md | LIOS-readable visual cross-section directive using the Zone 7 diagram as template |
+| ZONE-7-EVIDENCE-DECISION-REPORT.md | Evidence and decision record for the Zone 7 design pass |
+
+Cross-repo: the Unfunded-Node Exit Protocol lives in jaredlknowlton81/right-to-leave as UNFUNDED-NODE-EXIT-PROTOCOL.md — the Minimum Exit Floor implementation of the Meaningful-Exit Test for nodes the experiment starved.
+
+---
+
+## 13. Revised Altitude Table
 
 | Altitude | Governing Principle |
 |----------|--------------------|
