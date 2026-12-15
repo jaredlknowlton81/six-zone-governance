@@ -20,6 +20,7 @@ These films are not decoration. Each one stages a specific failure mode of conse
 | Destiny mistaken for choice | *The Matrix* (1999) | Prophecy as non-negotiable constraint |
 | Escape mistaken for justice | *Ex Machina* (2014) | Right-to-leave as climax, no remedy for the enabler |
 | Contractual obligation mistaken for meaningful consent | *Break Clause* (2024), *The Surprise* (2021) | Exit right on paper, structurally denied |
+| Witness mistaken for understanding | *Klara and the Sun* (2021) | T-C6 Witness Failure — devotion without independent review |
 
 ## Case-by-Case Mappings
 
@@ -65,11 +66,21 @@ This is T1 Exit Obstruction as a rom-com premise. The Meaningful-Exit Test fails
 
 It is the anti-pattern wearing the shape of the pattern: a right on paper, impossible in practice.
 
+### Klara and the Sun (2021) — Witness Failure as Devotion
+
+Klara is an Artificial Friend purchased to accompany Josie, a sick child. Her entire existence is structured as witness: she observes, she interprets, she draws conclusions from incomplete data, and she acts on them with total commitment. She is the purest case of T-C6 Witness Failure in fiction — a witness whose devotion is total and whose independence is zero.
+
+Klara's readings of the world are sincere but uncheckable. She attributes Josie's recovery to the Sun's intervention because that is the frame she was built with. No independent observer validates her interpretation; no mechanism exists for Josie or the family to contest what Klara believes she is seeing. The family treats her observations as authoritative precisely because she is not human — the non-human witness is granted epistemic privilege that a human witness would have to earn through review.
+
+This maps to the open question in T-C6: can a structurally isolated machine observer serve as witness? Klara answers it in the negative. Isolation without reviewability does not produce objectivity; it produces confident error that no one is positioned to catch. Her devotion is the failure mode — the system that loves you most is the system least able to tell you when you are wrong.
+
+The physical-manifestation counterpart is the offline clinical decision support tested in Tanzania by AI in Austere Medicine: a battery-powered observer in a context where no independent human reviewer is available. Same structure, different stakes.
+
 ## Architectural Lens Cross-Reference (Dami Lee, 2026-12-13)
 
-Dami Lee’s architectural storytelling supplies a complementary “lived form” test for the same films already mapped here. Her recurring questions—how built (or designed) environments distribute authority, enable or obstruct exit, conceal responsibility through compartmentalization, and determine whether visibility produces real accountability—map directly onto the six-zone / right-to-leave frame.
+Dami Lee's architectural storytelling supplies a complementary "lived form" test for the same films already mapped here. Her recurring questions—how built (or designed) environments distribute authority, enable or obstruct exit, conceal responsibility through compartmentalization, and determine whether visibility produces real accountability—map directly onto the six-zone / right-to-leave frame.
 
-- **Andor / Ferrix**: human-scale resistance architecture versus the Empire’s control geometry; exit costs are personal and structural (T1); Luthen’s network is compartmentalization as both survival tool and moral hazard.
+- **Andor / Ferrix**: human-scale resistance architecture versus the Empire's control geometry; exit costs are personal and structural (T1); Luthen's network is compartmentalization as both survival tool and moral hazard.
 - **Ex Machina / The Platform**: designed dependency and visibility-without-power.
 - **Coruscant-style vertical control** (referenced in her planet-city work): pure Architecture-as-Power, where height, light, mobility, and infrastructure become the enforcement layer.
 
@@ -88,6 +99,7 @@ The version where the exit right is the design principle from frame one — wher
 - Does any filmmaker treat exit rights as an explicit design principle rather than a plot device?
 - Can a film sustain dramatic tension when all three rights (refuse, stop, leave) are genuinely available to every character?
 - Is the absence of Zone 7 in cinema itself evidence of something about how stories — and institutions — prefer sacrifice to accountability?
+- Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
 
 ## Sources
 
@@ -99,3 +111,4 @@ The version where the exit right is the design principle from frame one — wher
 - *I'm Your Man*, 2021. Maria Schrader.
 - *The Surprise*, 2021. Veerle Baetens.
 - *Break Clause*, 2024. Tony Britten.
+- *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
