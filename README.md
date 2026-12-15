@@ -37,7 +37,11 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 | [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
 | [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
 | [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
-| [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. |
+| [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. Includes LIOS v0.1 five-film corpus mapping (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) — the architecture of staying, complementing right-to-leave. |
+| [ELYSIAN.md](ELYSIAN.md) | Elysian three-zone human development model (Zone C infrastructure-carries-load → Zone B shared → Zone A agency-generates-infrastructure), central principle that the system becomes progressively less necessary, AI companion progression, foundation-of-growth pathway. Cross-references fracture test and audit files. |
+| [ELYSIAN-FRACTURE-T1-AMENDMENT.md](ELYSIAN-FRACTURE-T1-AMENDMENT.md) | Fracture test procedure for Elysian Zone C: Illich fourth criterion as structured ledger entry, resource-exhaustion field. |
+| [MOVEMENT-LOG-ELYSIAN-EXTENSION.md](MOVEMENT-LOG-ELYSIAN-EXTENSION.md) | Movement Log Elysian audit extension: structured zone scores, fracture outcomes, care-check results. |
+| [ZONE-C-CARE-CHECK-PASSING-CONDITION.md](ZONE-C-CARE-CHECK-PASSING-CONDITION.md) | Zone C companion amendment: measurable passing condition for non-substitutive care check, tied to right-to-remain-capable. |
 | [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md) | Dami Lee architectural lens bridge — five themes (power, exit, compartmentalization, visibility, human scale) mapped to Zones 1–7 and T1–T9. Locked 2026-12-13. |
 | [ZONE-7-EVIDENCE-DECISION-REPORT.md](ZONE-7-EVIDENCE-DECISION-REPORT.md) | Evidence base and decision record for Zone 7. |
 | [ZONE_7_INSPIRATION.md](ZONE_7_INSPIRATION.md) | Source material and inspiration for the accountability ring. |
@@ -50,7 +54,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
