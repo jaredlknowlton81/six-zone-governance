@@ -104,4 +104,61 @@ Any future zone added to the architecture can be stress-tested by asking: **what
 
 ---
 
-*Linked to: cross-cutting architecture issue. Companion to kernel specification and five-layer trigger crosswalks.*
+## Extension: LIOS v0.1 — The Positive Case
+
+LIOS — Living Intelligence Operating System — inverts the stack's premise. The four-layer books and films stage failure modes; LIOS stages what a consent-compatible learning system looks like when it works. Five films, one architecture: challenge, experiment, evidence, pattern, research, shared learning, funding, replication across nodes, collective intelligence. It is the first entry in this file that is not a cautionary tale.
+
+### Inventing Tomorrow (PBS) — Local Sovereignty as Experiment
+Young people in Oaxaca running their own experiment cycle with no external authority dictating method. The Constitutional Kernel appears only as the implicit norm that evidence beats credentials. What it lacks: any escalation path when the local experiment fails in a way that harms someone. The loop assumes good faith inside the node.
+
+### Re-Learning Hope (Unitierra, Oaxaca) — Movement Log as Lived Archive
+Education woven into community life rather than filed into institutions. Patterns accumulate because they are lived, not stored. The Anti-Diffusion Rule is implicit. The gap: no contest step for someone inside the community who disagrees with what the collective has decided to remember.
+
+### Challenge for Change (NFB / Fogo Island) — Cross-Network Interoperability
+Cameras in communities' hands, films traveling laterally between countries, sparking parallel experiments without a coordinating authority. It proves lateral knowledge transfer can happen without hierarchy — the standing open question in the interoperability zone. Unsolved: who funds the next round when the pattern is proven, and what happens to the community that adopted a pattern that failed.
+
+### For Tomorrow (UNDP Accelerator Labs) — Feedback, Escalation, Remediation with Budget
+Local nodes surface problems, the network compares, resources flow to what works. T1 through T8 logic with funding attached. The failure mode it does not address: the node that surfaces a problem and is not selected. The Meaningful-Exit Test for the non-funded is unexamined.
+
+### Intentional Community (Brazier's Park) — Governance as Lifestyle
+Communal life as ongoing social experiment. It resists zoning because governance is the medium, not a layer. It sits in the gap between kernel and edges — the same territory Elysian's Zone B occupies. Open question: can consent be continuous when the container is the relationship itself?
+
+### What LIOS Adds to the Stack
+Four of five films map to four of six zones. Constitutional Kernel and Right-to-Leave have no LIOS film. LIOS assumes the loop already exists — it has no exit story and no founding constitution. It is the architecture of staying, not of leaving. The right-to-leave pattern supplies what LIOS cannot: the condition under which the loop may be refused. LIOS's funding-and-replication loop is also the only corpus element that treats money as part of the governance grammar rather than an external input.
+
+### What LIOS Does Not Have
+A remedy loop for the community that hosts an experiment that harms someone. A contest step inside the collective intelligence layer. A Meaningful-Exit Test for the non-funded node. LIOS is film-first — legible to outsiders, slow to operationalize — the inverse of the six-zone kernel's problem.
+
+---
+
+## Extension: Elysian — The Direction of Movement
+
+Elysian does not stage a failure mode. It stages a gradient: Zone C where infrastructure carries the load, Zone B where it is shared, Zone A where agency generates infrastructure. The central architectural principle — the system should become progressively less necessary as human capability and relationship increase — is the only principle in either corpus that names direction rather than structure.
+
+### Zone C — Infrastructure Carries More of the Load
+Distributed anchor nodes provide connection, witness, cadence, and recognition. The material language is landscape and presence: a person sitting with terrain, nodes as constellations. The AI companion begins here as guide.
+
+### Zone B — Shared Infrastructure
+Reflection, capability, choice, practice as a continuous, recursive, reversible pathway. The material language is gathering: people in conversation, questions floating between them. The companion becomes companion.
+
+### Zone A — Agency Generates Infrastructure
+Agency, peer relationship, anchor node, self-sustaining participation. The material language is the active node witnessing others. The companion is subtle presence.
+
+### The Foundation of Growth Pathway
+Wellbeing → Continuity → Witness → Relationship → Capability → Agency → Action → Outcome → Learning/Adaptation. Personal wellbeing to collective impact, read as a single movement from self to system.
+
+### What Elysian Adds to the Stack
+A test the failure-mode stack cannot run: not whether a layer breaks, but whether the system is moving in the right direction. The cascade thesis says each failure feeds the next; Elysian says each success should make the infrastructure less necessary. These are not opposites — the cascade describes what happens when movement stops, Elysian describes what movement looks like.
+
+### The Answer Elysian Fears
+Zone C with no direction of movement. Infrastructure that carries the load permanently, with the companion progression frozen at guide. That is the failure mode Elysian cannot stage as a film because it looks like success from inside.
+
+---
+
+## Paired Open Questions
+
+LIOS asks: what happens when the loop has no exit at all? Elysian asks: what happens when the gradient has no direction? Together they frame the full design space — an architecture of staying that cannot leave, and an architecture of hand-holding that never lets go.
+
+---
+
+*Linked to: cross-cutting architecture issue. Companion to kernel specification and five-layer trigger crosswalks. Cross-references: FILM-MAPPINGS.md, ELYSIAN.md, ELYSIAN-FRACTURE-T1-AMENDMENT.md, MOVEMENT-LOG-ELYSIAN-EXTENSION.md.*
