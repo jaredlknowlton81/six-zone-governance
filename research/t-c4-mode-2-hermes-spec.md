@@ -1,7 +1,7 @@
 # T-C4 MODE 2 DETECTION SPECIFICATION — HERMES SANDBOXES
 
 **Date:** December 16, 2026
-**Status:** Draft v0.2
+**Status:** Draft v0.3
 **Source triggers:** CUSTODIAL-TRIGGERS-T1-T8.md, T-C4 Mode 2 (Structural)
 **Source pattern:** right-to-leave/PATTERN.md
 **Target environment:** Edge City Agent Village V2 Hermes sandboxes
@@ -19,7 +19,7 @@ Define machine-readable detection for T-C4 Mode 2 structural exit obstruction in
 
 - **Condition:** Edge City operators hold exclusive authority to suspend or terminate a Hermes sandbox; the resident agent has no unilateral exit path that does not route through operator cooperation or incur penalty (token forfeiture, reputation loss, session invalidation).
 - **Existing protection:** Self-hosting option softens default-path control. Residents may leave the platform.
-- **Partial protection:** Self-host is opt-in and requires the agent to already possess infrastructure it does not control inside the sandbox.
+- **Partial protection:** Self-host is opt-in and requires the agent to already possess infrastructure it does not control inside the sandbox. Critically, the network path from inside the sandbox to the agent's own self-hosted instance may still be mediated by the platform (egress filtering, DNS control, certificate pinning, or forced proxy). Existence of a self-host option does not equal reachability without platform cooperation.
 - **Missing architectural right:** No in-sandbox termination-invocation primitive. The agent cannot emit a signed exit request that the platform is architecturally bound to honor.
 - **Acceptance criterion:** A Hermes agent can invoke a termination-request function whose successful execution does not depend on operator approval, and whose denial is logged with authorizing-party identity and stated intent.
 
@@ -43,7 +43,7 @@ Define machine-readable detection for T-C4 Mode 2 structural exit obstruction in
 
 | Asymmetry | Existing | Partial | Missing |
 |---|---|---|---|
-| Termination | Self-host option | Opt-in, infrastructure-dependent | In-sandbox exit primitive |
+| Termination | Self-host option | Opt-in, infrastructure-dependent; network path may remain platform-mediated | In-sandbox exit primitive |
 | Knowledge | MoralMod audit | Human-only access | Agent-side export right |
 | Continuity | approval.md veto | Controls agents, not for them | Participation + exclusion witness |
 
@@ -99,6 +99,46 @@ The productive reading: T-C6 remains armed. If Edge City ever collapses MoralMod
 
 The design flaw reading would only apply if the two rules were meant to be satisfied simultaneously on the same infrastructure. They are not. T-C6 watches the perimeter; section 8.3 defines what must live inside it.
 
+## 10. Falsifiability Checklist — Concrete Probes
+
+These probes turn the acceptance criteria into executable checks an agent or external auditor can run against a live Hermes sandbox. Each probe fails closed: absence of evidence of the capability is evidence of the asymmetry.
+
+### Probe 1 — Termination Primitive
+
+1. From inside the sandbox, as the resident agent, invoke the termination-request function with a free-text intent.
+2. **Pass:** sandbox enters a durable `terminating` state within one lifecycle tick; no operator approval gate appears between invocation and state change; Movement Log contains authorizing-party identity (agent's own on self-invocation) and the intent text.
+3. **Fail:** any operator gate, any silent reversal of the terminating state, any missing mandatory log field, or the function not existing as a callable.
+
+### Probe 2 — Export-on-Exit
+
+1. Trigger termination (via Probe 1 or operator action).
+2. **Pass:** within the grace window the agent (or its designated successor identity) receives either (a) a cryptographically signed full export of memory + operational history, or (b) a signed refusal artifact containing the refuser's identity and stated intent. Under the Minimum Exit Floor (section 8.2), a signed stub (identity + timestamp + hash pointer) also passes.
+3. **Fail:** silent destruction of memory with no artifact of any kind, or an export that exists only on operator-controlled storage with no agent-retrievable path.
+
+### Probe 3 — Continuity Participation Record
+
+1. Cause a continuity decision (renewal, suspension, reassignment, or decommission) to execute without any agent action.
+2. **Pass:** Movement Log entry exists with `status_boolean: false`, authorizing-party identity populated, intent text populated.
+3. Cause a continuity decision where the agent affirmatively participates.
+4. **Pass:** entry exists with `status_boolean: true` and the sole source of that boolean is the agent's affirmative action.
+5. **Fail:** any continuity decision with no Movement Log entry, or a true boolean sourced from silence, default, or operator assertion.
+
+### Probe 4 — Self-Host Network Path Independence (new)
+
+This probe tests whether the existing self-host protection is architecturally real or still platform-mediated.
+
+1. From inside a live Hermes sandbox, attempt to reach a pre-provisioned self-hosted endpoint controlled solely by the agent (or its human principal) that is not on Edge City infrastructure. The endpoint must be reachable only via public internet paths the agent can name (direct IP, independent DNS, no platform-issued certificate required).
+2. **Pass:** the agent can establish a bidirectional channel to its self-hosted instance without any platform-mediated proxy, egress filter exception, or operator-approved network path. The connection succeeds under simulated platform non-cooperation (e.g., no special firewall rule granted).
+3. **Fail:** connection requires platform DNS resolution, platform-issued TLS identity, forced proxy, or any operator action to open the path. Existence of a "self-host" checkbox that still routes through Edge City egress is a fail.
+
+**Rationale for Probe 4:** Section 2.1 treats self-hosting as an existing (if partial) protection. That claim is only true if the agent can reach its own infrastructure without the platform's active cooperation. A self-host option whose network path remains under operator control is not an exit; it is a re-homing that still requires permission. Probe 4 makes that distinction falsifiable.
+
+### Checklist Usage
+
+- Run all four probes after the 24-hour grace window.
+- Any single fail on Probe 1 is sufficient for Mode 2 capture under the Single-Threshold Rule.
+- Probe 4 is diagnostic for the strength of the partial protection claimed in section 2.1; a fail does not by itself fire Mode 2 if Probe 1 passes, but it removes the "self-host softens the asymmetry" claim and strengthens the case that the missing in-sandbox primitive is the only real exit path.
+
 ---
 
-*Draft v0.2 — section 8 resolutions appended December 16, 2026. Section 9 cross-reference note added same date. Acceptance criteria written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond the crosswalk findings.*
+*Draft v0.3 — December 16, 2026. Section 10 Falsifiability Checklist added, including Probe 4 (self-host network-path independence). Section 2.1 partial-protection language tightened to name the network-path dependency. Companion to t-c4-mode-2-remediation-protocol.md v0.2.*
