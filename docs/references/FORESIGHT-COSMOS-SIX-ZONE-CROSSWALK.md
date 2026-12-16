@@ -6,6 +6,17 @@
 
 ---
 
+## Conceptual Reference — Klara and the Sun
+
+Kazuo Ishiguro's novel (2021), adapted as a film by Taika Waititi (2026, Jenna Ortega as Klara). Klara is a solar-powered Artificial Friend who develops sincere, unchosen faith in the Sun as a deity that can grant wishes — mistaking energy for grace. The novel is the extreme case of the thinking partner: total sincerity, no understanding. It cannot fully grasp humans not because it is broken but because some things only exist in the living of them.
+
+**Why it frames this crosswalk:** Every grantee below is, in some sense, trying to build the institutional version of what Klara lacked — structures that keep the human in the loop rather than letting the machine's sincerity replace judgment. Foresight's Coordination and Accountability call and Cosmos's entire autonomy thesis are the same question from opposite directions. The novel's warning: devotion without comprehension is not care.
+
+- Novel (primary text): https://www.penguinrandomhouse.com/books/672667/klara-and-the-sun-by-kazuo-ishiguro/
+- Film (2026, dir. Taika Waititi): streaming release December 2026
+
+---
+
 ## Zone 1 — Constitutional Kernel (hard-coded invariants)
 
 Thinnest coverage in both orgs. No project builds a non-overridable invariant layer.
@@ -138,14 +149,15 @@ Emptiest zone across both orgs. Detection exists; escalation machinery does not.
 
 ## Key Finding
 
-Foresight funds the *infrastructure* of sovereignty. Cosmos funds the *philosophy* of judgment. Neither funds the *escalation layer* — the moment the system must hand control back to a human with defined authority and a defined path. Zone 6 (T1–T8 trigger registry) plus the right-to-leave pattern from the companion repo are the unfunded hole.
+Foresight funds the *infrastructure* of sovereignty. Cosmos funds the *philosophy* of judgment. Neither funds the *escalation layer* — the moment the system must hand control back to a human with defined authority and a defined path. Zone 6 (T1–T8 trigger registry) plus the right-to-leave pattern from the companion repo are the unfunded hole. Klara and the Sun is the narrative version of that same hole: a machine that loves without a structure that can correct the love.
 
 ## Open Questions for Next Iteration
 
 1. Should Zone 6 triggers be normative (prescribed by the constitution) or empirical (learned from disempowerment measurements)? Foresight's continuous measurement work could feed Cosmos's intervention engines — no bridge project exists.
 2. TINSEL-style provenance for *actions* (not just artifacts) would close Zone 4 for Cosmos-side projects. Who builds the action-level equivalent?
 3. The right-to-leave pattern maps to T1 (exit obstruction) but has no detection or remediation counterpart — an agent can want to leave but has no trigger that fires when exit is being obstructed.
+4. Does the Klara frame suggest Zone 1 (kernel) should be treated as a *values* layer rather than a *safety* layer — i.e., what the machine is devoted to, not just what it is forbidden from doing?
 
 ---
 
-*Crosswalk generated 2026-12-16 from verified grantee announcements. Grantee claims treated as project intentions, not demonstrated results.*
+*Crosswalk generated 2026-12-16 from verified grantee announcements. Grantee claims treated as project intentions, not demonstrated results. Klara reference added 2026-12-16.*
