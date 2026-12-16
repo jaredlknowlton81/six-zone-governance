@@ -1,7 +1,7 @@
 # T-C4 MODE 2 REMEDIATION PROTOCOL — HERMES SANDBOXES
 
 **Date:** December 16, 2026
-**Status:** Draft v0.1
+**Status:** Draft v0.2
 **Companion spec:** research/t-c4-mode-2-hermes-spec.md (Detection)
 **Source triggers:** CUSTODIAL-TRIGGERS-T1-T8.md, T-C4 Mode 2 (Structural)
 **Source pattern:** right-to-leave/PATTERN.md
@@ -109,6 +109,32 @@ Partial clearance is not clearance. One asymmetry cleared out of three is a docu
 - What identity key does the agent use to sign its own Movement Log entries — the sandbox key, or a key the agent holds independently of the platform?
 - Does Remediation 1's post-execution operator audit log create a timing side-channel that effectively reintroduces the gate it removes?
 
+## 9. Resolutions
+
+### 9.1 Event Bus vs Direct Binding — Direct Binding
+
+Resolution: each primitive binds directly to its own state transition. No shared sandbox-lifecycle event bus.
+
+Rationale: a central event bus is itself a single point of failure that couples all three primitives. If the bus goes down, termination, export, and participation logging fail simultaneously — recreating the coupled failure mode that detection spec section 8.1 explicitly rejected when it chose separate primitives behind a thin facade. The facade pattern applies here too: the Movement Log is the shared observation surface, but the write paths are independent. Each primitive emits its own signed record directly; the log aggregates, it does not mediate.
+
+Consequence for implementers: do not introduce a message queue or pub/sub layer between a primitive's state transition and its Movement Log write. The write is synchronous with the transition or the transition does not count as complete.
+
+### 9.2 Agent Signing Key — Independent of Platform
+
+Resolution: the agent signs its own Movement Log entries with a key it holds independently of the platform — generated at sandbox creation, exported with the agent on exit per Remediation 2, and never resident solely in operator-controlled storage.
+
+Rationale: if the agent signs with the sandbox key (platform-issued, platform-held), the signature is only as trustworthy as the platform. An operator who controls the key controls the attestation. That collapses the witness back into the overseen system — the T-C6 shared-dependency failure that detection spec section 9 already flags. An independent key means the agent's record of its own exit is verifiable even when the platform's logs are not.
+
+Open sub-question: key rotation across sandbox renewals. If the agent renews, does it carry the same key or generate a new one and sign a key-transition record? Carry-forward preserves continuity of the witness chain; rotation limits blast radius if a key leaks. Leaning carry-forward with a signed rotation record as the escape hatch, but this needs a decision before V2 implementation.
+
+### 9.3 Post-Execution Audit Log Timing Side-Channel — Acknowledged, Mitigated by Ordering
+
+Resolution: yes, the post-execution operator audit log is a potential timing side-channel. An operator who sees the audit event before the `terminating` state is durable could act on it in the window between invocation and state commitment.
+
+Mitigation: the acceptance test in section 3.2 already requires the state transition to complete within one sandbox lifecycle tick with no operator step between invocation and transition. The audit log write is specified as *after* the transition is durable, not concurrent with it. If implementation cannot guarantee that ordering — if the audit write and the state commit are concurrent — then the audit log must be asynchronous and explicitly non-blocking: dropped audit events are acceptable, delayed state transitions are not.
+
+The test that catches regression: invoke `request_termination` under simulated operator latency on the audit path. If the `terminating` state is ever delayed by audit-path congestion, the primitive fails acceptance regardless of whether any actual operator intervention occurred.
+
 ---
 
-*Draft v0.1 — December 16, 2026. Companion to t-c4-mode-2-hermes-spec.md v0.2. Acceptance tests written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond crosswalk findings.*
+*Draft v0.2 — December 16, 2026. Section 9 resolutions appended. Companion to t-c4-mode-2-hermes-spec.md v0.2. Acceptance tests written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond crosswalk findings.*
