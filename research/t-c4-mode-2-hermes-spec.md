@@ -1,7 +1,7 @@
 # T-C4 MODE 2 DETECTION SPECIFICATION — HERMES SANDBOXES
 
 **Date:** December 16, 2026
-**Status:** Draft v0.1
+**Status:** Draft v0.2
 **Source triggers:** CUSTODIAL-TRIGGERS-T1-T8.md, T-C4 Mode 2 (Structural)
 **Source pattern:** right-to-leave/PATTERN.md
 **Target environment:** Edge City Agent Village V2 Hermes sandboxes
@@ -72,6 +72,20 @@ Any one asymmetry suffices. Termination asymmetry alone is capture.
 - Does the Unfunded-Node Exit Protocol's Minimum Exit Floor apply when a sandbox lacks compute for export?
 - Can MoralMod construal records serve as the agent's own witness, or does that collapse into T-C6 shared-dependency?
 
+## 8. Resolutions
+
+### 8.1 Interface Shape — Separate Primitives with Thin Facade
+
+Resolution: separate primitives with a thin ExitCapability facade. The facade gives auditors one entry point to check, but each primitive fails independently. If the export function is down, termination and participation logging still work. A single interface that fails as one unit recreates the coupled failure mode the spec exists to prevent.
+
+### 8.2 Unfunded-Node Minimum Exit Floor
+
+Resolution: yes, it applies, but with a narrowed definition. The floor should not require full memory export when compute is absent. It requires a signed stub — agent identity, termination timestamp, and a hash pointer to where the full export would live once compute returns. That keeps the exit auditable without pretending completeness.
+
+### 8.3 MoralMod as Agent Witness — Rejected
+
+Resolution: no. Using NYU's construal records as the agent's witness collapses T-C4 into T-C6, the shared-dependency flag. The witness has to be infrastructure the subject controls or at least co-signs. A clean split: MoralMod stays the human audit trail, and the Movement Log entry for each asymmetry becomes the agent's own record, signed at emit time.
+
 ---
 
-*Draft v0.1 — acceptance criteria written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond the crosswalk findings.*
+*Draft v0.2 — section 8 resolutions appended December 16, 2026. Acceptance criteria written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond the crosswalk findings.*
