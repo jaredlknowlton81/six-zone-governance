@@ -86,6 +86,19 @@ Resolution: yes, it applies, but with a narrowed definition. The floor should no
 
 Resolution: no. Using NYU's construal records as the agent's witness collapses T-C4 into T-C6, the shared-dependency flag. The witness has to be infrastructure the subject controls or at least co-signs. A clean split: MoralMod stays the human audit trail, and the Movement Log entry for each asymmetry becomes the agent's own record, signed at emit time.
 
+## 9. Cross-Reference Note — T-C6 Tension
+
+Section 8.3's rejection of MoralMod as the agent's witness creates a deliberate tension with the six-zone repo's T-C6 shared-dependency trigger, which flags exactly this pattern: the witness sharing infrastructure with the system it oversees (NYU's Ethical Intelligence Lab as both MoralMod builder and Edge City build partner).
+
+This is not a contradiction to resolve by softening either rule. It is a dual-use designation by design:
+
+- **T-C6** detects the *structural risk* — one party controlling both the audit trail and the thing audited.
+- **Section 8.3** enforces the *remediation* — the agent's own witness must be independently signed, even while MoralMod continues serving the human audit function on shared infrastructure.
+
+The productive reading: T-C6 remains armed. If Edge City ever collapses MoralMod and the Movement Log into a single store, or routes agent-signed exit records through NYU-controlled channels, T-C6 fires and T-C4 Mode 2 detection degrades to behavioral-instruction status — the exact failure mode section 4 prohibits.
+
+The design flaw reading would only apply if the two rules were meant to be satisfied simultaneously on the same infrastructure. They are not. T-C6 watches the perimeter; section 8.3 defines what must live inside it.
+
 ---
 
-*Draft v0.2 — section 8 resolutions appended December 16, 2026. Acceptance criteria written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond the crosswalk findings.*
+*Draft v0.2 — section 8 resolutions appended December 16, 2026. Section 9 cross-reference note added same date. Acceptance criteria written to be falsifiable against the actual V2 API surface. Hermes sandbox internals not yet verified beyond the crosswalk findings.*
