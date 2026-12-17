@@ -1,24 +1,19 @@
 # Release Notes — v0.3
-
-**Date:** December 17, 2026
-**Repository:** jaredlknowlton81/six-zone-governance
-**Milestone:** Q1 2027 Governance Foundation (Identity + Openness pillar)
-
----
+### December 17, 2026
 
 ## Summary
 
-Version 0.3 consolidates the constitutional architecture into a single canonical reference and locks the governing maturity classification for the Crawl-Walk-Run developmental framework.
+Version 0.3 merges the constitutional architecture into a single canonical reference entry point and locks in the governing maturity classification for the Crawl-Walk-Run developmental framework. This release marks the Q1 2027 Governance foundation milestone: a publicly accessible, versioned framework with coherent docs and an explicit purpose statement.
 
-## Changes
+## What Changed
 
-### 1. Canonical Reference Merge
+1. **CANONICAL-REFERENCE.md** — New consolidated entry point. States the load-bearing claim (exit as the condition of legitimacy), the concentric hierarchical spine, the Crawl-Walk-Run sequence with reverse edges and protective bypasses, Zone 7 condensed, Zone 8 with T10–T12, three supporting policies (Right to Remain Unresolved, PLEASE Framework, Livelihood vs 80,000 Hours), the ODIN contrast, Agent Village fit, and a component status matrix. Indexes existing deep-dive files rather than duplicating them.
 
-`CANONICAL-REFERENCE.md` is the new consolidated entry point. It states the load-bearing claim (exit as the condition of legitimacy), the concentric hierarchical spine, the Crawl-Walk-Run developmental sequence with reverse edges and protective bypasses, Zone 7 condensed, Zone 8 with T10–T12, the three supporting policies (Right to Remain Unresolved, PLEASE Framework, Livelihood vs 80,000 Hours), the ODIN contrast, Agent Village operational fit, and a component status matrix with authoritative file pointers. Deep-dive files remain authoritative for detail; the canonical reference is the map.
+2. **DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md** — Updated with the maturity classification table at the top and the governing principle appended to Section 6.2 (Developmental Promotion Criteria).
 
-### 2. Maturity Classification — Locked
+3. **RELEASE-NOTES-v0.3.md** — This file. Serves as the tag annotation for v0.3.
 
-This is the governing maturity classification for the Crawl-Walk-Run framework:
+## Maturity Classification — Governing Rule
 
 | Stage | Status | Interpretation |
 |-------|--------|----------------|
@@ -30,45 +25,36 @@ The distinction is important: architectural definition is not evidence of operat
 
 This classification is explicit in:
 
-- `CANONICAL-REFERENCE.md` (Section 0 + status matrix Maturity column)
-- `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` (Section 0 + Section 6.2 closing)
+- CANONICAL-REFERENCE.md (Section 0 + Section 9 status matrix)
+- DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md (header + Section 6.2)
 - This file (RELEASE-NOTES-v0.3.md)
-- The governance status matrix in the canonical reference
+- The governance status matrix (CANONICAL-REFERENCE.md Section 9)
 
 No stage should be promoted without demonstrated evidence and an explicit status change.
 
-### 3. Governing Principle
+**Governing principle:** A capability is not mature because it has been documented; it is mature when it has been demonstrated and validated.
 
-> A capability is not mature because it has been documented; it is mature when it has been demonstrated and validated.
+## Explicit Status at Release
 
-### 4. Current State
+- **Crawl:** Proposed. Not yet demonstrated. Individual integrity capabilities (Right-to-Leave, Pi-Brain) are specified but not validated under operating conditions.
+- **Walk:** Proposed. Not yet demonstrated. Relational integrity capabilities (Zone Zero, Disagreement Packets, Sociocratic Consent) are specified but not validated between agents.
+- **Run:** Provisional. Designed, not yet validated. Six-Zone Architecture, Zone 7, and T1–T12 Registry exist as specification; operational activation remains gated on Crawl and Walk evidence.
+- **Zone 8:** Proposed — Research Appendix Only. Not adopted.
+- **Zones 1–7:** Drafted. Zone 7 recursion resolved via Gavel-Witness (Dec 14, 2026).
 
-- **Crawl:** Proposed. Not yet demonstrated. Individual integrity (Right-to-Leave, Pi-Brain) specified but not validated under operating conditions.
-- **Walk:** Proposed. Not yet demonstrated. Relational integrity (Zone Zero, Disagreement Packets, Sociocratic Consent) specified but not validated between agents.
-- **Run:** Provisional. Designed, not yet validated. Six-Zone Architecture, Zone 7, T1–T12 Registry preserved as blueprint; operational activation gated on Crawl and Walk evidence.
-- **Zone 8:** Research appendix only. Not adopted. T10–T12 proposed as refinements of T9.
+## Q1 2027 Governance Milestone Alignment
 
-## Promotion Rule
+Per the 2027 Life Plan, the Governance pillar target for Q1 is: "Public foundation: clear publicly accessible framework via Six-Zone Governance or Right-to-Leave (select primary, consolidate principles/architecture, close key gaps, publish meaningful update or tagged release). Evidence: versioned public framework with coherent docs and purpose statement."
 
-No developmental stage may be promoted from Proposed to Provisional, or from Provisional to Established, without:
-
-1. Demonstrated evidence that the stage's acceptance criteria function under actual operating conditions.
-2. An explicit, recorded status change in the authoritative files.
-
-Documentation alone never constitutes promotion.
-
-## Files Touched
-
-- `CANONICAL-REFERENCE.md` — new section 0 (Maturity Classification), Maturity column added to section 9 status matrix, navigation updated.
-- `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` — new section 0 (Maturity Classification), governing principle appended to section 6.2, status line updated.
-- `RELEASE-NOTES-v0.3.md` — this file.
+This release provides the tagged, versioned public framework with the canonical reference as the coherent entry point and the maturity classification as the explicit honesty mechanism.
 
 ## Open Items Carried Forward
 
-1. Crawl demonstration plan — what constitutes first evidence of individual integrity under operating conditions.
-2. Walk demonstration plan — two- or three-agent disagreement protocol test design.
-3. Zone 8 boundary statement before any zone draft.
-4. Edge City Bhutan (Mar 23–30, 2027) as potential Zone 8 test venue.
+1. Crawl demonstration evidence (operational Right-to-Leave + Pi-Brain under test conditions).
+2. Walk demonstration evidence (two- or three-agent disagreement protocol test).
+3. Zone 7 cost-routing as Cedar forbid/permit pairs vs separate runtime.
+4. T10–T12 as Cedar rules vs social enforcement substrate for human institutions.
+5. Zone 8 testability at Edge City Bhutan (Mar 23–30, 2027).
 
 ---
 

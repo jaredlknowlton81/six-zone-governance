@@ -8,7 +8,7 @@
 
 ---
 
-## 0. Maturity Classification
+## 0. Maturity Classification — Governing Rule
 
 This is the governing maturity classification for the Crawl-Walk-Run framework:
 
@@ -216,18 +216,18 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 | Component | Status | Maturity | Authoritative File |
 |-----------|--------|----------|-------------------|
 | Zones 1–6 | Locked baseline (Rev 4) | Established spec | `SPEC.md` |
-| T1–T9 Registry | Operationalized | Specified, not runtime-proven | `SPEC.md` §2, `CUSTODIAL-TRIGGERS-T1-T8.md` |
+| T1–T9 Registry | Operationalized | Specified, unvalidated in deployment | `SPEC.md` §2, `CUSTODIAL-TRIGGERS-T1-T8.md` |
 | Zone 7 Accountability | Draft for pressure-test | Draft | `ACCOUNTABILITY.md` |
-| Zone 7 Gavel-Witness | Resolved recursion | Draft | `ZONE-7-GAVEL-WITNESS.md` |
+| Zone 7 Gavel-Witness | Resolved recursion | Resolved design | `ZONE-7-GAVEL-WITNESS.md` |
 | Zone 7 Re-contestation | Drafted | Draft | `ZONE-7-RE-CONTESTATION.md` |
 | Zone 7 Funding Classification | Drafted | Draft | `ZONE-7-FUNDING-CLASSIFICATION.md` |
 | Crawl | Proposed | Not yet demonstrated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
 | Walk | Proposed | Not yet demonstrated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
 | Run | Provisional | Designed, not yet validated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
-| Zone 8 + T10–T12 | Research appendix only | Proposal | `research/zone-8-human-system-governance.md` |
+| Zone 8 + T10–T12 | Research appendix only | Proposed | `research/zone-8-human-system-governance.md` |
 | Right-to-Leave | Public repo | Specified | jaredlknowlton81/right-to-leave |
-| Pi-Brain | Private repo | In development | jaredlknowlton81/pi-brain |
-| Right to Remain Unresolved | Proposed ETHICS.md addition | Proposal | pi-brain (private) |
+| Pi-Brain | Private repo | Specified | jaredlknowlton81/pi-brain |
+| Right to Remain Unresolved | Proposed ETHICS.md addition | Proposed | pi-brain (private) |
 | PLEASE Framework | Adopted reference | Reference | Cross-repo reference |
 | Livelihood vs 80k Hours | Adopted distinction | Reference | Cross-repo reference |
 
@@ -252,7 +252,7 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 - **Start here for human-system extension:** `research/zone-8-human-system-governance.md`.
 - **Start here for the merged charter:** `MERGED-CHARTER.md`.
 - **Start here for visual architecture:** `SIX-ZONE-VISUAL-ARCHITECTURE.md`, `SECTION-13-DIAGRAM.md`.
-- **Start here for release history:** `RELEASE-NOTES-v0.3.md`.
+- **Start here for v0.3 release notes:** `RELEASE-NOTES-v0.3.md`.
 
 ---
 

@@ -6,7 +6,7 @@
 
 ---
 
-## 0. Maturity Classification
+## Maturity Classification — Governing Rule
 
 This is the governing maturity classification for the Crawl-Walk-Run framework:
 
@@ -18,7 +18,7 @@ This is the governing maturity classification for the Crawl-Walk-Run framework:
 
 The distinction is important: architectural definition is not evidence of operational capability.
 
-This classification appears in CANONICAL-REFERENCE.md, RELEASE-NOTES-v0.3.md, and the governance status matrix therein.
+This classification appears in CANONICAL-REFERENCE.md, this file, RELEASE-NOTES-v0.3.md, and the governance status matrix.
 
 No stage should be promoted without demonstrated evidence and an explicit status change.
 
@@ -529,4 +529,4 @@ And that is the standard against which the repository should be evaluated.
 
 ---
 
-**Status: Proposed — Pending Repository Audit and Developmental Validation. Maturity classification locked: Crawl Proposed (not yet demonstrated), Walk Proposed (not yet demonstrated), Run Provisional (designed, not yet validated).**
+**Status: Proposed — Pending Repository Audit and Developmental Validation. Maturity classification locked in v0.3 (December 17, 2026): Crawl Proposed, Walk Proposed, Run Provisional.**
