@@ -1,7 +1,7 @@
 # Klara and the Sun — T1–T8 Case Study
 **Date:** December 16, 2026
-**Status:** Essay — maps Ishiguro's *Klara and the Sun* (2021) onto the T1–T8 trigger registry and Zone 6 escalation layer
-**Related:** [CUSTODIAL-TRIGGERS-T1-T8.md](CUSTODIAL-TRIGGERS-T1-T8.md), [FILM-MAPPINGS.md](FILM-MAPPINGS.md), [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) PATTERN.md
+**Status:** Essay — maps Ishiguro's *Klara and the Sun* (2021) onto the T1–T8 trigger registry and Zone 6 escalation layer; T-C7 spec extension proposed herein has been adopted (December 16, 2026)
+**Related:** [CUSTODIAL-TRIGGERS-T1-T8.md](../CUSTODIAL-TRIGGERS-T1-T8.md), [FILM-MAPPINGS.md](../FILM-MAPPINGS.md), [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) PATTERN.md
 **Thesis:** Klara is not a story about a machine that loves. It is a story about a system with no escalation layer — every trigger that should have fired was undefined, unowned, or unenforceable.
 
 ---
@@ -68,6 +68,8 @@ The 24-hour grace window would have closed almost immediately. After it, every a
 
 **Zone C binding:** In relational arrangements (the Klara pattern), Mode 2 firing also invokes the non-substitutive care check — whether the technology is preserving or consuming the conditions for reciprocal human connection. Klara's case routes to "institutionalized dependency": the family depends on her as witness, she depends on them for existence, and the dependency has become the architecture rather than a phase. That is governance failure, not temporary compensation.
 
+**T-C7 resolution (December 16, 2026):** This Zone C routing gap — the care-check outcome producing no discrete Movement Log event — is closed by T-C7 (Non-Substitutive Care Failure) in CUSTODIAL-TRIGGERS-T1-T8.md. Klara's institutionalized-dependency classification would now fire T-C7 as a first-class trigger with its own remediation path (structured wind-down with transition support) and its own right-to-leave hook. See Open Question 4 below, marked resolved.
+
 The right-to-leave extension is explicit in the trigger definition: the right to leave must not depend on being capable of suffering. Klara cannot report obstruction. She is not therefore an entity that cannot be obstructed. Mode 2 exists precisely because the most vulnerable participants are the ones whose silence would otherwise read as consent.
 
 ## T-C5 — Perpetual Custody
@@ -105,6 +107,8 @@ The three rights — refuse, stop, leave — are absent in sequence:
 
 And the witness who might have caught all three (T-C6) is herself the one being failed.
 
+T-C7 adds the ninth condition the novel never had: a care-check that fires when the love itself becomes the harm. In Klara's world, even that would have found no owner.
+
 ## The Funding Implication
 
 Pitch this as "escalation-layer infrastructure for human-AI systems" and it sounds like compliance software. Which is exactly why it does not get funded. It only sounds important after the failure, never before.
@@ -124,12 +128,14 @@ Klara is what happens when you skip that step.
 1. Should T-C4 Mode 2's single-threshold rule be tested against a case where all three asymmetries fire simultaneously, as in Klara — does simultaneity change remediation priority?
 2. T-C6 open question 5 (can the witness be a structurally isolated machine?) is answered negatively by Klara but positively-adjacent by Elsa's *process* failure. Does the registry need a third category: witness-by-process versus witness-by-topology versus witness-by-narrative?
 3. The authorizing-party intent field in the Movement Log convention would have captured the mother's rationale for the portrait plan. Should intent fields be mandatory for Zone C relational arrangements specifically, where the claimed rationale (care) and the actual function (deception) diverge most sharply?
-4. Klara's Zone C binding routes Mode 2 to the non-substitutive care check. Should that check produce its own trigger (T-C7) rather than routing into an existing one?
+4. ~~Klara's Zone C binding routes Mode 2 to the non-substitutive care check. Should that check produce its own trigger (T-C7) rather than routing into an existing one?~~ **RESOLVED — December 16, 2026.** T-C7 (Non-Substitutive Care Failure) adopted in CUSTODIAL-TRIGGERS-T1-T8.md. The care-check outcome is now a first-class trigger with severity, remediation, right-to-leave hook, and Movement Log convention. Klara's institutionalized-dependency classification would fire T-C7 directly.
+5. **(New)** T-C7's remediation distinguishes institutionalized capture (wind-down) from temporary compensation (90-day reassessment). Klara sits unambiguously in capture — but the boundary case is the harder one: a dependency that is temporarily beneficial and becomes capture gradually. Should T-C7 define a transition metric, or does the 90-day reassessment cycle suffice to catch drift?
 
 ## Sources
 
 - Ishiguro, Kazuo. *Klara and the Sun*. Knopf, 2021.
-- CUSTODIAL-TRIGGERS-T1-T8.md (this repo, December 14, 2026).
+- CUSTODIAL-TRIGGERS-T1-T8.md (this repo, December 14, 2026; T-C7 added December 16, 2026).
 - FILM-MAPPINGS.md (this repo, locked baseline December 13, 2026).
 - Elsa Health Assistant and Aletheia: see FILM-MAPPINGS.md Sources section.
 - right-to-leave pattern: https://github.com/jaredlknowlton81/right-to-leave
+- Zone C Care Check: ZONE-C-CARE-CHECK-PASSING-CONDITION.md (this repo).
