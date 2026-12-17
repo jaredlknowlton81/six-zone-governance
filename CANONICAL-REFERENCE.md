@@ -8,6 +8,31 @@
 
 ---
 
+## 0. Maturity Classification
+
+This is the governing maturity classification for the Crawl-Walk-Run framework:
+
+| Stage | Status | Interpretation |
+|-------|--------|----------------|
+| Crawl | Proposed | Not yet demonstrated |
+| Walk | Proposed | Not yet demonstrated |
+| Run | Provisional | Designed, not yet validated |
+
+The distinction is important: architectural definition is not evidence of operational capability.
+
+This classification is explicit in:
+
+- This file (CANONICAL-REFERENCE.md)
+- The Crawl-Walk-Run deep dive (DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md)
+- The v0.3 release notes (RELEASE-NOTES-v0.3.md)
+- The governance status matrix (Section 9, below)
+
+No stage should be promoted without demonstrated evidence and an explicit status change.
+
+**Governing principle:** A capability is not mature because it has been documented; it is mature when it has been demonstrated and validated.
+
+---
+
 ## 1. The Load-Bearing Claim
 
 > Exit is not a privilege conferred by a legitimate system. It is the condition that makes the system's legitimacy possible in the first place.
@@ -188,21 +213,23 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 
 ## 9. Component Status Matrix
 
-| Component | Status | Authoritative File |
-|-----------|--------|-------------------|
-| Zones 1–6 | Locked baseline (Rev 4) | `SPEC.md` |
-| T1–T9 Registry | Operationalized | `SPEC.md` §2, `CUSTODIAL-TRIGGERS-T1-T8.md` |
-| Zone 7 Accountability | Draft for pressure-test | `ACCOUNTABILITY.md` |
-| Zone 7 Gavel-Witness | Resolved recursion | `ZONE-7-GAVEL-WITNESS.md` |
-| Zone 7 Re-contestation | Drafted | `ZONE-7-RE-CONTESTATION.md` |
-| Zone 7 Funding Classification | Drafted | `ZONE-7-FUNDING-CLASSIFICATION.md` |
-| Crawl/Walk/Run | Proposed, pending validation | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
-| Zone 8 + T10–T12 | Research appendix only | `research/zone-8-human-system-governance.md` |
-| Right-to-Leave | Public repo | jaredlknowlton81/right-to-leave |
-| Pi-Brain | Private repo | jaredlknowlton81/pi-brain |
-| Right to Remain Unresolved | Proposed ETHICS.md addition | pi-brain (private) |
-| PLEASE Framework | Adopted reference | Cross-repo reference |
-| Livelihood vs 80k Hours | Adopted distinction | Cross-repo reference |
+| Component | Status | Maturity | Authoritative File |
+|-----------|--------|----------|-------------------|
+| Zones 1–6 | Locked baseline (Rev 4) | Established spec | `SPEC.md` |
+| T1–T9 Registry | Operationalized | Specified, not runtime-proven | `SPEC.md` §2, `CUSTODIAL-TRIGGERS-T1-T8.md` |
+| Zone 7 Accountability | Draft for pressure-test | Draft | `ACCOUNTABILITY.md` |
+| Zone 7 Gavel-Witness | Resolved recursion | Draft | `ZONE-7-GAVEL-WITNESS.md` |
+| Zone 7 Re-contestation | Drafted | Draft | `ZONE-7-RE-CONTESTATION.md` |
+| Zone 7 Funding Classification | Drafted | Draft | `ZONE-7-FUNDING-CLASSIFICATION.md` |
+| Crawl | Proposed | Not yet demonstrated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
+| Walk | Proposed | Not yet demonstrated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
+| Run | Provisional | Designed, not yet validated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
+| Zone 8 + T10–T12 | Research appendix only | Proposal | `research/zone-8-human-system-governance.md` |
+| Right-to-Leave | Public repo | Specified | jaredlknowlton81/right-to-leave |
+| Pi-Brain | Private repo | In development | jaredlknowlton81/pi-brain |
+| Right to Remain Unresolved | Proposed ETHICS.md addition | Proposal | pi-brain (private) |
+| PLEASE Framework | Adopted reference | Reference | Cross-repo reference |
+| Livelihood vs 80k Hours | Adopted distinction | Reference | Cross-repo reference |
 
 ---
 
@@ -225,6 +252,7 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 - **Start here for human-system extension:** `research/zone-8-human-system-governance.md`.
 - **Start here for the merged charter:** `MERGED-CHARTER.md`.
 - **Start here for visual architecture:** `SIX-ZONE-VISUAL-ARCHITECTURE.md`, `SECTION-13-DIAGRAM.md`.
+- **Start here for release history:** `RELEASE-NOTES-v0.3.md`.
 
 ---
 

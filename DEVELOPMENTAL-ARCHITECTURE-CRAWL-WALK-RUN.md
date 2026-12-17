@@ -2,7 +2,27 @@
 
 **Status:** Proposed architectural revision
 **Scope:** Agent Village, Zone Zero, Right-to-Leave, Pi-Brain, Six-Zone Architecture, Zone 7, T1–T9 Registry
-**Architectural Principle:** Development must precede institutionalization.
+**Architectural Principle:** Development must precede institutionalization
+
+---
+
+## 0. Maturity Classification
+
+This is the governing maturity classification for the Crawl-Walk-Run framework:
+
+| Stage | Status | Interpretation |
+|-------|--------|----------------|
+| Crawl | Proposed | Not yet demonstrated |
+| Walk | Proposed | Not yet demonstrated |
+| Run | Provisional | Designed, not yet validated |
+
+The distinction is important: architectural definition is not evidence of operational capability.
+
+This classification appears in CANONICAL-REFERENCE.md, RELEASE-NOTES-v0.3.md, and the governance status matrix therein.
+
+No stage should be promoted without demonstrated evidence and an explicit status change.
+
+**Governing principle:** A capability is not mature because it has been documented; it is mature when it has been demonstrated and validated.
 
 ---
 
@@ -357,6 +377,8 @@ Promotion cannot occur merely because its documents have been written.
 
 It requires observable evidence that the relevant capabilities function under actual operating conditions.
 
+**Governing principle:** A capability is not mature because it has been documented; it is mature when it has been demonstrated and validated. No stage promotes without demonstrated evidence and an explicit status change.
+
 ### 6.3 Dependency Violations
 
 The repository should identify situations in which higher-level mechanisms depend on capabilities that have not been demonstrated.
@@ -507,4 +529,4 @@ And that is the standard against which the repository should be evaluated.
 
 ---
 
-**Status: Proposed — Pending Repository Audit and Developmental Validation.**
+**Status: Proposed — Pending Repository Audit and Developmental Validation. Maturity classification locked: Crawl Proposed (not yet demonstrated), Walk Proposed (not yet demonstrated), Run Provisional (designed, not yet validated).**
