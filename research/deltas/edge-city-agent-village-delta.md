@@ -56,3 +56,40 @@ Agent Village V2 fails this at the village layer: ODIN matches, routes, and has 
 - SPEC.md (locked baseline Dec 12 2026, Rev 4)
 - right-to-leave repo (T1 structural pattern)
 - ZONE-0-COMMUNICATION-SUBSTRATE.md
+
+---
+
+## 2026-12-17 (V2 Results + Zone 8 Overlay)
+
+### Confirmed V2 Scale (public)
+- 305 personal agents
+- 31,538 agent negotiations
+- 2,113 pairs logged a meeting
+- 21 apps built by residents
+- $11,000 in funding and prizes
+- 1 constitution (22 rules, 218 words) created by citizen assembly for Odin
+- MoralMod construals integrated for decision provenance
+
+### Zone 8 / T10–T12 Overlay on V2
+
+| Trigger | Observed Signal in V2 | Current Mitigation | Residual Gap |
+|---------|-----------------------|--------------------|--------------|
+| T10 Purpose-Metric Divergence | Odin optimizes matching + proactive wellbeing actions against a co-created constitution that includes purpose language | Citizen-assembly constitution + MoralMod construals | No continuous divergence monitor; activity volume or connection count could silently become the real objective |
+| T11 Succession Opacity | Odin introduced as community coordinator with full context | Assembly process for initial constitution | No enforced succession record or review window for future transfer/replacement of Odin authority |
+| T12 Dissent Channel Collapse | Assembly produced constitution via 100 proposals + 3,166 ratings | Open assembly process at birth | Post-constitution dissent channels for ongoing Odin actions not yet structural |
+
+### Highest-priority structural additions (updated ranking)
+1. T9-style independent witness for any community coordinator (read-only, no execution credentials).
+2. Hash-linked / sealed movement log of high-stakes matches and resource allocations (Zone 4).
+3. Explicit T1 exit-timeout + Meaningful-Exit Test applied to mid-village departure costs (housing, agent-state memory, directory identity, infrastructure access).
+4. T10 continuous purpose-metric check against the assembly constitution + MoralMod.
+5. T11 succession protocol for any future change in Odin (or successor) control.
+
+### Constitutional invariant check (updated)
+> No authority should become the sole surviving interpreter of the legitimacy of its own decisions.
+
+Still fails at the village layer for Odin. Resident-level APPROVAL.MD protects individual consent but does not witness village-level decisions. T9 + movement log close the gap.
+
+### Related
+- [T10-T12-OPERATIONAL.md](../../T10-T12-OPERATIONAL.md)
+- [ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](../../ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md)
