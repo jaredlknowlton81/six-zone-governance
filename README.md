@@ -10,6 +10,8 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 **Zone 7 — Accountability** — Attribution · Remedy · Non-retaliation. The conditions under which the system remains answerable to its participants. Accountability is not a peer zone; it is the condition that makes the other altitudes enforceable.
 
+**Zone 8 (Proposal) — Human-System Protection Layer** — Detects patterns that erode human agency even when formal exit remains technically available (T10–T12).
+
 ### Constitutional Ring
 
 - **Zone 1 — Right to Leave** — Exit as a precondition of legitimate consent.
@@ -21,7 +23,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 ### Enforcement Grammar
 
-**T1–T9 Trigger Registry** — Trigger conditions, attribution pipeline (Cedar → Generation → Gavel), three cost classes (material, moral, structural), and the Meaningful-Exit Test. Attached to the frame, not inside any single zone.
+**T1–T12 Trigger Registry** — Trigger conditions, attribution pipeline (Cedar → Generation → Gavel), three cost classes (material, moral, structural), and the Meaningful-Exit Test. Attached to the frame, not inside any single zone.
 
 ## The Foundational Proposition
 
@@ -33,6 +35,9 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 | File | Role |
 |------|------|
+| [GOVERNANCE-ARCHITECTURE.md](GOVERNANCE-ARCHITECTURE.md) | **Consolidated textual specification** matching the Dec 17 visual architecture diagram. Primary readable overview. |
+| [THREE-INVARIANTS.md](THREE-INVARIANTS.md) | Canonical short form of the three non-negotiable principles. |
+| [ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md) | Formal proposal for Zone 8 and triggers T10–T12. |
 | [DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md](DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md) | Proposed developmental sequencing: Crawl (individual integrity) → Walk (relational integrity) → Run (institutional integrity). Gates Run activation on demonstrated lower-layer capabilities. Pending audit. |
 | [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
 | [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
@@ -54,7 +59,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
