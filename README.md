@@ -31,16 +31,29 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 > No participant should have to surrender their right to leave in order to protect others from the foreseeable consequences of the system's design.
 
+## Zone 7 & 8 Reading Arc
+
+Three documents tell the Zone 7–8 story as one arc. Read in this order:
+
+1. **[ZONE-7-EXIT-REMEDY-PATHWAY.md](ZONE-7-EXIT-REMEDY-PATHWAY.md)** — The integrated visual: three invariants as hard gates, the five-pillar Meaningful-Exit Test, the seven-step closure process, four altitudes, three cost classes, the anti-diffusion floor, and the T10–T12 escalation chain in a single diagram.
+2. **[T10-T12-OPERATIONAL.md](T10-T12-OPERATIONAL.md)** — Operational definitions for the three Zone 8 triggers: detection signals, severity, minimum viable interventions, and right-to-leave hooks. Purpose-metric divergence, succession opacity, dissent channel collapse.
+3. **[ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md)** — The formal proposal layer: design intent, relationship to Zone 7, open questions for pressure-testing, and status.
+
+Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)** (visual rendering directive for the six-zone kernel in LIOS language) and **[ACCOUNTABILITY.md](ACCOUNTABILITY.md)** (Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor).
+
 ## Document Index
 
 | File | Role |
 |------|------|
 | [GOVERNANCE-ARCHITECTURE.md](GOVERNANCE-ARCHITECTURE.md) | **Consolidated textual specification** matching the Dec 17 visual architecture diagram. Primary readable overview. |
 | [THREE-INVARIANTS.md](THREE-INVARIANTS.md) | Canonical short form of the three non-negotiable principles. |
+| [ZONE-7-EXIT-REMEDY-PATHWAY.md](ZONE-7-EXIT-REMEDY-PATHWAY.md) | Integrated Zone 7 + Meaningful Exit visual: invariants, five-pillar test, seven-step closure, escalation chain. |
+| [T10-T12-OPERATIONAL.md](T10-T12-OPERATIONAL.md) | Operational definitions for Zone 8 triggers T10–T12. |
 | [ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md) | Formal proposal for Zone 8 and triggers T10–T12. |
+| [ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md) | Visual rendering directive: six-zone kernel in LIOS visual language. |
+| [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
 | [DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md](DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md) | Proposed developmental sequencing: Crawl (individual integrity) → Walk (relational integrity) → Run (institutional integrity). Gates Run activation on demonstrated lower-layer capabilities. Pending audit. |
 | [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
-| [ACCOUNTABILITY.md](ACCOUNTABILITY.md) | Zone 7 accountability architecture: altitudes, cost classes, closure loop, constitutional floor. |
 | [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
 | [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. Includes LIOS v0.1 five-film corpus mapping (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) — the architecture of staying, complementing right-to-leave. |
 | [ELYSIAN.md](ELYSIAN.md) | Elysian three-zone human development model (Zone C infrastructure-carries-load → Zone B shared → Zone A agency-generates-infrastructure), central principle that the system becomes progressively less necessary, AI companion progression, foundation-of-growth pathway. Cross-references fracture test and audit files. |
@@ -59,7 +72,7 @@ This repository has evolved from a six-zone spec into a three-tier constitutiona
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
