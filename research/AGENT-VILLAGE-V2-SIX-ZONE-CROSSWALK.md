@@ -18,7 +18,7 @@
 | 7 | Exit and Remedy |
 | 8 | Escalation and Recourse |
 
-*Note: These designations remain provisional pending final verification against the repository definitions. No silent redefinition of repository language has been performed.*
+*Note: These designations remain provisional pending final verification against the repository definitions. No silent redefinition of repository language has been performed. **Authoritative reference:** [research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md](../research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md) — the split-not-rename mapping, invariant reconciliation, Zone 7 three-state machine, and Zone 8 merged framing are defined there. This crosswalk is the empirical layer; the reconciliation is the architectural layer.*
 
 ---
 
@@ -51,7 +51,7 @@ An agent can become increasingly useful at coordinating a person without becomin
 ## 2. Six-Zone Mapping of V2 Evidence (Canonical Terminology)
 
 | # | V2 Phenomenon | Primary Zone(s) | Secondary / Cross-cutting |
-|---|----------------|-----------------|---------------------------|
+|---|---------------|-----------------|---------------------------|
 | 1 | Ambient intent inference, formulation, publication | Zone 2 (Personal Agency) + Zone 3 (Consent and Permissions) | Zone 1 (Identity and Membership — provenance of the model of the person) |
 | 2 | Progressive disclosure in agent negotiations | Zone 3 (Consent and Permissions) + Zone 4 (Collaboration) | Zone 2 (what the principal has authorized the agent to share) |
 | 3 | Approval gates & human authorization | Zone 3 (Consent and Permissions) | Zone 2 (resident-configurable policy surface) |
