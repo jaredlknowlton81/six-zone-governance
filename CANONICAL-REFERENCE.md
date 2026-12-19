@@ -1,10 +1,12 @@
 # Canonical Reference — Constitutional Architecture
 ## Six-Zone Governance + Zone 7 + Crawl/Walk/Run + Zone 8
-### Consolidated Entry Point — December 17, 2026
+### Consolidated Entry Point — December 17, 2026 (updated December 19, 2026)
 
 **Purpose:** One document that states the load-bearing claim, the hierarchy, the developmental sequence, and the status of every major component. Deep-dive files remain authoritative for detail; this file is the map.
 
-**Status note:** Zones 1–7 are drafted. Zone 8 is proposal-only. Crawl and Walk are proposed developmental layers pending demonstrated capability. Run is preserved as provisional design.
+**Status note:** Zones 1–6 remain the locked baseline (Rev 4) in `SPEC.md`. An eight-zone restructuring — Identity and Membership, Personal Agency, Consent and Permissions, Collaboration, Resources and Infrastructure, Accountability and Oversight, Exit and Remedy, Escalation and Recourse — is provisionally established as a research-layer overlay pending adoption into the locked baseline as Revision 5. Zone 7 exit is now specified as a three-state machine (EXIT_REQUESTED → EXIT_REMEDIATION → EXIT_VERIFIED). Zone 8 carries two framings: human-system governance (T10–T12) and escalation/recourse that cannot reverse a completed exit. Crawl and Walk are proposed developmental layers pending demonstrated capability. Run is preserved as provisional design.
+
+**Authoritative reference for the six-to-eight mapping:** `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md`. Empirical layer: `research/AGENT-VILLAGE-V2-SIX-ZONE-CROSSWALK.md`.
 
 ---
 
@@ -141,13 +143,25 @@ Who enforces the enforcer? The Gavel-witness: a constitutional function with blo
 
 **Bottom line from the diagram:** Accountability is the condition that makes the other three altitudes enforceable.
 
+### Zone 7 Exit State Machine (Dec 19, 2026 addition)
+
+The Agent Village V2 stress test produced a three-state exit machine that supersedes the seven-step closure protocol as the canonical exit flow:
+
+| State | Meaning |
+|-------|---------|
+| EXIT_REQUESTED | Resident initiates withdrawal. No permission required. |
+| EXIT_REMEDIATION | Independent processes handle outstanding obligations and verification — parallel, never blocking. |
+| EXIT_VERIFIED | Independent verification confirms exit conditions. Zone 8 may investigate but cannot reverse. |
+
+**Governing rule:** Administrative settlement and independent verification must not become prerequisites for making withdrawal effective. Leaving must be effective independently of remediation, cooperation, permission, or dispute resolution. See `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md` §4.
+
 ---
 
 ## 5. Zone 8 — Human-System Governance
 
 **Full specification:** `research/zone-8-human-system-governance.md`
 
-**Status:** Proposed — Research Appendix Only. Not adopted.
+**Status:** Proposed — Research Appendix Only. Not adopted. Carries a second framing from the V2 stress test: Escalation and Recourse, with hard side-constraints that Zone 8 cannot revoke a completed exit, compel re-entry, suppress appeals, or condition exit completeness on cooperation with investigation.
 
 **Scope:** Extends governance from agent systems to human institutions tracked in pi-brain (JW.org, Foresight, Agartha, Dark Matter Labs, Elle Griffin, Free Agents, Intelligent Change, Lonely Octopus, Ness Labs, Andor, LearnHarness, tracker consolidation).
 
@@ -216,8 +230,10 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 | Component | Status | Maturity | Authoritative File |
 |-----------|--------|----------|-------------------|
 | Zones 1–6 | Locked baseline (Rev 4) | Established spec | `SPEC.md` |
+| **Eight-Zone Restructuring** | **Provisionally established (Dec 19)** | **Research overlay, pending Rev 5 adoption** | **`research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md`** |
 | T1–T9 Registry | Operationalized | Specified, unvalidated in deployment | `SPEC.md` §2, `CUSTODIAL-TRIGGERS-T1-T8.md` |
 | Zone 7 Accountability | Draft for pressure-test | Draft | `ACCOUNTABILITY.md` |
+| Zone 7 Exit State Machine | Proposed (Dec 19) | Proposed | `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md` §4 |
 | Zone 7 Gavel-Witness | Resolved recursion | Resolved design | `ZONE-7-GAVEL-WITNESS.md` |
 | Zone 7 Re-contestation | Drafted | Draft | `ZONE-7-RE-CONTESTATION.md` |
 | Zone 7 Funding Classification | Drafted | Draft | `ZONE-7-FUNDING-CLASSIFICATION.md` |
@@ -225,6 +241,8 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 | Walk | Proposed | Not yet demonstrated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
 | Run | Provisional | Designed, not yet validated | `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` |
 | Zone 8 + T10–T12 | Research appendix only | Proposed | `research/zone-8-human-system-governance.md` |
+| Zone 8 Escalation/Recourse | Merged framing (Dec 19) | Proposed | `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md` §5 |
+| Constitutional Invariants C5–C7 | Identified (Dec 19) | Proposed, unconfirmed C7 | `research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md` |
 | Right-to-Leave | Public repo | Specified | jaredlknowlton81/right-to-leave |
 | Pi-Brain | Private repo | Specified | jaredlknowlton81/pi-brain |
 | Right to Remain Unresolved | Proposed ETHICS.md addition | Proposed | pi-brain (private) |
@@ -240,6 +258,8 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 3. Does the Zevin-style respawn mechanic (forced re-litigation of original intent) express as a structural property?
 4. Is Zone 8 testable at Edge City Bhutan (Mar 23–30, 2027) before formal adoption?
 5. Should the tracker-consolidation plan (pi-brain) be subject to its own T10 trigger — the monitoring system as T10 candidate?
+6. **[New, Dec 19]** Which vocabulary becomes canonical in Revision 5 — the six-zone locked baseline names or the eight-zone functional designations — and does the Zone 5 orphan (community-level decision authority) warrant a ninth zone or absorption into Zone 4?
+7. **[New, Dec 19]** Can C5 (Principal Sovereignty), C6 (Resource Non-Coercion), and C7 (Enforcement Independence) be expressed as Cedar forbid rules, or do they require a separate constitutional runtime?
 
 ---
 
@@ -247,6 +267,8 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 
 - **Start here for the claim:** this file.
 - **Start here for the spec:** `SPEC.md` (locked baseline).
+- **Start here for the six-to-eight reconciliation:** `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md`.
+- **Start here for the V2 empirical crosswalk:** `research/AGENT-VILLAGE-V2-SIX-ZONE-CROSSWALK.md`.
 - **Start here for developmental sequencing:** `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md`.
 - **Start here for accountability detail:** `ACCOUNTABILITY.md`.
 - **Start here for human-system extension:** `research/zone-8-human-system-governance.md`.
@@ -256,4 +278,4 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 
 ---
 
-*Exit is the condition. Accountability makes it enforceable. Development makes it legitimate. Zone 8 asks whether it scales to human institutions.*
+*Exit is the condition. Accountability makes it enforceable. Development makes it legitimate. Zone 8 asks whether it scales to human institutions. The eight-zone restructuring asks whether the original six were concentric layers or functional responsibilities — and the answer, from the stress test, is the latter.*
