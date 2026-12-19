@@ -2,8 +2,8 @@
 ## Physical Infrastructure Cost as a De Facto Rules-Layer Variable
 
 **Date:** 19 December 2026  
-**Status:** First-pass mapping from Alt Ordo / Powur Pecos County case study  
-**Primary sources:** powur-node-presets.md (pi-brain, trench modeling at $35/ft); Alt Ordo Freedom Score methodology (rules-first weighting); six-zone canonical zone designations
+**Status:** Extended with OpenWorld Box power-draw variable  
+**Primary sources:** powur-node-presets.md (pi-brain, trench modeling at $35/ft); Alt Ordo Freedom Score methodology (rules-first weighting); six-zone canonical zone designations; OpenWorld Box program page (Dec 17, 2026 launch)
 
 ### Canonical Zone Designations (working)
 
@@ -61,6 +61,8 @@ The trench is not infrastructure. It is a permission with a price tag. Whoever c
 | 3 | Rocky/slope soil premiums as hidden governance | Zone 5 | Zone 6 (measurement of site-condition variance) |
 | 4 | Meter location as chokepoint | Zone 5 | Zone 1 (Identity and Membership — utility relationship as membership) |
 | 5 | 30-year baseload as irreversible infrastructure commitment | Zone 3 (Consent — irreversible commitments) + Zone 7 (Exit — stranded infrastructure) | Zone 5 |
+| 6 | Unpublished compute load as hidden Zone 5 variable | **Zone 5** | Zone 6 (measurement gap — the number that would close the model) |
+| 7 | Battery/inverter upsizing as cost cascade from load uncertainty | Zone 5 | Zone 3 (Consent — committing capital against an unknown draw) |
 
 ---
 
@@ -89,14 +91,40 @@ Alt Ordo's rules-first methodology is directionally correct but incomplete: it w
 
 ---
 
-## 6. Open Items
+## 6. Extension: OpenWorld Box as Unknown Zone 5 Load
+
+**[Unresolved — the measurement gap that I5 exists to close]**  
+OpenWorld launched its residential program December 17, 2026. The OpenWorld Box power draw, GPU model, and duty cycle are unpublished. The only public signal is the hardware class it implies: a locked garage cabinet running inference, likely one or two datacenter-class GPUs. Proxy envelope: 600–1,200 W continuous with cooling overhead (RTX PRO 6000 at ~600 W, RTX 5090 at ~575 W).
+
+**Why this is a Zone 5 governance problem, not just an engineering unknown [Interpretation]:**  
+
+| Load scenario | Continuous draw | Battery implication (Powerwall 3, 13.5 kWh) | Cost cascade |
+|---------------|----------------|-----------------------------------------------|--------------|
+| Low (600 W) | Bridges ~4–5 hrs dark | Inverter + battery adequate as-is | Minimal added cost |
+| High (1,200 W) | Bridges ~2–2.5 hrs dark | Needs supplemental storage or generator | +$3,000–$8,000 battery tier |
+| Unknown (middle) | Planning band 2x wide | Host commits capital against a range, not a number | Consent problem under Zone 3 |
+
+**The Zone 3 connection [Interpretation]:**  
+Powur's model publishes wattage up front — the host consents to a known load. OpenWorld's model asks the host to consent to an unpublished load with a 30-year-class infrastructure commitment behind it (tokenization, $1B term sheet, 10,000-home target). Under C2 (Inference Requires Ratification) and the Zone 3 Floor item on irreversible commitments, an unpublished baseload is an unratifiable consent surface: the principal cannot give informed authorization for a draw they have not been shown.
+
+**I5 extension [Proposed]:**  
+Where a resource-layer input is unknown rather than merely costly, the governance gap is not just missing cost data — it is missing the data required for consent. Unknown load = unknown trench adequacy = unknown battery adequacy = unknown total cost surface. The invariant should read: no irreversible resource commitment shall proceed on an unpublished load profile. The burden of publication sits with the infrastructure provider, not the host.
+
+**Testable prediction [Falsifiable]:**  
+If OpenWorld publishes Box specs showing ≤600 W continuous, the I5-extension cost cascade collapses and the Pecos trench math holds as-is. If specs show ≥1,000 W, the 300-ft trench scenario's payback on Entry tier exceeds the 30-year term's early window, making the short-trench siting preset mandatory rather than optional. Either outcome is decidable from one published number.
+
+---
+
+## 7. Open Items
 
 - [ ] Encode trench distance (150 ft / 300 ft) as explicit siting presets in Alt Ordo simulator crosswalk — partially done in powur-node-presets.md.
 - [ ] Test whether Alt Ordo's county-level Freedom Score correlates with trenching/interconnection cost variance within a single county.
 - [ ] Extend I5 invariant language into CANONICAL-REFERENCE.md if elevated.
 - [ ] Instrument Zone 5 resource-capture metrics in next off-grid AI field experiment (Q1 2027 milestone 1).
 - [ ] Verify whether Pecos County electrical permit for 16-GPU residential rack exists as formal rule or emerges only as cost/timeline (the PDF question).
+- [ ] Monitor OpenWorld Box spec publication; run the I5-extension falsifiable test on first release.
+- [ ] Add OpenWorld Box as a fourth preset tier in powur-node-presets.md once wattage is known, with both 600 W and 1,200 W scenarios.
 
 ---
 
-*This document treats trench-cost data as empirical input to governance architecture, not as settled doctrine. The I5 invariant is a specification candidate. Where Alt Ordo's Freedom Score is silent on cost surfaces, the six-zone architecture's Zone 5 prior remains binding until tested.*
+*This document treats trench-cost data as empirical input to governance architecture, not as settled doctrine. The I5 invariant is a specification candidate. Where Alt Ordo's Freedom Score is silent on cost surfaces, the six-zone architecture's Zone 5 prior remains binding until tested. The OpenWorld extension adds the consent dimension: unknown load is not a missing spec, it is an unratifiable commitment.*
