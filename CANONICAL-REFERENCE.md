@@ -278,4 +278,10 @@ This is Crawl/Walk dynamics instantiated inside a multi-agent environment: indiv
 
 ---
 
+## 12. Baseline Promotion Convention
+
+Pi-brain is the source of truth for shared baseline files (identity-template, memory-contract, representation-schema, six-zone-governance-spec snapshot). Tracker edits land in pi-brain first. The copy vendored into `self-hosted-agent-village/baselines/pi-brain/` is a snapshot — any prose change gets deliberately promoted there rather than copied silently. Matching notes live in the village's `control-plane/WIRING.md` and pi-brain's `AGENTS.md`.
+
+---
+
 *Exit is the condition. Accountability makes it enforceable. Development makes it legitimate. Zone 8 asks whether it scales to human institutions. The eight-zone restructuring asks whether the original six were concentric layers or functional responsibilities — and the answer, from the stress test, is the latter.*
