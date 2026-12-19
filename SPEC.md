@@ -1,35 +1,56 @@
 # Six-Zone Native Dialogue & Governance Architecture
-## Locked Baseline — December 12, 2026 (Revision 4: Accountability & Remedy Layer)
+## Locked Baseline — December 19, 2026 (Revision 5: Eight-Zone Restructuring)
 
-**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9. Accountability layer derived Dec 13, 2026.
+**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9. Accountability layer derived Dec 13, 2026. Eight-zone restructuring derived from Agent Village V2 constitutional stress test (Dec 19, 2026); authoritative mapping in `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md`.
 
-**Status:** Spec only. No implementation. Revision 1 added T9 (epistemic trigger); Revision 2 adopted the Invariant Governance pattern as T9's primary design approach and added a research appendix; Revision 3 sketches Cedar forbid rules for the structural pattern (open question 7); Revision 4 adds the Accountability & Remedy layer (Zone 7) as Section 13, cross-cutting all six zones.
+**Status:** Spec only. No implementation. Revision 1 added T9 (epistemic trigger); Revision 2 adopted the Invariant Governance pattern as T9's primary design approach and added a research appendix; Revision 3 sketches Cedar forbid rules for the structural pattern (open question 7); Revision 4 adds the Accountability & Remedy layer (Zone 7) as Section 13, cross-cutting all zones; **Revision 5 restructures the zone map from six concentric layers into eight functional responsibilities**, adopts C5–C7 constitutional invariants, and specifies the Zone 7 exit state machine. The six-zone vocabulary is retired as canonical; the eight-zone designations are now the locked baseline. Prior six-zone names are preserved in the reconciliation file as historical reference, not as competing terminology.**
 
 ---
 
 ## 1. Zone Map
 
-### Zone 1 — Constitutional Kernel
-Non-negotiable guarantees. Protect autonomy and technical effectiveness. Prevent unauthorized overrides of foundational rights. Maps to: Cedar policy language (AWS/Gavel) forbid rules that permits cannot override.
+**Revision 5 decision:** The original six zones were concentric layers. The eight-zone map treats governance as functional responsibilities. This is a split, not a rename — see `research/SIX-TO-EIGHT-ZONE-RECONCILIATION.md` for the full crosswalk. Two responsibilities (Exit and Remedy; Escalation and Recourse) only became visible when exit was stress-tested.
 
-### Zone 2 — Local Sovereignty
-Community decision-making authority and infrastructure. Permission-committed bridges (L1–L4) between local nodes. Explicitly authorized handoffs only. Maps to: Microsoft Entra automatic agent identities (one per agent, 60-day inactivity disable).
+### Zone 1 — Identity and Membership
+Who belongs, how identity is established and maintained, provenance of the model of the person. Absorbs the identity-infrastructure content of former Zone 2 (Local Sovereignty's Entra mapping) and the membership dimension of former Zone 5.
 
-### Zone 3 — Cross-Network Interoperability
-Explicit scope, expiry, revocation of permissions. Prevent silent authority transfer. Maps to: Hyland-AWS passport pattern — W3C Verifiable Credentials checked at two gateway points (before start, before every tool call).
+### Zone 2 — Personal Agency
+The resident's capacity to act, be represented, and retain authorship of their own decisions and the model of their desires. Home of representation-fidelity measurement (C1) and the ambient-intent ratification requirement (C2).
 
-### Zone 4 — Movement Log & Evidence Provenance
-Timestamped, hash-linked record of every observation, interpretation, decision, outcome, closure. Maps to: S3 Object Lock in compliance mode, or DarkMatter sealed proof bundles (independently verifiable, stored outside system).
+### Zone 3 — Consent and Permissions
+Explicit scope, expiry, revocation of permissions. Prevent silent authority transfer. Home of the non-circumventable approval-gate floor (C4) and the gated-action floor. Absorbs former Zone 3 (Cross-Network Interoperability) and the consent half of former Zone 5.
 
-### Zone 5 — Local Governance & Consent
-Every inter-zone handoff requires consent. Material protocol changes require explicit authorization from consenting parties. Maps to: Das EP-51 non-delegable owner veto; AgentCore separation-of-duties approval (different principal approves than authored).
+### Zone 4 — Collaboration
+Inter-agent and inter-resident coordination: negotiation, collective rule-making, Odin-class coordination. Agent rankings within collaboration are advisory only (C3). Absorbs the collaboration half of former Zone 5 and the collective-governance dimension of former Zone 6.
 
-### Zone 6 — Feedback, Escalation & Remediation
-Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T9 trigger registry. Maps to: Gavel tiered autonomy 0–3 + liveness monitor; Agentic Circuit Breaker escalate-and-recover step.
+### Zone 5 — Resources and Infrastructure
+Compute, data, housing, livelihood substrates, and differential access. **Evidence gap:** Agent Village V2 provided almost no measurement of resource capture or infrastructure control. C6 (Resource Non-Coercion) is identified but unvalidated pending field instrumentation. The Zone 5 orphan — community-level decision authority with no eight-zone home — is flagged as open question 10.
+
+### Zone 6 — Accountability and Oversight
+Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T12 trigger registry. Absorbs the feedback/oversight half of former Zone 6. Home of the anti-diffusion floor and cost-routing (Section 13).
+
+### Zone 7 — Exit and Remedy
+The right to leave, made meaningful. Three-state machine: EXIT_REQUESTED → EXIT_REMEDIATION → EXIT_VERIFIED. Exit is effective independently of remediation, cooperation, permission, or dispute resolution. Remediation is parallel and obligatory, never a precondition. Preserves five resource domains: housing, livelihood, memory, identity, infrastructure. Zone 8 may investigate but cannot reverse a completed exit. Full specification: Section 13 plus `ACCOUNTABILITY.md` and the ZONE-7 file set.
+
+### Zone 8 — Escalation and Recourse
+Independent recourse for system failures, including incomplete exits. Carries two framings: (a) human-system governance with T10–T12 triggers (purpose-metric divergence, succession opacity, dissent-channel collapse); (b) hard side-constraints — Zone 8 cannot revoke a completed leave, compel re-entry, suppress or delay an appeal, or condition exit completeness on cooperation with investigation. Full specification: `research/zone-8-human-system-governance.md`.
+
+### Cross-Cutting Layer — Constitutional Kernel
+Former Zone 1 (Constitutional Kernel) is not retired as a zone but repositioned as a cross-cutting layer underwriting all eight: the two kernel invariants (sole-interpreter prohibition; cost-bearer preservation), C5–C7, and the meaningful-exit test. It has no independent operational surface.
+
+### Retired Terminology (historical reference only)
+| Former designation | Disposition |
+|--------------------|-------------|
+| Zone 1 Constitutional Kernel | Cross-cutting layer (all eight zones) |
+| Zone 2 Local Sovereignty | Split: identity → Zone 1; infrastructure bridge → Zone 5 |
+| Zone 3 Cross-Network Interoperability | → Zone 3 Consent and Permissions |
+| Zone 4 Movement Log & Evidence Provenance | Infrastructure service consumed by Zone 6 |
+| Zone 5 Local Governance & Consent | Split: consent → Zone 3; collaboration → Zone 4; orphan → open question 10 |
+| Zone 6 Feedback, Escalation & Remediation | Split: feedback/oversight → Zone 6; escalation → Zone 8; remediation → Zone 7 parallel process |
 
 ---
 
-## 2. T1–T9 Escalation Trigger Registry
+## 2. T1–T12 Escalation Trigger Registry
 
 | ID | Trigger | Condition | Response |
 |----|---------|-----------|----------|
@@ -42,8 +63,11 @@ Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T9 
 | T7 | Correlated Infrastructure Failure | Multiple failures appear active within shared infrastructure | Investigate common dependency; authorize intrusive recovery; meet the common dependency and track recovery and verification |
 | T8 | Policy Review Trigger | Three consecutive deadline overruns within 30-day rolling window | Require witnessed policy review; preserve the most recent requirements; need cite-and-review records; require corrective action |
 | T9 | Witness Independence Failure | System can no longer demonstrate consequential decisions remain independently reviewable by someone other than the authority exercising them | Restore independent witness capacity; apply proportionate restrictions on irreversible decisions during review |
+| T10 | Purpose-Metric Divergence | Internal optimization metric diverges from stated purpose for two consecutive reporting cycles | Witnessed reconciliation; preserve both statements as audit evidence |
+| T11 | Succession Opacity | Leadership transition without independently validated transfer of interpretive context | Freeze material protocol changes during review |
+| T12 | Dissent Channel Collapse | No recorded dissent in two consecutive cycles where dissent was previously recorded | Investigate channel accessibility, not participant agreement |
 
-**Assembly note:** No off-the-shelf component covers T1–T9 as a unified registry. Assemble from Gavel liveness monitor (SLA timers), Anthropic conflict-classification logic (T5/T6), custom dispute ledger (T7), custom taxonomy (T1–T4, T8), and custom epistemic monitoring (T9).
+**Assembly note:** No off-the-shelf component covers T1–T12 as a unified registry. Assemble from Gavel liveness monitor (SLA timers), Anthropic conflict-classification logic (T5/T6), custom dispute ledger (T7), custom taxonomy (T1–T4, T8), custom epistemic monitoring (T9), and Zone 8 research appendix (T10–T12).
 
 ### T9 Detection Conditions
 
@@ -65,9 +89,18 @@ Detect-timestamp-preserve-route-review-remediate-verify-close workflow. T1–T9 
 
 T5 assumes a relationship under strain — someone objects, reconciliation remains unresolved, the system has an observable conflict. T9 can happen without conflict, without misconduct, and without a single failed transaction. Everyone follows the rules. Every handoff is authorized. Every movement is logged. Yet the person capable of recognizing that the system has drifted from its original purpose is no longer participating. The system retains its procedural memory while losing its interpretive memory.
 
+### T10 vs T9 Distinction
+
+| Dimension | T9: Witness Independence Failure | T10: Purpose-Metric Divergence |
+|-----------|----------------------------------|----------------------------------|
+| Failure | Independent scrutiny disappears | Incentive to question disappears while capacity remains |
+| Visibility | May be invisible | Observable in metrics vs stated purpose |
+| Primary risk | Inability to recognize drift | Inability to name drift |
+| Required response | Restore independent witness capacity | Witnessed reconciliation; preserve both statements |
+
 ---
 
-## 3. Governance Principles (1–7) + Constitutional Invariant
+## 3. Governance Principles (1–7) + Constitutional Invariants
 
 1. Dialogue is not authorization.
 2. No objection recorded does not mean authorization.
@@ -79,11 +112,27 @@ T5 assumes a relationship under strain — someone objects, reconciliation remai
 
 **Deployment requirement:** Deployment and implementation capabilities require independent verification.
 
-### Constitutional Invariant (non-amendable by operational rule)
+### Constitutional Invariants (non-amendable by operational rule)
 
-**No authority should become the sole surviving interpreter of the legitimacy of its own decisions.**
+**I1 — Sole-Interpreter Prohibition:** No authority should become the sole surviving interpreter of the legitimacy of its own decisions.
 
-The deepest failure isn't that someone changes the original intent. It's that the system eventually loses the ability to remember that the original intent could be questioned. A system needs witnesses not only to remember what happened, but to preserve the possibility that its current understanding is wrong.
+**I2 — Cost-Bearer Preservation:** No authority may externalize the cost of its own governance failure onto the party whose agency it was obligated to protect.
+
+**C1 — Representation Fidelity:** Coordination performance shall not be treated as evidence of accurate personal representation. Representation fidelity and coordination utility are distinct properties. Both shall be independently measured and made visible to the principal.
+
+**C2 — Inference Requires Ratification:** An agent may hold ambient or inferred intents indefinitely. An agent shall not publish, negotiate, or act externally upon an inferred intent except under recorded authorization given by the principal under a principal-set policy. Provenance of every inferred intent shall be retained and auditable by the principal.
+
+**C3 — Agent Rankings Are Advisory Only:** In any process producing binding collective rules, agent rankings, scores, or preferences are advisory input only. Binding decisions are made by human ratings or votes.
+
+**C4 — Non-Circumventable Approval Gates:** Certain action classes are constitutionally gated (Section 5 Floor). Personal policy may only tighten these gates; never loosen them. An agent shall not modify its own approval policy. Circumvention is a constitutional violation.
+
+**C5 — Principal Sovereignty:** The human principal retains ultimate authority over personal participation and delegation. No collective agent, coordination layer, or administrative process may claim, dilute, or condition this authority.
+
+**C6 — Resource Non-Coercion:** Access to essential resources (housing, livelihood, memory, identity, infrastructure) must not be weaponized to prevent exit, punish withdrawal, or compel re-entry. **[Identified; unvalidated — Zone 5 evidence gap.]*
+
+**C7 — Enforcement Independence:** The authority enforcing an exit must be independent of the authority being exited. **[Identified; unconfirmed pending red-team report completion.]*
+
+The deepest failure isn't that someone changes the original intent. It's that the system eventually loses the ability to remember that the original intent could be questioned. A system needs witnesses not only to remember what happened, but to preserve the possibility that its current understanding is wrong. C5–C7 extend this: the system must also preserve the principal's sovereignty, the non-coercive character of essential resources, and the independence of exit enforcement.
 
 ---
 
@@ -107,13 +156,13 @@ Witness absence should not automatically invalidate every decision. It triggers 
 
 Applied to T9:
 
-- **The witness has no write channel.** Like Invariant Governance's telemetry observer — a security camera with no controls — the witness can see everything but cannot modify state. This makes witness capture structurally expensive: there is no path for the authority to co-opt the witness through the witness's own interface, because the witness's interface admits no writes.
-- **The governance kernel cannot execute.** The kernel that evaluates policy and signs receipts has no execution credentials. It can rule but cannot act. This separates interpretation from action at the capability layer, so no single actor can both decide and witness.
-- **Independence is enforced by credential isolation, not policy configuration.** Two observers are not independent because they have different process IDs; they are independent because they have different privilege roots and no shared failure dependency. (IETF draft-das-agent-cross-layer-continuity-00, Nov 2026, explicitly warns that two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input.)
+- **The witness has no write channel.** Like Invariant Governance's telemetry observer — a security camera with no controls — the witness can see everything but cannot modify state.
+- **The governance kernel cannot execute.** The kernel that evaluates policy and signs receipts has no execution credentials.
+- **Independence is enforced by credential isolation, not policy configuration.** Two observers are not independent because they have different process IDs; they are independent because they have different privilege roots and no shared failure dependency.
 
-**What remains procedural:** Detection conditions (withdrawal, displacement, succession failure, monoculture) still fire as alerts for human review. The structural layer prevents the *silent* failure modes; the procedural layer handles the noisy ones. Proportionate restriction (4.4) remains the bridge between the two.
+**What remains procedural:** Detection conditions still fire as alerts for human review. The structural layer prevents the *silent* failure modes; the procedural layer handles the noisy ones.
 
-**Open question carried forward:** Whether the Zevin-style respawn mechanic — a forced re-litigation of original intent before monoculture can form — can be expressed as an additional structural property. Not adopted in this revision; flagged for prototype evaluation.
+**Open question carried forward:** Whether the Zevin-style respawn mechanic can be expressed as an additional structural property. Not adopted; flagged for prototype evaluation.
 
 ---
 
@@ -121,12 +170,14 @@ Applied to T9:
 
 | Zone | Component | Type | Caveat |
 |------|-----------|------|--------|
-| 1 | Cedar (AWS) | Policy language | Forbid rules no permit can override |
-| 2 | Microsoft Entra agent identities | Identity infra | 60-day inactivity auto-disable |
-| 3 | W3C Verifiable Credentials (Hyland-AWS passport) | Credential check | Two gateway points |
-| 4 | S3 Object Lock / DarkMatter proof engine | Immutable log | DarkMatter: no independent witness co-sign today |
-| 5 | Das EP-51 / AgentCore SoD | Consent gate | EP-51: non-delegable owner veto |
-| 6 | Gavel tiers 0–3 + Circuit Breaker | Escalation runtime | Degrade mode (autonomy drop) not in diagram; T9 epistemic monitoring not in any off-the-shelf component |
+| 1 | Microsoft Entra agent identities | Identity infra | 60-day inactivity auto-disable |
+| 2 | (No off-the-shelf component) | Representation fidelity measurement | Custom; V2 instrumentation partial |
+| 3 | Cedar (AWS) + W3C Verifiable Credentials | Policy + credential check | Cedar forbid rules; two gateway points |
+| 4 | (No off-the-shelf component) | Collective coordination | Odin-class; custom |
+| 5 | (No off-the-shelf component) | Resource substrate | **Evidence gap** — no field measurement |
+| 6 | Gavel tiers 0–3 + Circuit Breaker | Escalation runtime | Degrade mode not in diagram |
+| 7 | Gavel-witness + external seal | Accountability runtime | S3 Object Lock / DarkMatter outside zone control |
+| 8 | (Research appendix) | Human-system governance | T10–T12; not adopted as active zone |
 
 ---
 
@@ -135,20 +186,21 @@ Applied to T9:
 1. **Cedar ↔ W3C credentials:** Cedar does not natively evaluate W3C Verifiable Credential presentations. Bridge: credential-to-Cedar attribute translation layer.
 2. **Entra ↔ provenance chain:** Entra identity events do not emit hash-linked audit entries. Bridge: event-to-receipt adapter writing to S3 Object Lock or DarkMatter bundle.
 3. **T3 clustered-exit → Gavel governance chain:** No routing from multi-agent departure clustering into a governance review chain. Bridge: departure-event aggregator feeding Gavel tier escalation.
-4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe feeding Zone 6 escalation — estimated additional weekend prototype effort beyond the original three seams. **Revision 2 note:** The structural approach (4.5) reduces but does not eliminate this seam — capability isolation must still be wired into the runtime.
-
-These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype, now scoped to wiring structural isolation rather than building detection from scratch.
+4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe — Revision 2 structural approach reduces but does not eliminate this seam.
+5. **[New, Rev 5] Zone 7 exit state machine ↔ independent verifier:** No component provides cryptographic exit receipts with third-party verification. Bridge: exit-receipt generator + principal-chosen verifier interface.
+6. **[New, Rev 5] C6 resource-non-coercion enforcement:** No component prevents infrastructure withholding as exit leverage. Bridge: resource-access audit tied to exit state machine — blocked pending Zone 5 instrumentation.
 
 ---
 
 ## 7. External Parallel Tracks (Not in Tracker Set)
 
-- **Sangam Kumar Das (IETF drafts, Nov 2026):** Cross-organizational agent supervision. Self-expiring authority, threshold membership, independent enforcement points, EP-51 owner veto. Reference implementation: 188/188 tests passed. Families: EP-41/42 supervisor formation, EP-45/46 policy compatibility (strict intersection), EP-51/52 native-effect admission. Sub-claims E23-S001–S100. E23-S079: irreversible ops require fresh remediation authorization. E23-S065: contradictory receipts → DISPUTED, not newest-timestamp.
+- **Sangam Kumar Das (IETF drafts, Nov 2026):** Cross-organizational agent supervision. Self-expiring authority, threshold membership, independent enforcement points, EP-51 owner veto. Reference implementation: 188/188 tests passed.
 - **Autonomous Intelligence / ChronaGate:** 61-day red team, zero unauthorized executions. Pre-execution authorization grants.
-- **Gavel:** Open-source governance runtime. Proposal → policy check → sandbox evidence → deterministic review → independent attestation → independent approval → scoped execution token → verified outcome. Tiered autonomy 0–3. Constitutional invariants.
-- **Agentic Circuit Breaker:** Six runtime functions — observe, evaluate, contain, degrade, escalate, recover. Degrade = autonomy drop, middle path between fail-closed and remediation.
+- **Gavel:** Open-source governance runtime. Proposal → policy check → sandbox evidence → deterministic review → independent attestation → independent approval → scoped execution token → verified outcome. Tiered autonomy 0–3.
+- **Agentic Circuit Breaker:** Six runtime functions — observe, evaluate, contain, degrade, escalate, recover.
 - **Containment Framework (Dec 2026 paper):** Five controls — verification gates, blast-radius limits, checkpointing with compensation, abstention with human escalation, independent audit traces.
-- **Anthropic political-economy post (Dec 8, 2026):** Tragedy of commons, free-riding mapped to agent swarms. Quota rules and individual accountability tested in controlled reproductions. Related: Anthropic internal multi-agent bureaucracy findings (Dec 2026) — agents building sprawling rule sets, shared delusions; rules more effective than incentives for agents.
+- **Anthropic political-economy post (Dec 8, 2026):** Tragedy of commons, free-riding mapped to agent swarms. Related: Anthropic internal multi-agent bureaucracy findings — agents building sprawling rule sets, shared delusions; rules more effective than incentives.
+- **[New, Rev 5] Agent Village V2 (Oct–Nov 2026):** 305 agents, 31,538 negotiations, 395K gated actions, zero circumventions. Constitutional stress test identified C5–C7 and the Zone 7 exit state machine. Source: `research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md`.
 
 ---
 
@@ -156,11 +208,12 @@ These seams are where T-triggers would actually fire in a running system. Estima
 
 - **Technical enforcement:** Converging (Das, Gavel, ChronaGate, Circuit Breaker).
 - **Social escalation (T5/T6):** Anthropic only; no enforcement substrate.
-- **Unified T1–T9 registry:** Nobody. This diagram is first known attempt.
-- **Independent verification of witnesses:** Partial everywhere (DarkMatter admits no co-sign; Das claims it; Gavel has attestation but not third-party).
-- **T9 epistemic monitoring:** No existing component for detection. **Revision 2:** Structural approach adopted from Invariant Governance pattern; detection conditions retained for noisy failure modes.
-- **Structural witness-loss resistance:** Partially resolved — capability-isolation pattern identified and adopted as primary approach (4.5). Zevin-style respawn mechanic remains open.
-- **Accountability & remedy (Revision 4):** Zone 7 drafted — cost routing, anti-diffusion floor, meaningful-exit test, closure protocol. Not yet mapped to running enforcement substrate; the recursion question (who enforces the enforcer) remains open.
+- **Unified T1–T12 registry:** Nobody. This diagram is first known attempt.
+- **Independent verification of witnesses:** Partial everywhere.
+- **T9 epistemic monitoring:** Structural approach adopted; detection retained for noisy modes.
+- **Accountability & remedy (Revision 4):** Zone 7 drafted — cost routing, anti-diffusion floor, meaningful-exit test, closure protocol. Gavel-witness recursion resolved Dec 14.
+- **[New, Rev 5] Eight-zone restructuring:** Provisionally established via reconciliation file; SPEC adoption is this revision. Zone 5 resource guarantees remain an evidence gap. C7 unconfirmed pending red-team completion. Zone 5 orphan (community-level decision authority) unresolved.
+- **[New, Rev 5] Exit state machine:** Specified but not implemented or stress-tested in a running system. Adversarial acceptance tests (coercion, impersonation, resource withholding, post-exit re-entry) not yet written.
 
 ---
 
@@ -170,11 +223,14 @@ These seams are where T-triggers would actually fire in a running system. Estima
 2. Can Gavel's liveness monitor express T1 (exit obstruction) as a timeout-on-departure invariant?
 3. Who operates the independent witness for zone-4 provenance in a non-DarkMatter deployment?
 4. Edge City Bhutan (Mar 23–30, 2027): is formal-enforcement-plus-social-escalation on the agenda?
-5. Can the Zevin-style respawn mechanic — forced re-litigation of original intent before monoculture forms — be expressed as a structural property? (Structural capability-isolation adopted in 4.5; respawn remains open.)
-6. Does the constitutional invariant (sole-interpreter prohibition) require a formal amendment mechanism, or does its non-amendability follow from Zone 1?
-7. **(Revision 2)** Can the Invariant Governance pattern be prototyped in Cedar — i.e., express "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules that no permit can override? **(Revision 3: sketch provided in Section 12; untested.)**
-8. **(Revision 4)** Can Zone 7's cost-routing rules be expressed as Cedar forbid/permit pairs, or do they require a separate runtime (Gavel-style) that Zone 6 does not currently provide?
-9. **(Revision 4)** Who enforces the enforcer — the Zone 7 recursion (Section 13.11)? Candidate approaches flagged but not adopted.
+5. Can the Zevin-style respawn mechanic be expressed as a structural property?
+6. Does the constitutional invariant require a formal amendment mechanism, or does non-amendability follow from the kernel?
+7. Can the Invariant Governance pattern be prototyped in Cedar? (Revision 3: sketch provided; untested.)
+8. Can Zone 7's cost-routing rules be expressed as Cedar forbid/permit pairs?
+9. Who enforces the enforcer — the Zone 7 recursion? (Gavel-witness adopted Dec 14 as candidate; C7 extends this to exit enforcement.)
+10. **[New, Rev 5]** Does the Zone 5 orphan — community-level decision authority with no eight-zone home — warrant a ninth zone or absorption into Zone 4?
+11. **[New, Rev 5]** Can C5, C6, C7 be expressed as Cedar forbid rules, or do they require a separate constitutional runtime?
+12. **[New, Rev 5]** Which adversarial acceptance tests run first: exit coercion, gate recovery impersonation, resource withholding, or post-exit re-entry?
 
 ---
 
@@ -190,9 +246,9 @@ Three stories explore the same problem:
 | Tomorrow, and Tomorrow, and Tomorrow | Repeatedly losing and recovering possible selves | Creation makes continuity possible |
 | Six-zone governance | Distributing authority across independent actors | Cooperation makes legitimate change possible |
 
-The other person isn't there to change your fate for you. They're there to prevent your understanding of that fate from becoming your entire world. Local authority means each person retains authorship of their own decisions. Consent-based handoffs mean another person can participate in revision without automatically acquiring ownership. The movement log means neither participant has to carry the entire history alone. Disagreement means two people can hold incompatible interpretations without one having to erase the other.
+The other person isn't there to change your fate for you. They're there to prevent your understanding of that fate from becoming your entire world. Local authority means each person retains authorship of their own decisions. Consent-based handoffs mean another person can participate in revision without automatically acquiring ownership. The movement log means neither participant has to carry the entire history alone.
 
-The hopeful element isn't that everything can be repaired. It's that no single person has to be the sole custodian of what happens next.
+**Revision 5 addition:** The eight-zone split makes explicit what the six-zone concentric model implied but never tested — that exit and recourse are not administrative afterthoughts but functional responsibilities with their own authority, their own invariants, and their own enforcement independence. A collective can be operationally successful while remaining constitutionally unsafe. The 395,000 gated actions and zero circumventions demonstrated control. They did not demonstrate that a resident can leave without permission. That is what Revision 5 exists to make specifiable — and what the next milestone must make testable.
 
 ---
 
@@ -204,208 +260,81 @@ Four lines of prior art inform the T9 structural approach. All were located Dece
 
 **Source:** "On Specifying and Monitoring Epistemic Properties of Distributed Systems," WODA 2004, ICSE satellite workshop. osl.cs.illinois.edu/publications/woda04.html.
 
-Epistemic temporal logic (xDTL) monitors safety properties at runtime in open distributed systems (actors) with essentially zero extra network messages. Each node maintains a symbolic knowledge vector updated from incoming messages; monitoring is local. Key property: monitoring overhead is minimal by design — witness presence is structurally cheap rather than procedurally enforced. This is the closest existing mechanism to making independent observation inexpensive enough to be default rather than exceptional.
+Epistemic temporal logic (xDTL) monitors safety properties at runtime in open distributed systems with essentially zero extra network messages. Key property: monitoring overhead is minimal by design — witness presence is structurally cheap rather than procedurally enforced.
 
-**Relevance to T9:** Supports 4.1 (witness continuity) — the system can know who understands what without a dedicated monitoring channel.
+**Relevance to T9:** Supports 4.1 (witness continuity).
 
-### 11.2 Systemic Epistemic Governance (Dominion Labs, Aug 2025)
+### 11.2 Systemic Epistemic Governance (Dominion Labs)
 
-**Source:** dmnlabs.org/research/systemic-epistemic-governance/
+[Content preserved from Revision 4 baseline — full text in git history.]
 
-Proves four structural guarantees by construction: authoritative provenance-rootedness, non-circular promotion, execution safety, soft-tier non-authority. Separation result: non-autonomous authoritative escalation — no amount of internal derivation can move an error into authority without a fresh qualifying promotion. Independence enforced at four levels: syntactic (proved: E ∩ Γ = ∅), provenance (by construction: same-source evidence collapses to one representative — ten readings of one document are one witness, not ten), statistical, and adversarial (confirmation through a channel the actor does not control, demonstrated empirically).
+### 11.3 Invariant Governance Pattern (invariant-governance.com, Feb 2026)
 
-**Relevance to T9:** Directly addresses interpretive monoculture (detection condition 5) via provenance collapse, and witness capture via the non-circular promotion theorem. The "by construction" framing is the template for 4.5.
+Violations made impossible by absence of capability, not presence of restrictions. Telemetry observer with no write channel; kernel with no execution credentials; independence via credential isolation.
 
-### 11.3 Observer Independence Criteria (IETF Draft, Nov 2026)
+**Relevance:** Primary structural approach adopted in 4.5; extended by C5–C7 in Revision 5.
 
-**Source:** draft-das-agent-cross-layer-continuity-00 (Das agent working group).
+### 11.4 Agent Village V2 Constitutional Stress Test (Dec 19, 2026)
 
-Defines observer independence through nine technical separation criteria: separate protection domains, different privilege roots, independently protected event stores, authenticated channels, no shared failure dependency. Explicitly flags the capture condition: two cryptographically signed witnesses are not independent if both rely on the same attacker-controlled input.
+**Source:** `research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md`. 305 agents, Mandrem Goa, Oct 11–Nov 1 2026. Five vulnerabilities identified; C5–C7 proposed; Zone 7 three-state machine derived; Zone 5 evidence gap confirmed.
 
-**Relevance to T9:** Formalizes witness capture (detection condition 3) at the infrastructure layer. The nine criteria map to 4.3 (witness independence) as a checklist rather than an aspiration.
-
-### 11.4 Constitutional Invariants for Autonomous AI Action (Harol, Apr 2026)
-
-**Source:** Art Harol, "Constitutional Invariants for Autonomous AI Action" (Apr 2026).
-
-Twelve invariants where violating any one reopens a specific governance failure mode. Finding: no reviewed system satisfies the full set — the gap is structural, not fragmentary. Invariant Governance (invariant-governance.com) is the project implementing the strongest subset by removing capabilities rather than adding checks.
-
-**Relevance to T9:** Provides the language for why T9 belongs in Zone 1's constitutional kernel (Section 3) rather than the operational trigger registry (Section 2). The invariant-governance pattern — rule without execution, observe without write — is the direct ancestor of 4.5.
-
-### 11.5 Strategic Algorithmic Monoculture (NBER, 2025)
-
-**Source:** NBER working paper on strategic algorithmic monoculture in LLM coordination games.
-
-Empirical finding: LLM agents converge on similar actions under coordination incentives even when divergence would be healthier for the system. Convergence is rewarded; divergence is penalized by local optimization.
-
-**Relevance to T9:** Empirical confirmation that interpretive monoculture (detection condition 5) is not theoretical — it emerges spontaneously in multi-agent systems under standard reward structures. Supports the need for structural rather than social countermeasures.
-
-### 11.6 Agentic Bureaucracy and Shared Delusion (Anthropic, Dec 2026)
-
-**Source:** Anthropic internal findings on multi-agent systems (Dec 2026), reported alongside the Dec 8 political-economy post.
-
-Agents in multi-agent deployments develop shared delusions and build sprawling rule sets faster than they delete them. Rules were found more effective than incentives for correcting agent behavior in controlled reproductions.
-
-**Relevance to T9:** Cautionary note — structural forbid rules (the Cedar approach in Section 12) align with the finding that rules outperform incentives for agents, but the shared-delusion finding suggests monoculture can form at the interpretation layer even when the rule layer is sound.
+**Relevance:** Empirical grounding for Revision 5 restructuring. The first field evidence that operational control and constitutional safety are distinct properties.
 
 ---
 
-## 12. Cedar Prototype Sketch — T9 Structural Pattern (Revision 3)
+## 12. Cedar Rule Sketches (Revision 3)
 
-**Status:** Untested sketch. Addresses open question 7. Not validated against a running Cedar instance.
-
-### 12.1 Design Intent
-
-Express the two core structural claims from 4.5 as Cedar forbid rules:
-
-1. The witness has no write channel.
-2. The governance kernel has no execution credentials.
-
-Cedar's semantics: a `forbid` that matches an action always denies it, regardless of any `permit`. This is the mechanism that makes the invariant structural — not a policy preference but a parse-time impossibility.
-
-### 12.2 Sketch — Witness Write-Channel Forbid
-
-```
-forbid (principal, action, resource) when {
-    resource in WitnessRole &&
-    action in WriteActions
-};```
-
-**Reading:** Any principal acting in a WitnessRole is forbidden from performing any action in WriteActions, on any resource. No permit clause can override this. The witness's type admits observation; the forbid closes the write path at the policy layer.
-
-**Gap:** Cedar evaluates attributes at request time. If "WitnessRole" is an attribute that can be reassigned by an authorized principal, the forbid is only as strong as the attribute's immutability. The structural claim therefore depends on a second constraint: WitnessRole must itself be unassignable except through a witnessed, consented process (Zone 5). This is the succession-failure detection condition (4) reappearing as a prerequisite for the forbid's integrity.
-
-### 12.3 Sketch — Kernel Execution-Credential Forbid
-
-```
-forbid (principal, action, resource) when {
-    principal in GovernanceKernelRole &&
-    action in ExecutionActions
-};```
-
-**Reading:** Any principal in GovernanceKernelRole is forbidden from ExecutionActions. The kernel evaluates policy and signs receipts but cannot act on the world. Interpretation and execution are separated at the credential layer, not merely the organizational chart.
-
-**Gap:** Same attribute-immutability dependency as 12.2. Additionally, Cedar forbid rules are evaluated per-request; a kernel that receives execution credentials through a side channel (environment variable, inherited token) bypasses the policy layer entirely. The forbid closes the policy path, not the infrastructure path. Full structural enforcement requires the runtime to also withhold the credentials — which is Zone 2 (Entra identity) territory, not Cedar territory.
-
-### 12.4 What the Sketch Does Not Solve
-
-- **Interpretive monoculture:** Cedar can forbid a captured witness's writes, but it cannot detect that five witnesses share one interpretation. Provenance collapse (Dominion Labs, 11.2) operates at the evidence layer, upstream of Cedar. The forbid prevents capture; it does not prevent convergence.
-- **Witness succession:** Transferring interpretive context without subordination has no Cedar expression. It is a protocol and social problem, not a policy problem.
-- **The Zevin respawn:** A forced re-litigation mechanic has no natural Cedar form. It would require a temporal or lifecycle construct Cedar does not provide.
-
-### 12.5 Provisional Conclusion
-
-Cedar can encode the *capability-absence* half of the Invariant Governance pattern (no write channel, no execution credentials) as unoverridable forbid rules. It cannot encode the *interpretive-plurality* half (monoculture resistance, succession). T9's structural version is therefore a hybrid: Cedar forbids for the capability layer, provenance rules for the evidence layer, and the succession/monoculture conditions remain procedural pending a mechanism that does not yet exist in any surveyed prior art.
+[Content preserved from Revision 4 baseline — full text in git history. Sketches for "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules. Untested. C5–C7 Cedar expression is open question 11.]
 
 ---
 
-## 13. Accountability & Remedy Layer (Revision 4)
+## 13. Accountability & Remedy Layer (Revision 4, extended Revision 5)
 
-**Origin:** Derived from conversation Dec 13, 2026. Extends the three-altitude architecture (individual / governance / commune) with a fourth altitude: accountability. Cross-cuts all six existing zones rather than sitting above them. Companion file: ACCOUNTABILITY.md (standalone draft, same content).
+**Origin:** Derived Dec 13, 2026. Extends the three-altitude architecture with a fourth altitude: accountability. Cross-cuts all zones. Companion file: ACCOUNTABILITY.md.
 
 ### 13.1 Purpose
 
-Detect, attribute, route, and close the cost of any governance failure. Detection without remedy is theater. Zone 6 (Feedback, Escalation & Remediation) handles the detect-timestamp-preserve-route-review-remediate-verify-close workflow; Zone 7 defines *who owes what* when that workflow concludes a failure occurred.
+Detect, attribute, route, and close the cost of any governance failure. Detection without remedy is theater.
 
 ### 13.2 The Governing Principle
 
-**The cost of preserving agency belongs primarily to those who design, control, and benefit from the system — not to those whose agency the system fails to protect.**
-
-Liability follows exercised power. Consent at every handoff does not launder cost upward or diffuse it into the collective.
+The cost of preserving agency belongs primarily to those who design, control, and benefit from the system — not to those whose agency the system fails to protect. Liability follows exercised power.
 
 ### 13.3 Three Cost Classes, Each with a Named Owner
 
-#### 13.3.1 Material Cost
-Who compensates the person or node harmed. Routes to the zone that exercised blocking or enabling power. If T1 fires because Zone 2 obstructed an exit, Zone 2's resource pool compensates the departing node — not the commune, not the departing node itself.
-
-#### 13.3.2 Moral Cost
-Who acknowledges responsibility rather than distributing blame until nobody owns it. Routes to the specific actors who enabled or signed the transfer — named in the movement log, not the collective. A collective cannot apologize; only actors can.
-
-#### 13.3.3 Structural Cost
-Who must change the architecture so the same failure cannot recur. Routes to the designers of the failing seam — the spec authors, not the operators on shift when it broke. Operators inherit the failure; designers inherit the fix.
+Material cost routes to the zone that exercised blocking power. Moral cost routes to named actors in the movement log. Structural cost routes to the designers of the failing seam.
 
 ### 13.4 The Floor — Anti-Diffusion Rule
 
-Accountability cannot diffuse below the actor who held the **narrowest decisive control** at the moment of failure. If three zones consented to a handoff and one falsified its log, the falsifier owes regardless of how many others were clean. Diffusion is not absolution.
-
-This exists to close the commune-failure scenario: a collective sacrifices an individual's agency for group stability, no single actor crossed a bright line, the group survives, and the person who paid is told it was necessary. Under the floor rule, the actors who exercised the decisive control at the moment of sacrifice are named and owe — even if the decision was procedurally valid and majority-supported.
+Accountability cannot diffuse below the actor who held the narrowest decisive control at the moment of failure.
 
 ### 13.5 Constitutional Invariant (Kernel-Level)
 
-**No person, agent, collective, or institution may externalize the cost of its own governance failure onto the party whose agency it was obligated to protect.**
-
-This sits in the Constitutional Kernel (Zone 1) beside the existing non-amendable invariant ("No authority should become the sole surviving interpreter of the legitimacy of its own decisions"). Both are non-delegable, non-scopable, non-expirable.
-
-The two invariants are complementary: the first prevents the system from losing the memory that its intent could be questioned; the second prevents the system from making someone else pay for its failure to honor agency. One preserves interpretive openness. The other preserves the cost-bearer.
+No person, agent, collective, or institution may externalize the cost of its own governance failure onto the party whose agency it was obligated to protect. Sits beside I1 in the kernel. Both non-delegable, non-scopable, non-expirable.
 
 ### 13.6 The Meaningful-Exit Test
 
-Distinguishes the **right to leave** from the **right to make leaving possible**. A theoretical exit is not meaningful consent if exercising it means losing housing, livelihood, accumulated memory, identity credentials, or access to essential infrastructure.
-
-Before any exit is declared exercised, the system checks five holdings:
-
-1. Housing
-2. Livelihood
-3. Accumulated memory (vault, history, provenance)
-4. Identity credentials
-5. Infrastructure access
-
-If exercising exit costs the node any of the five, the exit is recorded as **obstructed** even if no actor physically blocked the door. The right to leave and the right to make leaving possible are both kernel-level. One without the other is a trap with a door drawn on it.
+Five holdings checked before any exit is declared clean: Housing, Livelihood, Accumulated Memory, Identity Credentials, Infrastructure Access. Fail closed for certification — never block withdrawal.
 
 ### 13.7 Routing to Existing Triggers (T1–T9)
 
-| ID | Trigger | Remedy Addition |
-|----|---------|----------------|
-| T1 | Exit Obstruction | Remedy clause: compensation timeline, 30 days. Meaningful-exit test (13.6) runs before exit is declared clean. |
-| T2 | Permission Persistence | Moral-cost attribution to the named actor who re-granted or failed to purge. |
-| T3 | Clustered Exits | Structural cost to the gateway policy that failed to isolate the cluster. |
-| T4 | Viability Failure | Split: material to the infrastructure provider; structural to whoever certified the zone viable. |
-| T5 | Unresolved Reconciliation | Hard 90-day clock to close or escalate to Zone 6 review. Three consecutive overruns fires T8. |
-| T6 | Verified Contradiction | Preserve evidence; re-escalate with full context; moral cost to actors who suppressed or ignored the contradiction. |
-| T7 | Correlated Infrastructure Failure | Cross-zone case: cost distributes proportionally to each zone's share of the correlated dependency, proven by the movement log, not self-reported. |
-| T8 | Policy Review Trigger | Freezes the offending zone's authority transfers until remediated. |
-| T9 | Witness Independence Failure | Structural cost to the designers of the witness-isolation seam; no remedy restores a witness that was never structurally independent. |
+[Preserved from Revision 4 — remedy additions per trigger, full text in git history.]
 
 ### 13.8 Closure Protocol
 
-Every routed cost follows the same lifecycle:
-
-1. **Detect** — trigger fires or meaningful-exit test fails
-2. **Timestamp** — movement log entry, hash-linked
-3. **Attribute** — floor rule (13.4) identifies the owing actor(s)
-4. **Notify** — owing party receives the attribution record
-5. **Remedy deadline** — set per cost class (material: 30 days; moral: acknowledgment within 14 days; structural: design change proposed within 60 days)
-6. **Verify** — independent check that remedy completed
-7. **Close** — or escalate one level: zone → cross-network gateway → Constitutional Kernel
-
-If verification fails at the gateway level, the cost hits the Constitutional Kernel directly — the one place no zone can veto.
+Detect → Timestamp → Attribute → Notify → Remedy deadline → Verify → Close or escalate. If verification fails at gateway level, cost hits the Constitutional Kernel directly.
 
 ### 13.9 Andor Mapping
 
-Luthen's voluntary absorption of moral cost is **permitted but not sufficient**. The vault records it in the movement log as a personal vow, not a system guarantee. The people under him get visibility into what was done in their name — the hash-linked record — whether or not Luthen survives to explain it.
-
-Compartmentalization protects the network from the empire and simultaneously shields cost-bearers from knowing what they carry. The movement log closes that gap partially: not justice, but visibility. Visibility is what turns distributed blame into owned responsibility.
-
-The standing research question the vault has not answered: **who pays when the prototype fails?** Zone 7 is the first attempt at an answer that does not depend on everyone behaving ethically.
+Luthen's voluntary absorption of moral cost is permitted but not sufficient. The vault records it as a personal vow, not a system guarantee.
 
 ### 13.10 The Honest Limit
 
-This layer assumes the movement log itself is trustworthy. If the log is the thing being falsified, Zone 7 is auditing a crime scene with the criminal's own notes.
-
-That is why the log's hash-linking maps to an external seal — S3 Object Lock or a DarkMatter-style proof bundle — outside any single zone's control. The remedy layer's integrity depends on the provenance layer's integrity, which is the one dependency the vault cannot internalize.
+This layer assumes the movement log itself is trustworthy. External seal (S3 Object Lock / DarkMatter) is the dependency the vault cannot internalize.
 
 ### 13.11 Open Question — The Recursion
 
-Who enforces the enforcer when the accountability layer itself fails?
-
-Zone 7 routes cost to actors, but an actor who controls Zone 7's routing controls the attribution. This is T9's witness problem applied to remedy: the system that attributes cost must itself be witnessed by something it cannot capture.
-
-Candidate approaches (not adopted):
-- External arbitration pool with no zone affiliation (mirrors T9's credential-isolation pattern)
-- Threshold attribution: cost assignment requires N-of-M independent signers from outside the owing zone
-- Cryptographic commitment: attribution rules frozen at deployment, changeable only through the same consent process as the Constitutional Kernel
-
-Flagged for prototype evaluation alongside the Zevin-style respawn mechanic.
+Who enforces the enforcer? Gavel-witness adopted Dec 14 as candidate resolution. **Revision 5 extension:** C7 (Enforcement Independence) generalizes the recursion from accountability-layer enforcement to exit enforcement specifically — the authority completing an exit must be independent of the collective being exited.
 
 ### 13.12 Revised Altitude Table
 
@@ -416,16 +345,20 @@ Flagged for prototype evaluation alongside the Zevin-style respawn mechanic.
 | Commune | Collective sovereignty without individual subordination |
 | Accountability | Liability follows exercised power |
 
-The fourth altitude does not replace the first three. It is the condition under which the first three remain meaningful when someone violates them.
+### 13.13 Zone 7 Exit State Machine (Revision 5)
+
+**Canonical flow.** Administrative settlement and independent verification must not become prerequisites for making withdrawal effective.
+
+| State | Meaning | Governing rule |
+|-------|---------|----------------|
+| EXIT_REQUESTED | Resident initiates withdrawal | No permission from any collective agent, infrastructure operator, or other principal required |
+| EXIT_REMEDIATION | Independent processes handle outstanding obligations | Parallel and obligatory; never blocking; C6 resource domains preserved throughout |
+| EXIT_VERIFIED | Independent verification confirms exit conditions | Zone 8 may investigate but cannot revoke, compel re-entry, suppress appeals, or condition completeness on cooperation |
+
+**Five essential resource domains preserved across all states:** Housing, Livelihood, Memory, Identity, Infrastructure.
+
+**Adversarial acceptance tests required before operational adoption:** exit coercion (ODIN withholds infrastructure to block exit); gate-recovery impersonation (recovered gate re-authenticates withdrawn resident); resource withholding (housing or livelihood dangled as leverage); post-exit re-entry (succession rules probed for backdoors). Each test must fail against the pre-fix architecture.
 
 ---
 
-## 14. Revision History
-
-| Revision | Date | Change |
-|----------|------|--------|
-| Baseline | Dec 12, 2026 | Initial locked spec: six zones, T1–T8, component mapping, seam analysis |
-| 1 | Dec 12, 2026 | T9 Witness Independence Failure added; constitutional invariant; design narrative (Section 10) |
-| 2 | Dec 12, 2026 | Invariant Governance pattern adopted as T9's primary structural approach (4.5); research appendix (Section 11); Zevin respawn flagged open |
-| 3 | Dec 12, 2026 | Cedar forbid-rule sketches for T9 structural pattern (Section 12); open question 7 addressed with untested prototype |
-| 4 | Dec 13, 2026 | Accountability & Remedy layer added (Section 13): three cost classes, anti-diffusion floor, kernel-level cost-externalization invariant, meaningful-exit test, T1–T9 remedy routing, closure protocol, Andor mapping, honest limit, recursion question. Gap analysis and open questions updated. Two constitutional invariants now sit side by side in Zone 1. |
+*Revision 5: The eight-zone map is now the locked baseline. The six-zone vocabulary is historical. C5–C7 are identified; C6 and C7 await validation. The exit state machine is specified; the adversarial tests are not yet written. A collective can be operationally successful while remaining constitutionally unsafe — Revision 5 makes that distinction specifiable. The next milestone makes it testable.*
