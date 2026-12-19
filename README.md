@@ -45,6 +45,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 
 | File | Role |
 |------|------|
+| [ETHICS.md](ETHICS.md) | **Principle layer** — three invariants (exit sovereignty, decision provenance, structural observability) plus derivation rule, mirrored verbatim from the private pi-brain vault. Public face of the constitution. |
 | [GOVERNANCE-ARCHITECTURE.md](GOVERNANCE-ARCHITECTURE.md) | **Consolidated textual specification** matching the Dec 17 visual architecture diagram. Primary readable overview. |
 | [THREE-INVARIANTS.md](THREE-INVARIANTS.md) | Canonical short form of the three non-negotiable principles. |
 | [ZONE-7-EXIT-REMEDY-PATHWAY.md](ZONE-7-EXIT-REMEDY-PATHWAY.md) | Integrated Zone 7 + Meaningful Exit visual: invariants, five-pillar test, seven-step closure, escalation chain. |
@@ -74,7 +75,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. **ETHICS.md mirrored from private pi-brain vault December 19, 2026** — first cross-repo link between the constitutional kernel and the vault's operational layer; the vault's GOVERNANCE.md and ADOPTION.md remain private. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
