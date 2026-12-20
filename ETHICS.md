@@ -18,7 +18,15 @@ authorship. Uncertainty must be labeled, never filled.
 ## Invariant 3 — Structural Observability
 Both success and failure are recorded. A saved prompt or queued
 job does not prove a workflow works. The system must be able to
-show what it did, what it refused, and what broke.
+show what it did, what it refused, and what it broke.
+
+## Invariant 4 — Agency Preservation
+Every personal-development practice must preserve the
+participant's ability to choose, adapt, refuse, or leave.
+This applies equally to cards, trackers, weekly reviews, and
+governance layers. A practice that creates pressure, dependency,
+or unwanted obligation violates this invariant and must be
+adapted or dropped.
 
 ## Derivation rule
 An operational rule is legitimate only if it cites at least one
