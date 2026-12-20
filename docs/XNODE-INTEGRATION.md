@@ -1,12 +1,14 @@
 # xNode Simulator Integration Note
 
-**Date:** 2026-12-20
-**Status:** Scaffold forked, integration pending
+**Date:** 2026-12-20  
+**Status:** Scaffold forked, integration pending  
 **Sibling repo:** https://github.com/jaredlknowlton81/dao_simulator
 
 ## Purpose
 
 The DAO Simulator fork (imgntn's original, TypeScript/Next.js) is the interactive demonstrator for the six-zone governance architecture. This note maps each zone and Zone 7/8 extension to the simulator's existing components so implementation work starts from real code rather than greenfield.
+
+Recent external analysis of Networked Agentic Organizations (NAOs) clarifies two distinctions the simulator must surface: (1) autonomy (freedom to choose) versus agency (capacity to act), and (2) assumed alignment versus verified consent. These distinctions modify the Constitutional Kernel, Zone 3 interoperability, Zone 7 exit module, and the honesty banner below.
 
 ## Architecture Mapping
 
@@ -18,6 +20,17 @@ The simulator ships 15 governance plugins and a headless engine. The Constitutio
 - The 27 agent archetypes become the population of local AI operators whose behavior the kernel constrains.
 - Fraud-proof pattern (from Seanrugg's ai_constitution Optimistic Constitutional Protocol) can be layered on as an audit-trail plugin: every rule violation produces a verifiable proof rather than a silent rejection.
 
+**Autonomy vs Agency split (required):**  
+The agent population is not homogeneous. Autonomy-bearing agents (those with meaningful exit rights and the capacity to refuse) must receive consent gates *before* constraint is applied. Agency-only agents (those that can act but cannot choose to leave) receive post-hoc audit. Dialogue is not authorization. Kernel veto rules must differ by class so the simulator can demonstrate the difference between an agent hierarchy with AI sprinkled on top and an actual networked agentic organization.
+
+### Zone 3 → Cross-Network Interoperability + Outbound Handshake
+
+Zone 3 currently covers inbound permission scope, expiry, and revocation. It must also cover the outbound case: when a local agent initiates coordination with another person's (or organization's) agent across a boundary.
+
+- Credential check fires at two gateway points: before the coordination starts, and before every subsequent tool call.
+- The simulator's Interoperability zone treats this handshake as a first-class event (not a config toggle). Failure or timeout of either check is logged and can trigger Zone 6 escalation or Zone 7 exit evaluation.
+- This mirrors the tipping point of an NAO: agents collaborating with other people's agents across organizational boundaries.
+
 ### Right-to-Leave / Zone 7 → Exit + Five-Pillar Threshold
 
 Zone 7's meaningful-exit test is not native to the DAO Simulator. It requires a new module:
@@ -26,6 +39,9 @@ Zone 7's meaningful-exit test is not native to the DAO Simulator. It requires a 
 - **Invariant gates:** Three hard gates (I1 Human Dignity, I2 Non-Reversibility, I3 Systemic Non-Abandonment) implemented as pre-commit checks. An exit transaction cannot finalize unless all three pass.
 - **Seven-step closure pipeline:** Scope & Diagnose → Assess & Prioritize → Design Remedies → Resource & Commit → Implement & Integrate → Monitor & Verify → Close & Handover. Each step is a state in the pipeline; transitions are blocked until the step's acceptance criteria are met.
 - **Anti-diffusion floor:** A decay function applied to remedy gains. Skipping or rushing steps increases the erosion rate. Donors can lower the floor slider to watch gains evaporate.
+
+**Assumed-alignment control condition (new):**  
+Ship a default baseline state in which agents are treated as "fully aligned by assumption" with zero exit path (the travel-agent pattern). The five-pillar test and T1 exit are then compared against this baseline so donors can see the delta between assumed alignment and verified exit-readiness in a single view. This is the control condition against which all other exit scenarios are measured.
 
 ### Zone 8 → Failure-Injection Events
 
@@ -52,7 +68,11 @@ Six donor-facing failure-injection packs, each named for a syllabus film:
 
 ## Honesty Banner Requirement
 
-The simulator UI must display a persistent banner: *This is a simulated governance system. Simulated governance is not operational governance.* No scenario may present simulated outcomes as real-world results. This is non-negotiable for donor trust and for the project's epistemic integrity.
+The simulator UI must display a persistent banner:
+
+> *This is a simulated governance system. Simulated governance is not operational governance. Simulated alignment is not verified consent.*
+
+No scenario may present simulated outcomes as real-world results. Agents that are "aligned by assumption" must be visibly marked as such so the epistemic failure mode is never hidden. This is non-negotiable for donor trust and for the project's epistemic integrity.
 
 ## Stack
 
