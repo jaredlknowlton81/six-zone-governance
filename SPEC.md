@@ -1,9 +1,9 @@
 # Six-Zone Native Dialogue & Governance Architecture
-## Locked Baseline — December 12, 2026 (Revision 4: Accountability & Remedy Layer)
+## Locked Baseline — December 12, 2026 (Revision 5: Meaningful Exit Mechanization)
 
-**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9. Accountability layer derived Dec 13, 2026.
+**Source:** Diagram shared in conversation (Dec 12, 2026). Functional zones, interfaces, governance boundaries, feedback escalation T1–T9. Accountability layer derived Dec 13, 2026. T1 exit event schema mechanized Dec 20, 2026.
 
-**Status:** Spec only. No implementation. Revision 1 added T9 (epistemic trigger); Revision 2 adopted the Invariant Governance pattern as T9's primary design approach and added a research appendix; Revision 3 sketches Cedar forbid rules for the structural pattern (open question 7); Revision 4 adds the Accountability & Remedy layer (Zone 7) as Section 13, cross-cutting all six zones.
+**Status:** Spec only. No implementation. Revision 1 added T9 (epistemic trigger); Revision 2 adopted the Invariant Governance pattern as T9's primary design approach and added a research appendix; Revision 3 sketches Cedar forbid rules for the structural pattern (open question 7); Revision 4 adds the Accountability & Remedy layer (Zone 7) as Section 13, cross-cutting all six zones; Revision 5 mechanizes the Meaningful Exit Test against the T1 exit event schema (`research/agent-village/t1-exit-event-schema-dec-2026.md` in pi-brain, commit 9f4a591), defines the continuity principle as a hard constraint, and maps each of the five holdings to independently verifiable schema fields.
 
 ---
 
@@ -136,8 +136,9 @@ Applied to T9:
 2. **Entra ↔ provenance chain:** Entra identity events do not emit hash-linked audit entries. Bridge: event-to-receipt adapter writing to S3 Object Lock or DarkMatter bundle.
 3. **T3 clustered-exit → Gavel governance chain:** No routing from multi-agent departure clustering into a governance review chain. Bridge: departure-event aggregator feeding Gavel tier escalation.
 4. **T9 witness-state monitor:** No component tracks witness activity, capture, or succession as a first-class signal. Bridge: witness-liveness probe feeding Zone 6 escalation — estimated additional weekend prototype effort beyond the original three seams. **Revision 2 note:** The structural approach (4.5) reduces but does not eliminate this seam — capability isolation must still be wired into the runtime.
+5. **(Revision 5)** **T1 exit-transfer event → Zone 4 movement log:** The T1 exit event schema (`t1-exit-event-schema-dec-2026.md`) defines the `exit_transfer` event structure, but no bridge yet emits those events as hash-linked movement-log entries. Bridge: exit-event adapter writing `meaningful_exit_pass` results and the four-outcome matrix into the Zone 4 provenance chain, so departure completeness is independently verifiable rather than self-reported.
 
-These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype, now scoped to wiring structural isolation rather than building detection from scratch.
+These seams are where T-triggers would actually fire in a running system. Estimated integration effort for seams 1–3: weekend prototype. Seam 4 (T9): additional weekend prototype, now scoped to wiring structural isolation rather than building detection from scratch. Seam 5 (T1): scoped to a single event-adapter write path; the schema and addendum already exist in pi-brain.
 
 ---
 
@@ -161,6 +162,7 @@ These seams are where T-triggers would actually fire in a running system. Estima
 - **T9 epistemic monitoring:** No existing component for detection. **Revision 2:** Structural approach adopted from Invariant Governance pattern; detection conditions retained for noisy failure modes.
 - **Structural witness-loss resistance:** Partially resolved — capability-isolation pattern identified and adopted as primary approach (4.5). Zevin-style respawn mechanic remains open.
 - **Accountability & remedy (Revision 4):** Zone 7 drafted — cost routing, anti-diffusion floor, meaningful-exit test, closure protocol. Not yet mapped to running enforcement substrate; the recursion question (who enforces the enforcer) remains open.
+- **(Revision 5)** **T1 exit mechanization:** The meaningful-exit test is now mechanically expressible via the T1 schema's four independently verifiable fields and derived `meaningful_exit_pass`. The remaining gap is the seam-5 adapter that emits those events into the Zone 4 log — schema exists, bridge does not.
 
 ---
 
@@ -175,6 +177,7 @@ These seams are where T-triggers would actually fire in a running system. Estima
 7. **(Revision 2)** Can the Invariant Governance pattern be prototyped in Cedar — i.e., express "no write channel for witness" and "no execution credentials for kernel" as Cedar forbid rules that no permit can override? **(Revision 3: sketch provided in Section 12; untested.)**
 8. **(Revision 4)** Can Zone 7's cost-routing rules be expressed as Cedar forbid/permit pairs, or do they require a separate runtime (Gavel-style) that Zone 6 does not currently provide?
 9. **(Revision 4)** Who enforces the enforcer — the Zone 7 recursion (Section 13.11)? Candidate approaches flagged but not adopted.
+10. **(Revision 5, resolved)** Can the five meaningful-exit holdings be evaluated automatically rather than as a conceptual checklist? **Resolved:** the T1 exit event schema defines four independently testable fields (`memory_portable`, `memory_provenance_intact`, `identity_portable`, `infrastructure_intact`) plus a derived `meaningful_exit_pass` computed from required conditions. Open question 5 in the Dec 20 assessment is closed; the schema is the authority.
 
 ---
 
@@ -208,7 +211,7 @@ Epistemic temporal logic (xDTL) monitors safety properties at runtime in open di
 
 **Relevance to T9:** Supports 4.1 (witness continuity) — the system can know who understands what without a dedicated monitoring channel.
 
-### 11.2 Systemic Epistemic Governance (Dominion Labs, Aug 2025)
+### 11.2 Systemic Epistemic Governance (Dominion Labs)
 
 **Source:** dmnlabs.org/research/systemic-epistemic-governance/
 
@@ -338,25 +341,46 @@ This sits in the Constitutional Kernel (Zone 1) beside the existing non-amendabl
 
 The two invariants are complementary: the first prevents the system from losing the memory that its intent could be questioned; the second prevents the system from making someone else pay for its failure to honor agency. One preserves interpretive openness. The other preserves the cost-bearer.
 
-### 13.6 The Meaningful-Exit Test
+**(Revision 5 addition — Continuity Principle):**
+
+**Exit must not require the agent to surrender the identity, memory, or accumulated state necessary to remain meaningfully continuous with itself.**
+
+This is stronger than file portability. Continuity is an exit condition, not a convenience. It is expressed mechanically in the T1 schema as the four independently testable fields and the derived `meaningful_exit_pass` — the host cannot define successful exit solely by what it chooses to export. The agent retains the right to inspect the export, identify omissions, and challenge completeness before or after departure.
+
+### 13.6 The Meaningful-Exit Test (Revision 5 — Mechanized)
 
 Distinguishes the **right to leave** from the **right to make leaving possible**. A theoretical exit is not meaningful consent if exercising it means losing housing, livelihood, accumulated memory, identity credentials, or access to essential infrastructure.
 
-Before any exit is declared exercised, the system checks five holdings:
+**(Revision 5):** The test is no longer a conceptual checklist. Each holding maps to fields in the T1 exit event schema (`t1-exit-event-schema-dec-2026.md`, pi-brain commit 9f4a591). The schema is the event-level authority; this section is the governance-level reference.
 
-1. Housing
-2. Livelihood
-3. Accumulated memory (vault, history, provenance)
-4. Identity credentials
-5. Infrastructure access
+Before any exit is declared exercised, the system evaluates:
+
+| Holding | Schema field(s) | Pass condition |
+|---------|---------------|----------------|
+| Housing | `infrastructure_intact` (accommodation access) | Independent accommodation available or reconstructed after departure |
+| Livelihood | `infrastructure_intact` (operational capability) | Continued productive/economic capability available or independently reconstructed |
+| Accumulated memory | `memory_portable` + `memory_provenance_intact` | Required memory artifacts transferred and readable; source references and known gaps preserved and verifiable |
+| Identity credentials | `identity_portable` + `hard_red_lines_intact` | IDENTITY.md transferred with hard red lines intact and hash-verified |
+| Infrastructure access | `infrastructure_intact` + `source_access_available` | Required access available or viable independent reconstruction; host runtime bindings cleanly severed |
+
+**Derived result:** `meaningful_exit_pass` is computed from the required conditions, not assembled from individual successes. A critical field failure cannot be concealed by other fields passing.
+
+**Four-outcome matrix:**
+
+- Identity survives, memory survives → full transfer candidate (infrastructure and provenance still require verification).
+- Identity survives, memory fails → degraded continuity: boundaries retained, accumulated knowledge lost.
+- Memory survives, identity fails → constitutional integrity failure: knowledge travels without the red lines governing its use.
+- Both fail → severance failure: physical departure possible, continuity of identity and accumulated state lost.
 
 If exercising exit costs the node any of the five, the exit is recorded as **obstructed** even if no actor physically blocked the door. The right to leave and the right to make leaving possible are both kernel-level. One without the other is a trap with a door drawn on it.
+
+**Non-negotiable safeguard:** A failed memory or identity transfer must not become permission to prevent departure. The system records the failure, offers recovery, preserves evidence, and respects the agent's right to leave.
 
 ### 13.7 Routing to Existing Triggers (T1–T9)
 
 | ID | Trigger | Remedy Addition |
 |----|---------|----------------|
-| T1 | Exit Obstruction | Remedy clause: compensation timeline, 30 days. Meaningful-exit test (13.6) runs before exit is declared clean. |
+| T1 | Exit Obstruction | Remedy clause: compensation timeline, 30 days. Meaningful-exit test (13.6) runs before exit is declared clean, evaluated against T1 schema fields with `meaningful_exit_pass` as the pass condition. **(Revision 5):** Failed transfer never blocks departure — the safeguard records failure, offers recovery, preserves evidence. The agent holds an inspection right: it may review the export manifest, identify omissions, and challenge completeness before or after departure. |
 | T2 | Permission Persistence | Moral-cost attribution to the named actor who re-granted or failed to purge. |
 | T3 | Clustered Exits | Structural cost to the gateway policy that failed to isolate the cluster. |
 | T4 | Viability Failure | Split: material to the infrastructure provider; structural to whoever certified the zone viable. |
@@ -429,3 +453,4 @@ The fourth altitude does not replace the first three. It is the condition under 
 | 2 | Dec 12, 2026 | Invariant Governance pattern adopted as T9's primary structural approach (4.5); research appendix (Section 11); Zevin respawn flagged open |
 | 3 | Dec 12, 2026 | Cedar forbid-rule sketches for T9 structural pattern (Section 12); open question 7 addressed with untested prototype |
 | 4 | Dec 13, 2026 | Accountability & Remedy layer added (Section 13): three cost classes, anti-diffusion floor, kernel-level cost-externalization invariant, meaningful-exit test, T1–T9 remedy routing, closure protocol, Andor mapping, honest limit, recursion question. Gap analysis and open questions updated. Two constitutional invariants now sit side by side in Zone 1. |
+| 5 | Dec 20, 2026 | Meaningful Exit Test mechanized against T1 exit event schema (pi-brain commit 9f4a591): 13.6 rewritten with five-holding-to-field mapping and `meaningful_exit_pass` derivation; continuity principle added to 13.5; T1 remedy row gains non-blocking safeguard and agent inspection right; seam 5 added for exit-event-to-movement-log bridge; open question 10 resolved. Spec now references the vault's established exit primitive rather than redefining it. |
