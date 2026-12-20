@@ -1,6 +1,7 @@
 # Film Mappings — Comparative Cases for the Constitutional Architecture
 
 Locked baseline: December 13, 2026.
+Updated: December 20, 2026 (Sanctuary entry).
 
 These films are not decoration. Each one stages a specific failure mode of consent architecture — a system that claims legitimacy while making the conditions of consent impossible to contest, exercise, or remedy. They map onto the three-tier model: Outer Frame (Zone 7), Constitutional Ring (Zone 1, Zone 6), Operational Body (Zones 2–5), and Enforcement Grammar (T1–T9).
 
@@ -21,6 +22,7 @@ These films are not decoration. Each one stages a specific failure mode of conse
 | Escape mistaken for justice | *Ex Machina* (2014) | Right-to-leave as climax, no remedy for the enabler |
 | Contractual obligation mistaken for meaningful consent | *Break Clause* (2024), *The Surprise* (2021) | Exit right on paper, structurally denied |
 | Witness mistaken for understanding | *Klara and the Sun* (2021) | T-C6 Witness Failure — devotion without independent review |
+| Mythology mistaken for architecture | *Sanctuary* (2026) | Forgotten technology re-sacralized; protective authority becomes interpretive monopoly |
 
 ## Case-by-Case Mappings
 
@@ -82,9 +84,27 @@ The physical-manifestation counterpart has two layers, both tested in Tanzania b
 
 The distinction matters for the registry: Elsa fails T-C6 through missing process (no contest step installed). Aletheia fails it through missing topology (no witness channel exists at all). One is a bug; the other is the architecture.
 
+### Sanctuary (2026) — Mythology of Forgotten Technology
+
+Directed by Filip Kovačević. English-language Serbian production. World premiere at Trieste Science+Fiction Festival, 4 November 2026.
+
+In a post-apocalyptic settlement, technological remnants of a prior civilization have been fully mythologized. A cryogenically suspended woman is discovered; the community interprets her through competing frames — protector, threat, resource, peer, anomaly — with authority crystallizing around control of the interpretation. Technology has become religion; authority has become mythology.
+
+This is the failure mode of *architecture that has forgotten itself*. The environment that once provided capability becomes opaque, then sacred, then controlling. Protective authority justifies itself by the very opacity it maintains. Dissent is easily framed as danger to the collective. Exit is possible in form but compromised in substance once dependencies (social, informational, infrastructural) have formed around the protective story.
+
+Primary mapping:
+
+- Informational opacity → interpretive monopoly
+- Protective framing → permanent authority
+- Mythology of the system’s own rules → resistance to contest and revision
+
+Directly informs the Agent Village V2 stress test **AV-SC-01 (Sanctuary Scenario)** in `research/AGENT-VILLAGE-V2-SANCTUARY-SCENARIO.md`. The film supplies the cautionary narrative; the scenario turns the same problem into an experimental environment that can instrument epistemic behavior, authority concentration, and meaningful exit under protective pressure.
+
+Standing research question: Can a sanctuary for autonomous intelligence be designed so that it survives the legitimate rejection of the sanctuary itself?
+
 ## LIOS v0.1 (2026) — The Learning Loop as Film Architecture
 
-LIOS — Living Intelligence Operating System — is not a single film but a five-film corpus with an explicit architecture: challenge, experiment, evidence, pattern, research, shared learning, funding, replication across nodes, collective intelligence. Where the nine films above each stage a failure mode, LIOS stages the positive case: what a consent-compatible learning system looks like when it works. That makes it the first mapping in this file that is not a cautionary tale.
+LIOS — Living Intelligence Operating System — is not a single film but a five-film corpus with an explicit architecture: challenge, experiment, evidence, pattern, research, shared learning, funding, replication across nodes, collective intelligence. Where the films above each stage a failure mode, LIOS stages the positive case: what a consent-compatible learning system looks like when it works. That makes it the first mapping in this file that is not a cautionary tale.
 
 ### Inventing Tomorrow (PBS) — Local Sovereignty as Experiment
 
@@ -140,6 +160,7 @@ The version where the exit right is the design principle from frame one — wher
 - Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
 - Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path to restore it?
 - LIOS inverts the question: what happens when the loop has no exit at all — is the architecture of staying complete without the architecture of leaving?
+- Sanctuary asks the complementary question: when the system itself has become myth, can participants still treat its rules as revisable architecture rather than sacred constraint?
 
 ## Sources
 
@@ -152,6 +173,7 @@ The version where the exit right is the design principle from frame one — wher
 - *The Surprise*, 2021. Veerle Baetens.
 - *Break Clause*, 2024. Tony Britten.
 - *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
+- *Sanctuary*, 2026. Filip Kovačević. Void Pictures / TS Media. World premiere Trieste Science+Fiction Festival, 4 November 2026.
 - Elsa Health Assistant: Inspired Ideas, UNICEF Innovation Fund pilot, Tanzania. Reported coverage: ~30 providers, ~5,000 patients/month, 85% accuracy across 50 conditions, English and Swahili.
 - Aletheia: 3B-parameter model, 27,000 East African clinical cases, on-device inference, zero connectivity, 80% top-one accuracy. AI in Austere Medicine (@aiamp).
 - LIOS v0.1: "Films that Bring the Vision to Life" one-sheet. Five-film corpus (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) plus three nested loops (Individual, Ecosystem, Collective) and AI dimension (HER as mirror). Elysian companion sheet: Human Development Through Connected Infrastructure, Zones A–C, central principle that the system becomes progressively less necessary as human capability increases.
