@@ -45,7 +45,7 @@ Date is the audit/declaration date in ISO format. Cluster name is uppercase with
 
 ## Open Items for the Series Itself
 
-- [ ] Decide regeneration trigger for Foresight-Cosmos snapshot (new RFP vs. fixed cadence).
+- [x] Decide regeneration trigger for Foresight-Cosmos snapshot — **resolved 2026-12-21:** event-driven, not fixed cadence. Trigger is publication of the January 2027 Foresight RFP (or any material upstream portfolio change). On trigger, generate a new dated snapshot; do not edit the Dec 21 baseline in place. The Dec 21 snapshot's tracked open item on regeneration is satisfied by this rule.
 - [x] Decide whether Zone 7/8, Nova, LIOS, Elysian/CLEAR-VSA clusters warrant baselines under this convention — affirmative; all complete as of 2026-12-21.
 - [x] Residual clusters (ARC, Baron-Fig, XNODE) assessed 2026-12-21: insufficient volume/depth for independent baselines. ARC folds under Elysian/CLEAR-VSA; Baron-Fig is operational journal tooling; XNODE is simulator integration scaffold. Revisit only if any grows into a multi-document research body.
-- [ ] Evaluate whether a machine-readable index (YAML/JSON) should supplement this markdown table for automation consumption.
+- [x] Evaluate machine-readable index — **resolved 2026-12-21:** add `docs/baseline-snapshot-index.yaml` as a supplement, not a replacement. Markdown table remains canonical for human review; YAML mirrors it for automation consumption (daily-brief and tracker Automations can parse it without scraping markdown). Schema: cluster, latest_snapshot, date, notes. Updated in the same commit as any index change.
