@@ -1,9 +1,9 @@
 # Hyper-Entities Crosswalk — Six-Zone Model
 
-**Date:** 2026-12-21 (reconciled with local extraction)  
+**Date:** 2026-12-21 (reconciled with local extraction; decisions locked)  
 **Source:** Foresight Institute existential-hope-archive, examples/hyper-entities/ (commit 98d4253). Methodology v1.0 (2026-01-14).  
 **Method:** Map the hyper-entity detection-and-scoring pipeline onto the six-zone architecture.  
-**Related:** `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` (v0.3), `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`
+**Related:** `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md` (locked), `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`, `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` (v0.4), `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`
 
 ---
 
@@ -21,9 +21,10 @@ Local extraction of `curated.json` (2026-12-21) established a hard distinction t
 | Composite | — | **Present** (d/acc total + transformative) |
 | Tier One selection | Related to Stage 1 threshold | **Separate curation** (d/acc + transformative + foresight connection + TRL + consensus) |
 
-**Hard rule:** The 18/27 Stage 1 qualification threshold and the Tier One curation rules are separate decision mechanisms. They must not be collapsed or treated as equivalent.
-
-All zone mappings below distinguish *methodology-described* apparatus from *observed* data.
+**Hard rules (locked):**
+- The 18/27 Stage 1 qualification threshold and the Tier One curation rules are separate decision mechanisms.
+- Native composite is the operational Zone 1 scoring surface; nine-axis is contingent enrichment only.
+- Enrichment must never silently rewrite history.
 
 ---
 
@@ -46,19 +47,19 @@ Historical examples: the Internet pre-1990s, Space Exploration in the 1950s-60s,
 
 ## Zone 1 — Constitutional Kernel (hard-coded invariants)
 
-**Methodology-described:** Stage 1 nine-axis qualification table (0–3 each, max 27, threshold ≥18). Closest thing in the corpus to a non-overridable invariant.
+**Methodology-described:** Stage 1 nine-axis qualification table (0–3 each, max 27, threshold ≥18).
 
-**Observed:** The nine-axis scores are not present in curated.json. The operational ranking surface is the native composite (d/acc total + transformative).
+**Observed / Operational (locked):** Native composite (d/acc total + transformative) is the current Zone 1 scoring surface. Nine-axis retained as contingent enrichment only.
 
-**Gap (unchanged in kind):** Even the methodology’s kernel is a scoring rubric, not an enforcement layer. Nothing prevents a sub-threshold candidate from attracting funding and narrative. The six-zone Zone 1 asks for invariants the system cannot reason around; the pipeline produces invariants researchers can override with “strong justification.”
+**Gap (unchanged in kind):** Even the methodology’s kernel is a scoring rubric, not an enforcement layer. Nothing prevents a sub-threshold candidate from attracting funding and narrative.
 
-**Values bias finding:** Tier One concentration follows the Democratic axis almost perfectly (5 of 19 in Decentralized & Democratic Institutions). The qualification / curation process is not neutral with respect to values. No zone currently audits the kernel for that.
+**Values-bias finding (audit framed, not prejudged):** Tier One concentration tracks the Democratic axis. Formal audit is queued; it must distinguish selection effects, scoring effects, and pool concentration, and requires component-level d/acc data if available.
 
 ---
 
 ## Zone 2 — Local Sovereignty (deployment-level control)
 
-Thinnest mapping. Hyper-entities are defined at civilizational scale. Closest adjacency is the observed d/acc Defensive axis: whether the entity helps people protect themselves. Ecological & Regenerative Systems shows Defensive peaks.
+Thinnest mapping. Closest adjacency is the observed d/acc Defensive axis. Ecological & Regenerative Systems shows Defensive peaks.
 
 **Gap:** No concept of local deployment, personal hardware, or user-authored constraints on a hyper-entity’s realization during the anticipation phase.
 
@@ -68,7 +69,7 @@ Thinnest mapping. Hyper-entities are defined at civilizational scale. Closest ad
 
 **Methodology-described:** Coordination Gravity and Pre-real Effects axes (Stage 1).
 
-**Observed:** Coordination signals are implicit in the clusters International Governance & Coordination and AI-Mediated Deliberation & Collective Intelligence.
+**Observed:** Coordination signals are implicit in International Governance & Coordination and AI-Mediated Deliberation & Collective Intelligence.
 
 The pipeline itself is a cross-network system (109 sources → one extraction). It detects coordination gravity; it does not govern inter-agent coordination around a hyper-entity’s realization. Agent Village remains the unlinked field site.
 
@@ -76,31 +77,40 @@ The pipeline itself is a cross-network system (109 sources → one extraction). 
 
 ## Zone 4 — Movement Log & Provenance
 
-**Observed and strong:** Evidence extraction (Stage 5) provides quote-level provenance for scoring claims. PROMPTS.md schemas make the method itself the audit trail.
+**Observed and strong:** Evidence extraction (Stage 5) provides quote-level provenance. PROMPTS.md schemas make the method itself the audit trail.
 
-**Gap:** Provenance covers scoring claims, not the actions a hyper-entity’s realization would take. No TINSEL-style action provenance for anticipated futures.
+**Gap:** Provenance covers scoring claims, not the actions a hyper-entity’s realization would take.
 
-**Earlier schema-inconsistency finding** is partially superseded: the *observed* records are on a unified schema. Residual inconsistency may exist in intermediate or unpublished scoring runs, but it is not the primary blocker.
+Stage 2 recovery (if performed) is strictly evidence-bounded: no quote, no score; every recovery is a new versioned assessment.
 
 ---
 
 ## Zone 5 — Local Governance & Consent
 
-**Observed and strong:** Native d/acc (Democratic, Decentralized, Defensive, Differential) is the governance-and-consent layer. Differential (“should this be accelerated”) is a consent-to-accelerate question.
+**Observed and strong:** Native d/acc is the governance-and-consent layer. Differential (“should this be accelerated”) is a consent-to-accelerate question.
 
-**Pattern:** d/acc is evaluative, not structural. It scores whether a hyper-entity would be good for human agency; it provides no mechanism for humans to consent to, refuse, or exit a hyper-entity’s trajectory. The right-to-leave pattern has no counterpart here.
+**Pattern:** d/acc is evaluative, not structural. The right-to-leave pattern has no counterpart here.
 
 ---
 
 ## Zone 6 — Feedback, Escalation & Remediation (T1–T8)
 
-**Methodology-described:** Stage 2 dimensions (Governance Lag, Misuse Asymmetry, Irreversibility, Power Concentration, Path Dependency, Narrative Lock-In, Externality Magnitude, etc.) function as natural trigger conditions.
+**Methodology-described:** Stage 2 dimensions as natural trigger conditions.
 
-**Observed:** These dimensions are not present as structured fields. Therefore deterministic T1–T8 firing on Governance Lag ≥ X or Irreversibility ≥ Y is currently blocked.
+**Observed / MVP (locked):** See `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`. First version is an event-and-escalation architecture on available fields only:
 
-**Key finding (still valid):** Foresight built a sophisticated *detection* layer and zero *escalation machinery*. Detection without routing is the Zone 6 gap restated at civilizational scale. The T1–T8 registry remains the missing political layer.
+- Classification changes (T1)
+- Composite threshold crossings (T2)
+- Transformative step-changes (T3)
+- d/acc component asymmetry if components available (T4)
+- Missing critical evidence (T5)
+- Schema / provenance breaks (T6)
+- Recovered high-consequence dimensions (T7)
+- Unresolved high-consequence questions (T8)
 
-**Rule:** Do not treat missing Stage 2 values as zero.
+Unknown Stage 2 dimensions remain visible as unknowns. They never become silent zeros or automatic triggers.
+
+**Key finding (still valid):** Detection without routing is the Zone 6 gap. The MVP begins to close the political-stack hole without manufacturing certainty.
 
 ---
 
@@ -108,16 +118,16 @@ The pipeline itself is a cross-network system (109 sources → one extraction). 
 
 | Zone | Methodology coverage | Observed data | Structural or evaluative? | Funded escalation? |
 |------|----------------------|---------------|---------------------------|--------------------|
-| 1. Constitutional Kernel | Stage 1 nine-axis rubric | Composite / d/acc ranking surface | Evaluative (overridable) | No |
+| 1. Constitutional Kernel | Stage 1 nine-axis rubric | Composite / d/acc (operational) | Evaluative (overridable) | No |
 | 2. Local Sovereignty | None (Defensive adjacency) | Defensive axis only | — | No |
 | 3. Cross-Network Interop | Coordination Gravity + Pre-real Effects | Cluster signals | Evaluative | No |
 | 4. Movement Log & Provenance | Evidence extraction (Stage 5) | Quote-level provenance present | Structural (claims) | No |
 | 5. Local Governance & Consent | Stage 3 d/acc + Human Agency Impact | d/acc fully present | Evaluative | No |
-| 6. Feedback / Escalation | Stage 2 trigger dimensions | **Missing** | Detects only (when present) | **No** |
+| 6. Feedback / Escalation | Stage 2 trigger dimensions | MVP on observed fields; Stage 2 dormant | Event + escalation | **MVP defined** |
 
 ## Key Finding
 
-The hyper-entity pipeline is a complete *epistemic* stack and an absent *political* stack. It can surface that a candidate has high narrative centrality and high composite score. It cannot route a high Governance Lag or Irreversibility condition into a human decision point with authority to slow or redirect — because those fields are not in the data, and even if they were, no escalation machinery exists. Detection is funded; escalation is not.
+The hyper-entity pipeline is a complete *epistemic* stack and an absent *political* stack. The T1–T8 MVP is the first concrete step toward a political layer that does not invent data or certainty.
 
 ---
 
@@ -139,19 +149,18 @@ The hyper-entity pipeline is a complete *epistemic* stack and an absent *politic
 | 12 | Energy, Environment & Planetary Systems | 0 | 6 | 6 | Zone 6 |
 |   | **Total** | **19** | **169** | **188** | |
 
-Tier One density remains highest in Decentralized & Democratic Institutions (7). The values-bias observation stands.
-
 ---
 
-## Open Questions (Updated)
+## Open Questions (Remaining)
 
-1. Should the native d/acc + transformative composite become the *operational* Zone 1 scoring surface for hyper-entities, with the nine-axis set retained as contingent enrichment?
-2. Can Stage 2 dimensions (especially Governance Lag and Irreversibility) be recovered or re-scored from the existing evidence quotes?
-3. Does Zone 1 require a neutrality audit on the kernel / curation process given the observed Democratic-axis concentration in Tier One?
-4. The d/acc Differential axis (“should this be accelerated”) is a consent question — Zone 5 evaluative or Zone 6 trigger?
+1. ~~Should the native composite become the operational Zone 1 surface?~~ **Decided: Yes, with nine-axis as contingent enrichment.**
+2. ~~Can Stage 2 dimensions be recovered from evidence quotes?~~ **Decided: Only under strict quote-supported, versioned recovery rules; separate workstream.**
+3. ~~Does Zone 1 require a neutrality audit?~~ **Decided: Formalize the audit; do not prejudge; require component-level data if available.**
+4. The d/acc Differential axis (“should this be accelerated”) is a consent question — Zone 5 evaluative or Zone 6 trigger? (Still open; T4/T8 can surface it.)
 5. Bridge to Agent Village remains unbuilt. AI-Mediated Deliberation & Collective Intelligence is the nearest cluster.
 6. Hyper-entities reorganize institutions before existing — does Zone 1 need a pre-existence / narrative-gating variant?
+7. Exact numeric thresholds for T2 and confirmation of d/acc component availability (gates T4 and audit precision).
 
 ---
 
-*Crosswalk reconciled 2026-12-21 with local extraction findings. Methodology v1.0 treated as verified documentation of intent; curated.json treated as the authoritative observed scoring surface. Stage 1 nine-axis and Stage 2 trigger dimensions are methodology-described but not present in the scored dataset. Stage 1 threshold and Tier One curation are permanently separate mechanisms.*
+*Crosswalk updated 2026-12-21 after architectural decisions locked and T1–T8 MVP Spec published. Operational core grounded in available evidence; enrichment and catastrophic-axis paths defined but dormant until evidence exists.*
