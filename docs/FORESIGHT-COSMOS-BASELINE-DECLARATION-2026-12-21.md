@@ -27,6 +27,14 @@ coverage completeness relative to full upstream portfolios remains an open
 upstream question. The crosswalk is a classification and mapping artifact, not a
 data-processing pipeline.
 
+**Amendment (2026-12-21):** The "next RFP Jan 2027" attribution in the audited
+crosswalk is a projection from Foresight's partner page, not a published
+announcement date. Foresight's page (updated Dec 1, 2026) lists 2027 RFPs as
+planned only — neurotechnology, whole brain emulation, and AI safety — with no
+confirmed release date or deadline. The authoritative regeneration trigger for
+this baseline remains actual RFP publication on foresight.org, not the projected
+January window. Readers must not treat January 2027 as a guaranteed call.
+
 ## Verified Conclusions
 
 ### 1. Classification integrity
@@ -90,6 +98,10 @@ revising the locked decisions:
    untagged projects. No independent re-scan performed.
 6. **Inter-rater reliability of zone tags** — severity: low. Single-author
    tagging; no second-pass validation documented.
+7. **RFP date confirmation** (added 2026-12-21) — severity: medium. The January
+   2027 RFP attribution is projected, not confirmed. Regeneration trigger
+   remains actual publication on foresight.org. Monitor Foresight's partner page
+   for the authoritative announcement.
 
 ## Disposition
 
@@ -98,8 +110,10 @@ present in this repository. Outstanding items retained as tracked work. This
 declaration and the reconciled crosswalk constitute the December 21, 2026
 reference baseline for the Foresight-Cosmos cluster. Note: this baseline is dated
 five days after the audited document's own date (Dec 16); the gap reflects audit
-latency, not document staleness, and should be closed by regenerating or
-versioning the crosswalk against the January 2027 Foresight RFP when it opens.
+latency, not document staleness. The crosswalk should be regenerated or
+versioned when the next Foresight RFP actually opens — the projected January
+2027 window is not a confirmed deadline, and the trigger condition is
+publication, not calendar date.
 
 ---
 
@@ -118,3 +132,5 @@ versioning the crosswalk against the January 2027 Foresight RFP when it opens.
 - The right-to-leave bridge (open question 3) creates a direct dependency on the
   companion repository jaredlknowlton81/right-to-leave; that dependency is now
   tracked rather than implicit.
+- Amendment 2026-12-21: Added RFP-date projection caveat to Scope and
+  Disposition, plus tracked open item 7. No locked decisions changed.
