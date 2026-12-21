@@ -1,29 +1,23 @@
 # Hyper-Entities T1–T8 MVP — Open Parameters & Defaults
 
 **Date:** 2026-12-21  
-**Status:** Provisional defaults set; component availability provisionally confirmed  
+**Status:** Component availability confirmed; provisional thresholds retained  
 **Depends on:** `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`, `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md`  
 **Related:** `HYPER-ENTITIES-STAGE2-RECOVERY-PASS-01.md`
 
 ---
 
-## Purpose
+## 1. d/acc Component Availability — CONFIRMED
 
-Lock provisional values for the parameters left open in the T1–T8 MVP Spec so the system can move from specification to implementable contract. All values below are provisional and subject to revision after the first operational cycle.
+Direct inspection of `curated.json` (2026-12-21) confirms component-level fields with per-dimension evidence strings:
 
----
+- `democratic` (0–5) + `democratic_evidence`
+- `decentralized` (0–5) + `decentralized_evidence`
+- `defensive` (0–5) + `defensive_evidence`
+- `differential` (0–5) + `differential_evidence`
+- `total`
 
-## 1. d/acc Component Availability (Gates T4 + Values-Bias Audit)
-
-**Status:** Provisionally available.
-
-From the Local Extraction Report (2026-12-21): the data model includes `dacc` with named dimensions Democratic, Decentralized, Defensive, and Differential. Aggregate totals were reported for Tier One entities; component fields are described as part of the structure.
-
-**Provisional rule:**
-- Treat component-level scores as present → T4 is **activatable**; values-bias audit can attempt to isolate Democratic-axis effects.
-- Final confirmation still requires one direct inspection of a raw record before T4 is used in operational escalations.
-
-**Action remaining:** Spot-check one Tier One raw record and record the result here as a permanent fact.
+**T4 is active.** Values-bias audit can use component-level data.
 
 ---
 
@@ -35,7 +29,7 @@ From the Local Extraction Report (2026-12-21): the data model includes `dacc` wi
 | 20 | Rising | Priority review | Expedited human review |
 | 15 | Falling | Demotion candidate | Normal tracker cadence |
 
-Chosen for continuity with the methodology’s 18-point language while remaining explicitly provisional. Validate against the actual composite distribution of the 188 entities before treating as definitive.
+Validate against the full 188-entity composite distribution before treating as definitive.
 
 ---
 
@@ -43,50 +37,40 @@ Chosen for continuity with the methodology’s 18-point language while remaining
 
 **Provisional:** 14 days from the date a question is marked high-consequence and unresolved.
 
-After 14 days without recorded resolution or explicit deferral-with-rationale, the item remains in T8 and is surfaced in the next scheduled tracker cycle as overdue.
-
 ---
 
 ## 4. Highest Available Human Authority (T8)
 
-**Provisional mapping (personal / single-operator context):**
-
-- The repository owner / system operator is the highest available human authority.
-- T8 items are written into the hyper-entities tracker delta (or equivalent daily/weekly brief) with an explicit “requires decision” flag.
-- No automated resolution path exists for T8.
-
-If the system later operates in a multi-person or institutional context, this mapping must be amended under Zone 6 governance approval.
+**Provisional (single-operator context):** Repository owner / system operator. T8 items surface in the hyper-entities tracker delta with a “requires decision” flag. No automated resolution.
 
 ---
 
-## 5. Storage Format for Trigger Events & Versioned Assessments
+## 5. Storage Format
 
-**Provisional:**
-
-- Trigger events: append-only markdown or JSONL log under a `triggers/` path (location to be fixed on first write).
-- Versioned assessments (including recovered Stage 2 values): separate versioned files or dated entries that reference the original observed record by entity ID and extraction commit; never overwrite the original.
+- Trigger events: append-only log (path to be fixed on first write).
+- Versioned assessments: separate dated objects referencing entity ID + extraction commit; never overwrite originals.
 
 ---
 
-## 6. Bounded Stage 2 Recovery
+## 6. Stage 2 Recovery Status
 
-**Scaffold and first pass:** See `HYPER-ENTITIES-STAGE2-RECOVERY-PASS-01.md`.
+**Recovery Pass 01** (partial): See `HYPER-ENTITIES-STAGE2-RECOVERY-PASS-01.md`.
 
-- Top 5 Tier One entities by composite selected.
-- Priority dimensions: Governance Lag → Irreversibility → Human Agency Impact.
-- Strict quote-only rule; no inference.
-- Output = versioned assessments + pass summary + any T7 flags.
+Finding: Governance Lag and Irreversibility are **not recoverable** from existing quotes for the assessed Tier One entities without inference. Human Agency Impact is partially recoverable as design-intent directional signal only.
+
+This confirms the MVP must run primarily on observed fields. Absent Stage 2 dimensions stay visible as unknowns (T5).
 
 ---
 
 ## Immediate Next Actions
 
-1. [x] Provisional component availability recorded from extraction report.
-2. [ ] Spot-check one raw Tier One record to finalize component confirmation.
-3. [ ] Accept or revise provisional T2 thresholds / T8 window / authority if desired.
-4. [ ] Execute Recovery Pass 01 against evidence quotes for the five listed entities.
-5. [ ] Write pass summary and any T7 flags into the trigger / assessment log.
+1. [x] Component availability confirmed by direct inspection.
+2. [x] Recovery Pass 01 partial execution recorded.
+3. [ ] Accept or revise provisional T2 / T8 parameters if desired.
+4. [ ] Activate T4 analysis and begin values-bias audit on component scores across Tier One.
+5. [ ] Resolve remaining entity name mismatches and complete Recovery Pass 01 for Moral Trade and BCI-related entity.
+6. [ ] Do not expand Stage 2 recovery via inference; new scores require new evidence or re-scoring.
 
 ---
 
-*Updated 2026-12-21 with Recovery Pass 01 link and provisional component availability.*
+*Updated 2026-12-21 after direct curated.json inspection and Recovery Pass 01 results.*
