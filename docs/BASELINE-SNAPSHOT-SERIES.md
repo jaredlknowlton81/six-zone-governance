@@ -16,6 +16,7 @@ Baseline declarations are point-in-time governance records. They are never edite
 Examples already in repo:
 - `HYPER-ENTITIES-BASELINE-DECLARATION-2026-12-21.md`
 - `FORESIGHT-COSMOS-BASELINE-DECLARATION-2026-12-21.md`
+- `ZONE-7-8-BASELINE-DECLARATION-2026-12-21.md`
 
 Date is the audit/declaration date in ISO format. Cluster name is uppercase with hyphens, matching the reference material it covers.
 
@@ -34,9 +35,10 @@ Date is the audit/declaration date in ISO format. Cluster name is uppercase with
 |---------|----------------|------|-----------------|-------|
 | Hyper-Entities | HYPER-ENTITIES-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Read-only audit; 5 locked decisions; 7 open items |
 | Foresight-Cosmos | FORESIGHT-COSMOS-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Classification integrity framing; expires with Jan 2027 Foresight RFP |
+| Zone 7/8 | ZONE-7-8-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Kernel-property decision locked; research/proposal status preserved; 10 open items |
 
 ## Open Items for the Series Itself
 
 - [ ] Decide regeneration trigger for Foresight-Cosmos snapshot (new RFP vs. fixed cadence).
-- [ ] Consider whether non-Hyper-Entities clusters (Zone 7/8, Nova, LIOS, Elysian) warrant baselines under this convention.
+- [x] Decide whether Zone 7/8, Nova, LIOS (and related) clusters warrant baselines under this convention — affirmative; Zone 7/8 complete, Nova and LIOS next.
 - [ ] Evaluate whether a machine-readable index (YAML/JSON) should supplement this markdown table for automation consumption.
