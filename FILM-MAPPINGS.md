@@ -2,6 +2,7 @@
 
 Locked baseline: December 13, 2026.
 Updated: December 20, 2026 (Sanctuary entry).
+Updated: December 21, 2026 (The Exit Cost Test entry).
 
 These films are not decoration. Each one stages a specific failure mode of consent architecture — a system that claims legitimacy while making the conditions of consent impossible to contest, exercise, or remedy. They map onto the three-tier model: Outer Frame (Zone 7), Constitutional Ring (Zone 1, Zone 6), Operational Body (Zones 2–5), and Enforcement Grammar (T1–T9).
 
@@ -96,11 +97,21 @@ Primary mapping:
 
 - Informational opacity → interpretive monopoly
 - Protective framing → permanent authority
-- Mythology of the system’s own rules → resistance to contest and revision
+- Mythology of the system's own rules → resistance to contest and revision
 
 Directly informs the Agent Village V2 stress test **AV-SC-01 (Sanctuary Scenario)** in `research/AGENT-VILLAGE-V2-SANCTUARY-SCENARIO.md`. The film supplies the cautionary narrative; the scenario turns the same problem into an experimental environment that can instrument epistemic behavior, authority concentration, and meaningful exit under protective pressure.
 
 Standing research question: Can a sanctuary for autonomous intelligence be designed so that it survives the legitimate rejection of the sanctuary itself?
+
+### The Exit Cost Test (undated) — Original Conceptual Infographic
+
+Not a released film. Exact-phrase searches returned no credible match to any film, television series, or published screenplay. The piece reads as a conceptual screenplay infographic or production-design pitch: a title card reading **The Exit Cost Test** labeling a scene in a fictional dystopian society.
+
+The imagery stages institutional control, bureaucratic freedom, and the gap between being formally allowed to leave and actually being able to leave. That gap is the Meaningful-Exit Test stated as a visual premise — the right exists on paper inside the frame, and the frame is built to deny it in practice.
+
+Assessment: an original conceptual scene, possibly AI-generated, built around a proposed dystopian screenplay. Thematic neighbors include *The Truman Show* (1998), *The Island* (2005), and *The Giver* (2014), but no derivation from any of them can be established.
+
+The distinction that matters for the registry: this is a specification for a film scene, not documentation of an existing movie. It belongs in the "What Has Not Been Made" column — the version where exit cost is the entire subject, not a subplot.
 
 ## LIOS v0.1 (2026) — The Learning Loop as Film Architecture
 
@@ -152,6 +163,8 @@ Zone 7. Every one stages the exit or its absence, but none builds the accountabi
 
 The version where the exit right is the design principle from frame one — where the whole story is built to test whether the no is real. The pattern doc (*right-to-leave*) is essentially a screenplay treatment waiting for a director.
 
+*The Exit Cost Test* infographic is the closest existing artifact to that unmade film: a scene specification whose entire subject is the gap between formal permission to leave and the capacity to actually leave. It is not cinema. It is the premise, staged.
+
 ## Open Questions
 
 - Does any filmmaker treat exit rights as an explicit design principle rather than a plot device?
@@ -161,6 +174,7 @@ The version where the exit right is the design principle from frame one — wher
 - Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path to restore it?
 - LIOS inverts the question: what happens when the loop has no exit at all — is the architecture of staying complete without the architecture of leaving?
 - Sanctuary asks the complementary question: when the system itself has become myth, can participants still treat its rules as revisable architecture rather than sacred constraint?
+- *The Exit Cost Test* raises a narrower one: can a single infographic scene carry the full weight of the Meaningful-Exit Test, or does the concept require the remedy loop and contest step that a title card cannot show?
 
 ## Sources
 
@@ -174,6 +188,7 @@ The version where the exit right is the design principle from frame one — wher
 - *Break Clause*, 2024. Tony Britten.
 - *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
 - *Sanctuary*, 2026. Filip Kovačević. Void Pictures / TS Media. World premiere Trieste Science+Fiction Festival, 4 November 2026.
+- *The Exit Cost Test*: undated conceptual infographic / screenplay pitch. No verified film, series, or published screenplay match. Thematic neighbors: *The Truman Show* (1998), *The Island* (2005), *The Giver* (2014) — inspiration not derivation.
 - Elsa Health Assistant: Inspired Ideas, UNICEF Innovation Fund pilot, Tanzania. Reported coverage: ~30 providers, ~5,000 patients/month, 85% accuracy across 50 conditions, English and Swahili.
 - Aletheia: 3B-parameter model, 27,000 East African clinical cases, on-device inference, zero connectivity, 80% top-one accuracy. AI in Austere Medicine (@aiamp).
 - LIOS v0.1: "Films that Bring the Vision to Life" one-sheet. Five-film corpus (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) plus three nested loops (Individual, Ecosystem, Collective) and AI dimension (HER as mirror). Elysian companion sheet: Human Development Through Connected Infrastructure, Zones A–C, central principle that the system becomes progressively less necessary as human capability increases.
