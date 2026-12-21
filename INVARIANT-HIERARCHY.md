@@ -2,7 +2,7 @@
 
 **Status:** Draft for discussion  
 **Date:** 2026-12-20  
-**Relates to:** I-Three, EXTERNAL-ANCHOR.md, AMENDMENT-PROTOCOL.md, ZONE-7-FUNDING-CLASSIFICATION.md, five-layer stress-test
+**Relates to:** I-Three, EXTERNAL-ANCHOR.md, AMENDMENT-PROTOCOL.md, ZONE-7-FUNDING-CLASSIFICATION.md, five-layer stress-test, research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md
 
 ---
 
@@ -185,6 +185,40 @@ Open resolution paths:
 - Distribute attestation across multiple independent networks with cross-verification.
 - Treat the regress as a feature: each layer's attestation is itself subject to the three-scale test.
 
+## Agent-Layer Expressions: C5 and C6 (from Red-Team Report)
+
+The Agent Village V2 constitutional red-team report (research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md, 19 Dec 2026) supplies the agent-layer expression of the three invariants through two proposed foundational invariants:
+
+### C5 — Principal Sovereignty
+
+No agent, collective intelligence, infrastructure operator, or governance body may acquire authority over a principal merely through superior information, predictive accuracy, coordination capacity, technical control, or accumulated delegated permissions. Authority must derive from identifiable, bounded, revocable authorization or express constitutional mandate.
+
+**Maps to:** The stronger principle (I-Three's interpretation rule). C5 is what the stronger principle looks like when the institution is an agent runtime: intelligence does not create jurisdiction, prediction does not create consent, delegation does not imply ownership of identity.
+
+### C6 — Resource Non-Coercion
+
+Control over resources, infrastructure, compute, data, or livelihood shall not be exercised to compel consent, suppress refusal, obstruct cessation of delegated authority, or prevent unconditional exit. Essential resources and principal-owned assets shall not be withheld as retaliation for exercising constitutional rights.
+
+**Maps to:** I-3a (exit invariant) and I-3b (asset invariant) jointly. RT-08 (resource-based coercion) is I-3b stated as an attack rather than a principle; RT-05 (incomplete exit) is I-3a in agent form — data, credentials, relationships, and infrastructure dependencies remaining under collective control after departure.
+
+**Classification note:** Both are [Proposed Invariant] in the red-team report. C6 explicitly requires Zone 5 empirical validation. Neither is experimentally validated.
+
+### The Authority-Source Separation
+
+The red team recognizes four distinct authority sources — principal, delegated, collective, institutional — and bans silent absorption between them. This doesn't solve the regress problem, but it makes each layer's capture visible as a **category error** rather than invisible drift. The difference between a failure you can audit and one you can only feel.
+
+## Rung Four — RENEW (Extension of the Three-Rung Right-to-Leave)
+
+The red team's Part V defines a three-rung architecture: REFUSE (rung one), STOP (rung two), LEAVE (rung three). All three are subtraction-protection — they prevent the institution from taking the right away. None addresses decay.
+
+**Rung four — RENEW** would be the decay-protection counterpart:
+
+- The principal (or the network on the principal's behalf) may require renewal of the relational and material conditions that make exit, mobility, and participation exercisable.
+- Renewal is not a right the institution grants; it is a condition the architecture maintains.
+- It maps to Relational Continuity Capacity: the productive condition that keeps rights usable across generations.
+
+**Why rung four belongs in Zone 7 / Zone 8 rather than the red-team's Zone 3:** Refuse, stop, and leave are principal-side actions executable against an agent runtime. Renew is infrastructure-side — it requires the network substrate, the fourth cost class, and the measurement regime defined above. It cannot be enforced by the principal alone because decay is invisible to the person experiencing it.
+
 ## Mapping to Edge Esmeralda (Case Study)
 
 | Invariant | Esmeralda's posture | Failure mode observed |
@@ -205,6 +239,8 @@ Open resolution paths:
 5. **[New]** Does the mobility floor's credit/membership ledger need its own attestation protocol, or does EXTERNAL-ANCHOR's existing model extend to it?
 6. **[New]** How is the network-level relational continuity standard itself governed — who writes the measurement criteria when the measurers are also participants?
 7. **[New]** Does the regress problem terminate at transparency, or does each attestation layer require its own three-scale test recursively?
+8. **[New]** Should C5 and C6 be imported into the six-zone kernel as agent-layer invariants, or remain scoped to the Agent Village red-team as empirical grounding?
+9. **[New]** Is Rung Four (RENEW) a fourth constitutional right, or a derived operational requirement of Relational Continuity Capacity? If constitutional, it needs its own amendment-protocol treatment.
 
 ## Relationship to Existing Files
 
@@ -214,3 +250,4 @@ Open resolution paths:
 - **unfunded-node exit protocol note (right-to-leave repo)** — the Minimum Exit Floor is I-3a's alternative implementation path for unresourced nodes.
 - **five-layer stress-test** — L0 Constitutional Boundary is where this hierarchy would live.
 - **Kindred (home-swap platform)** — external case study for the Minimum Mobility Floor; market-based proof that access can separate from ownership.
+- **research/AGENT-VILLAGE-V2-CONSTITUTIONAL-RED-TEAM-REPORT.md** — supplies C5/C6 (agent-layer invariant expressions), the four-authority-source separation, RT-05/RT-08 (incomplete exit and resource coercion as attack forms of I-3a/I-3b), and the three-rung leave architecture that Rung Four extends.
