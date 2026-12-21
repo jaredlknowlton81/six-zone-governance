@@ -1,8 +1,9 @@
 # Hyper-Entities T1–T8 MVP — Open Parameters & Defaults
 
 **Date:** 2026-12-21  
-**Status:** Provisional defaults proposed  
-**Depends on:** `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`, `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md`
+**Status:** Provisional defaults set; component availability provisionally confirmed  
+**Depends on:** `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`, `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md`  
+**Related:** `HYPER-ENTITIES-STAGE2-RECOVERY-PASS-01.md`
 
 ---
 
@@ -14,13 +15,15 @@ Lock provisional values for the parameters left open in the T1–T8 MVP Spec so 
 
 ## 1. d/acc Component Availability (Gates T4 + Values-Bias Audit)
 
-**Status:** Unknown until component-level fields are confirmed in retained data.
+**Status:** Provisionally available.
+
+From the Local Extraction Report (2026-12-21): the data model includes `dacc` with named dimensions Democratic, Decentralized, Defensive, and Differential. Aggregate totals were reported for Tier One entities; component fields are described as part of the structure.
 
 **Provisional rule:**
-- If component-level scores (Democratic, Decentralized, Defensive, Differential) are present → T4 is active; values-bias audit can isolate Democratic-axis effects.
-- If only aggregate d/acc totals are present → T4 remains dormant; values-bias audit is limited to selection effects vs pool concentration and cannot attribute scoring effects to the Democratic component specifically.
+- Treat component-level scores as present → T4 is **activatable**; values-bias audit can attempt to isolate Democratic-axis effects.
+- Final confirmation still requires one direct inspection of a raw record before T4 is used in operational escalations.
 
-**Action required:** One-time inspection of a Tier One record structure (or schema documentation) to confirm presence/absence of component fields. Record the result here as a permanent fact.
+**Action remaining:** Spot-check one Tier One raw record and record the result here as a permanent fact.
 
 ---
 
@@ -32,7 +35,7 @@ Lock provisional values for the parameters left open in the T1–T8 MVP Spec so 
 | 20 | Rising | Priority review | Expedited human review |
 | 15 | Falling | Demotion candidate | Normal tracker cadence |
 
-These numbers are chosen for continuity with the methodology’s 18-point Stage 1 threshold language while remaining explicitly provisional. They must be validated against the actual composite distribution of the 188 entities before being treated as definitive.
+Chosen for continuity with the methodology’s 18-point language while remaining explicitly provisional. Validate against the actual composite distribution of the 188 entities before treating as definitive.
 
 ---
 
@@ -60,49 +63,30 @@ If the system later operates in a multi-person or institutional context, this ma
 
 **Provisional:**
 
-- Trigger events: append-only markdown or JSONL log under `research/hyper-entities/triggers/` (or equivalent path in pi-brain / six-zone-governance).
-- Versioned assessments (including any recovered Stage 2 values): separate versioned files or dated entries that reference the original observed record by entity ID and extraction commit; never overwrite the original.
-
-Exact directory layout and filename convention to be finalized on first write.
+- Trigger events: append-only markdown or JSONL log under a `triggers/` path (location to be fixed on first write).
+- Versioned assessments (including recovered Stage 2 values): separate versioned files or dated entries that reference the original observed record by entity ID and extraction commit; never overwrite the original.
 
 ---
 
-## 6. Bounded Stage 2 Recovery Scaffold
+## 6. Bounded Stage 2 Recovery
 
-**Goal:** Recover Stage 2 dimensions only where existing evidence quotes directly support them.
+**Scaffold and first pass:** See `HYPER-ENTITIES-STAGE2-RECOVERY-PASS-01.md`.
 
-**Process (per entity, starting with Tier One):**
-
-1. Inventory all evidence quotes attached to the entity.
-2. For each quote, ask: Does this quote directly and specifically support a score on Governance Lag, Irreversibility, Misuse Asymmetry, Power Concentration, Path Dependency, Narrative Lock-In, Externality Magnitude, or Human Agency Impact?
-3. If yes → draft a recovered value package:
-   - Dimension
-   - Proposed score + rationale
-   - Exact quote + source location
-   - Confidence / evidence-strength
-   - Reviewer
-   - Version identifier
-   - Status: `recovered`
-4. If no supporting quote → record the dimension as `absent` or `not assessed` for that entity. Do not infer.
-5. Persist as a new versioned assessment. Do not alter the original observed record.
-
-**Priority order for recovery attempts:**
-1. Governance Lag
-2. Irreversibility
-3. Human Agency Impact
-4. Remaining Stage 2 dimensions
-
-**Output of a recovery pass:** A versioned assessment file (or section) per entity that was examined, plus a summary of how many dimensions were recovered vs left unknown.
+- Top 5 Tier One entities by composite selected.
+- Priority dimensions: Governance Lag → Irreversibility → Human Agency Impact.
+- Strict quote-only rule; no inference.
+- Output = versioned assessments + pass summary + any T7 flags.
 
 ---
 
 ## Immediate Next Actions
 
-1. Confirm d/acc component field presence (one-time schema check).
-2. Accept or revise the provisional T2 thresholds, T8 window, and authority mapping.
-3. Run the first bounded Stage 2 recovery pass on a small subset of Tier One entities (e.g., top 5 by composite) to test the process.
-4. Record results as versioned assessments and update the trigger log if any T7 conditions are met.
+1. [x] Provisional component availability recorded from extraction report.
+2. [ ] Spot-check one raw Tier One record to finalize component confirmation.
+3. [ ] Accept or revise provisional T2 thresholds / T8 window / authority if desired.
+4. [ ] Execute Recovery Pass 01 against evidence quotes for the five listed entities.
+5. [ ] Write pass summary and any T7 flags into the trigger / assessment log.
 
 ---
 
-*Provisional defaults set 2026-12-21. All values remain revisable; the structure is intended to make revision explicit and versioned.*
+*Updated 2026-12-21 with Recovery Pass 01 link and provisional component availability.*
