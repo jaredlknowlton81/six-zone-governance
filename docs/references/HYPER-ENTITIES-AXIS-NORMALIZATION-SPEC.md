@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-21  
 **Source:** Foresight Institute existential-hope-archive (commit 98d4253), curated.json scoring data  
-**Status:** Draft v0.2 — incorporates design review of 2026-12-21  
+**Status:** Draft v0.3 — updated after local extraction report  
 **Zone role:** Zone 4 (research and evidence) artifact with Zone 1 (definitional kernel) dependency  
-**Related:** `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`
+**Related:** `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`, `HYPER-ENTITIES-SIX-ZONE-CROSSWALK.md`
 
 ---
 
@@ -14,133 +14,113 @@ Normalization may change the representation of evidence, but it must never silen
 
 ---
 
-## 1. The Problem
+## 1. Observed Reality (Local Extraction, 2026-12-21)
 
-The Foresight hyper-entities pipeline scores candidates on Stage 2 rubrics, but the rubric is not uniform. Four cluster segments use four different axis sets. Scores are therefore not cross-comparable: a 20/27 in one segment cannot be ranked against a 20/27 in another.
+Local extraction of `curated.json` at commit 98d4253 established the following facts:
 
-This blocks the six-zone T1–T8 trigger registry, which needs a single comparable scale to fire escalation thresholds consistently.
+- **188 actual entity records** (metadata claimed 189; Tier Two claimed 170, actual 169).
+- **All 188 records use a single top-level scoring structure**:
+  - `dacc` (Democratic, Decentralized, Defensive, Differential)
+  - `actionability`
+  - `transformative` (0–5)
+  - `composite` (= d/acc total + transformative)
+- The **nine-axis Stage 1 scores** described in METHODOLOGY.md are **not present** as structured fields in the scored records.
+- The **Stage 2 impact dimensions** (Governance Lag, Irreversibility, etc.) are **not present** as structured numeric fields.
+- Tier One (19 entities) is produced by a **separate curation mechanism** (d/acc + transformative + foresight connection + TRL + v2 consensus), not by the 18/27 nine-axis threshold.
 
----
-
-## 2. Canonical Axis Set (Zone 1)
-
-Nine axes, each scored 0–3, max 27. Severity direction is consistent across all axes: **higher = higher risk / greater concentration of power or exclusion**.
-
-| # | Axis | Definition | 0 (low risk) | 3 (high risk) |
-|---|------|-----------|--------------|---------------|
-| 1 | Governance lag | Time between entity deployment and effective oversight | None / contemporaneous | Multi-year, structural |
-| 2 | Misuse asymmetry | Ratio of harm potential to defensive capacity | Symmetric | Attack vastly cheaper than defense |
-| 3 | Irreversibility | Cost of rollback or containment after deployment | Fully reversible | Permanent or catastrophic |
-| 4 | Democratic access | Who gets to participate in decisions | Broad, meaningful participation | Exclusionary participation |
-| 5 | Decentralization | Where operational control is located | Distributed control | Concentrated control / hard dependency |
-| 6 | Defensive orientation | Primary function orientation | Protective | Offensive |
-| 7 | Differential impact | Benefit concentration vs. harm diffusion | Even | Extreme skew |
-| 8 | Transformative scope | Breadth of systems the entity reorganizes | Narrow | Civilizational |
-| 9 | Human agency impact | Effect on individual and collective choice | Expands | Compresses |
-
-**Notes on Axis 4 and Axis 5:**
-
-These are independent dimensions. They can vary orthogonally (democratic + centralized; undemocratic + decentralized, etc.). Merging them is prohibited without a Zone 1 amendment.
-
-**Qualification threshold:** 18/27 (two-thirds). Provisional. Subject to empirical validation (see §6). Entities below threshold remain on the Tier Two watch list.
-
-Certain catastrophic-risk axes (especially Governance Lag and Irreversibility) are eligible for independent escalation triggers regardless of aggregate score.
+**Hard rule:** The 18/27 Stage 1 qualification threshold and the Tier One curation rules are separate decision mechanisms. They must not be collapsed.
 
 ---
 
-## 3. Conversion Rules (Zone 4)
+## 2. Revised Problem Statement
 
-For each non-canonical cluster segment:
+The original v0.1–v0.2 problem assumed four incompatible Stage-1 axis schemas requiring conversion tables. That assumption does not hold against the observed data.
 
-1. **Map by semantic overlap.** Each source axis maps to the canonical axis it most closely describes. One-to-one preferred; one-to-many allowed with fractional weights that sum to 1.0.
+The actual situation is:
 
-2. **Equivalence tests required.** Every mapping must be evaluated against three tests before status can be set to `accepted`:
-   - **Construct equivalence** — same underlying phenomenon?
-   - **Scale equivalence** — 0–3 anchors mean approximately the same thing?
-   - **Evidence equivalence** — comparable evidentiary requirements?
-
-   A mapping that fails any test is marked `provisional`. Provisional mappings may not drive operational T1–T8 triggers without explicit review.
-
-3. **Score metadata.** Every canonical score carries:
-   - Numerical value (0–3)
-   - Comparability status: `accepted` | `provisional` | `unmapped`
-   - Source schema name, source axis names, mapping weights, conversion date
-   - Equivalence notes / confidence commentary
-
-4. **No rescaling of raw values.** A source score of 2 on a 0–3 axis converts as 2. Do not normalize to percentages before mapping.
-
-5. **Aggregation on multi-mapping.** When two or more source axes map to one canonical axis:
-   - Preserve both (or all) observations
-   - Apply a documented aggregation rule
-   - Flag disagreement for review when the difference exceeds a defined delta
-   - The previous “higher-score-wins” rule is retained only as a temporary conservative default pending bias testing
-
-6. **Unmappable axes.** Source axes with no canonical counterpart are recorded in an `unmapped` field. Unmapped axes above severity 2 trigger a manual review flag.
+1. A unified observed schema (d/acc + transformative) that is already comparable across all 188 records.
+2. A richer multi-stage scoring apparatus *described* in METHODOLOGY.md and PROMPTS.md that is not materialized in the scored dataset.
+3. Therefore the primary blocker for T1–T8 escalation routing is **missing fields** (especially Governance Lag and Irreversibility), not incompatible scales.
 
 ---
 
-## 4. Version Controls and Change Authority
+## 3. Current Scoring Surface (Available Now)
+
+| Field | Range / Structure | Notes |
+|-------|-------------------|-------|
+| d/acc Democratic | component of d/acc total | Collective decision-making vs elite concentration |
+| d/acc Decentralized | component of d/acc total | Power distribution / capture resistance |
+| d/acc Defensive | component of d/acc total | Protective vs offensive orientation |
+| d/acc Differential | component of d/acc total | Should this be accelerated? |
+| transformative | 0–5 | Breadth / depth of systemic reorganization |
+| composite | d/acc total + transformative | Primary ranking surface used for Tier One |
+
+This surface is already cross-comparable. No conversion tables are required for the data that exists.
+
+---
+
+## 4. Methodology-Described but Unavailable Axes
+
+The following remain conceptually important and are retained as a **contingent Zone 1 candidate set**. They become operational only if/when the underlying scores are recovered or regenerated:
+
+| # | Axis | Status |
+|---|------|--------|
+| 1 | Governance lag | Methodology-described; not in curated.json |
+| 2 | Misuse asymmetry | Methodology-described; not in curated.json |
+| 3 | Irreversibility | Methodology-described; not in curated.json |
+| 4 | Democratic access | Partially covered by native d/acc Democratic |
+| 5 | Decentralization | Partially covered by native d/acc Decentralized |
+| 6 | Defensive orientation | Partially covered by native d/acc Defensive |
+| 7 | Differential impact | Partially covered by native d/acc Differential |
+| 8 | Transformative scope | Covered by native transformative (0–5) |
+| 9 | Human agency impact | Methodology-described; not in curated.json |
+
+**Severity polarity rule (still binding):** When any of these axes become available, higher = higher risk / greater concentration of power or exclusion.
+
+**Independent catastrophic triggers:** Governance Lag and Irreversibility remain eligible for independent escalation rights even if aggregate scores are low. This rule is preserved for the day the fields appear.
+
+---
+
+## 5. Version Controls and Change Authority (Unchanged)
 
 | Component | Change Authority |
 |-----------|------------------|
 | Canonical axes, definitions, severity direction, qualification threshold | Zone 1 amendment |
-| Conversion tables and source mappings | Zone 4 evidence review |
+| Conversion tables and source mappings (if ever needed) | Zone 4 evidence review |
 | Trigger thresholds and escalation rules | Zone 6 governance approval, subject to Zone 1 constraints |
 
-### Conversion-Table Change Requirements
-
-Every change to a conversion table must produce:
-
-- A new immutable version identifier
-- A reproducible before/after scoring comparison
-- A list of affected entities
-- An explanation of any changed trigger outcomes
-- Explicit approval before the new version becomes operational
+Every change that affects operational scores must produce an immutable version, before/after comparison, affected-entity list, and explicit approval.
 
 Zone 4 can propose changes to measurement. It cannot independently redefine what constitutes qualification.
 
 ---
 
-## 5. Zone Mapping
+## 6. Implications for T1–T8 Routing
 
-- **Zone 1 (Constitutional Kernel):** The canonical axis set, severity polarity, and qualification threshold are definitional invariants. Changes require formal amendment.
-- **Zone 4 (Evidence Provenance):** Conversion tables, sidecar metadata, equivalence-test results, divergence audits, and versioned conversion records live here. Every T1–T8 trigger citation must reference the conversion record that produced its score.
-- **Zone 6 (Trigger Registry):** Consumes only normalized scores that carry `accepted` comparability status (or have been explicitly approved). Raw segment scores are never used for escalation. Independent catastrophic-axis triggers are permitted.
-- **Zone 5 (Human Agency):** Axis 9 remains the cross-check that a normalization choice did not silently compress or expand the agency dimension.
-
----
-
-## 6. Threshold Validation Requirements (pre-v1.0)
-
-Before the 18-point threshold is promoted from provisional to definitive:
-
-1. **Historical replay** — Compare normalized classifications against the original 19 Tier One entities.
-2. **Sensitivity analysis** — Test thresholds of 15, 18, 20, and 22.
-3. **False-positive / false-negative analysis** — Examine which entities change classification and why.
-4. **Aggregation bias test** — Evaluate the higher-score-wins rule (and alternatives) for systematic upward bias.
-
-Percentile-based thresholds are not preferred: they make qualification dependent on the composition of the candidate population.
+- **Available today:** Ranking and filtering on composite / d/acc / transformative. Tier One list is usable as a curated watchlist.
+- **Blocked today:** Deterministic escalation on Governance Lag ≥ X or Irreversibility ≥ Y, because those fields do not exist in the data.
+- **Do not impute zeros.** Missing Stage 2 dimensions must be treated as unknown, not as zero risk.
 
 ---
 
-## 7. Open Questions
+## 7. Open Questions (Updated)
 
-1. What is the exact review cadence for the canonical set — per-entity, per-quarter, or per-schema-change?
-2. Should the four source schemas themselves be preserved as versioned artifacts, or is the conversion table + provenance sidecar sufficient?
-3. What delta threshold should trigger automatic disagreement flagging on multi-mapped axes?
-4. Which catastrophic axes (beyond Governance Lag and Irreversibility) should have independent escalation rights?
+1. Should the six-zone model adopt the native d/acc + transformative composite as the *current* Zone 1 scoring surface for hyper-entities, while keeping the nine-axis set as a contingent enrichment?
+2. Is recovery or regeneration of Stage 2 dimensions (especially Governance Lag and Irreversibility) feasible from the existing evidence quotes in the pipeline?
+3. What is the formal process for promoting a methodology-described axis into the operational kernel once scores become available?
+4. Does the observed Tier One concentration on high-Democratic clusters constitute a values bias that Zone 1 should audit?
 
 ---
 
 ## 8. Next Steps
 
-- [ ] Extract per-cluster axis sets from curated.json (blocked on local clone)
-- [ ] Build conversion tables for all four segments, including equivalence-test results and comparability status
-- [ ] Run divergence audit + historical replay on the 19 Tier One entities
-- [ ] Execute sensitivity and aggregation-bias tests
-- [ ] Define the formal Zone 1 amendment process for the canonical axis set
-- [ ] Prototype T1–T8 threshold firing on normalized scores with independent catastrophic-axis triggers
+- [x] Local extraction of curated.json completed (user report, 2026-12-21)
+- [x] Observed schema documented
+- [ ] Decide whether native d/acc + transformative becomes the operational Zone 1 surface
+- [ ] Explore whether Stage 2 dimensions can be recovered or re-scored from evidence quotes
+- [ ] Update T1–T8 registry design to operate on available fields first, with catastrophic-axis slots reserved
+- [ ] Keep Stage 1 18/27 threshold and Tier One curation as permanently separate mechanisms
 
 ---
 
-*v0.2 incorporates the design review of 2026-12-21. The system is not yet considered ready for operational use.*
+*v0.3 supersedes the four-schema conversion agenda. The constitutional machinery (version controls, comparability status, independent catastrophic triggers, Zone 1/4/6 separation) remains fully in force.*
