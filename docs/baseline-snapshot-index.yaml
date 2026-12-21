@@ -1,0 +1,31 @@
+# Baseline Snapshot Index (machine-readable)
+
+canonical: docs/BASELINE-SNAPSHOT-SERIES.md
+updated: 2026-12-21
+convention: immutable dated snapshots; this file is the automation-consumable mirror
+
+clusters:
+  - name: Hyper-Entities
+    latest_snapshot: HYPER-ENTITIES-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: Read-only audit; 5 locked decisions; 7 open items
+  - name: Foresight-Cosmos
+    latest_snapshot: FORESIGHT-COSMOS-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: Classification integrity framing; expires with Jan 2027 Foresight RFP; regeneration trigger is RFP publication
+  - name: Zone-7-8
+    latest_snapshot: ZONE-7-8-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: Kernel-property decision locked; research/proposal status preserved; 10 open items
+  - name: Nova
+    latest_snapshot: NOVA-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: All extensions remain proposals; Problem 4 unverified
+  - name: LIOS
+    latest_snapshot: LIOS-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: Candidate implementation only; six-zone remains compliance target
+  - name: Elysian-CLEAR-VSA
+    latest_snapshot: ELYSIAN-CLEAR-VSA-BASELINE-DECLARATION-2026-12-21.md
+    date: 2026-12-21
+    notes: Fracture Test pending independent review; CLEAR-VSA classified but unrestructured
