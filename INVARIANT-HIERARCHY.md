@@ -66,11 +66,11 @@ This keeps one constitutional layer, makes the three sub-invariants derivable ra
 
 Sits above the operational architecture. Every zone must demonstrate it does not compromise the individual's ability to exercise rights independently of that zone.
 
-| Scale | Question | What breaks
-|---|---|---
-| **Individual** | Can a person leave? | Exit invariant (I-3a)
-| **Economic** | Can the institution sustain that right without reproducing exclusion? | Asset invariant (I-3b)
-| **Generational** | Can the right survive changes in ownership, leadership, population, economic conditions? | Scale invariant (I-3c)
+| Scale | Question | What breaks |
+|---|---|---|
+| **Individual** | Can a person leave? | Exit invariant (I-3a) |
+| **Economic** | Can the institution sustain that right without reproducing exclusion? | Asset invariant (I-3b) |
+| **Generational** | Can the right survive changes in ownership, leadership, population, economic conditions? | Scale invariant (I-3c) |
 
 ## Architectural Shape
 
@@ -83,20 +83,116 @@ Constitutional Layer
 │   └── I-3c Scale — continuity of rights across generations and growth
 └── Meaningful-Exit Test (threshold, five pillars)
 
+Derived Rights and Capacities
+├── Minimum Exit Floor (I-3a implementation for unresourced nodes)
+├── Minimum Mobility Floor (derived: circulation without ownership — Kindred model)
+└── Relational Continuity Capacity (productive condition: social capacity that makes rights usable)
+
 Six-Zone Operational Architecture
 └── Implementation through which invariants become enforceable
-    ├── Zone 7 (exit & remedy pathway) — primary home of I-3a
+    ├── Zone 7 (exit & remedy pathway) — primary home of I-3a; relational continuity as fourth cost class
     ├── Zone 8 (escalation triggers) — primary home of I-3c
     └── [no zone yet] — I-3b has no operational home
+
+Network Substrate (cross-town layer)
+└── Relational continuity lives here, not in any single town
+    ├── Recurring encounters, network replenishment, reciprocal exchange, generational renewal
+    ├── Standard, measurement, and failure detection at network scope
+    └── Towns contribute; the network attests
 ```
+
+## The Minimum Mobility Floor (Derived Right)
+
+Inspired by Kindred (home-swap network: members exchange access to homes, earning travel credit per night hosted — transfer of *access*, not ownership).
+
+**Three forms of housing rights:**
+
+1. **Right to reside** — maintain a secure home.
+2. **Right to exit** — leave without losing material independence.
+3. **Right to circulate** — access housing elsewhere without owning property in each location.
+
+The mobility floor is *derived*: a mobility floor without an exit floor is tourism with better credit. Network access that depends on maintaining a contributing node recreates the patronage trap at distributed scale.
+
+**Constitutional requirement:** The mobility floor needs custody-to-attestation treatment — membership and credit records portable, hash-linked, externally verifiable, revocable by the member not the town. Otherwise the institution controls not just where you live but where you can go.
+
+## Relational Continuity Capacity (Productive Condition)
+
+Relational continuity is not merely maintenance of a mobility network. It is the maintenance of the **social capacity that makes constitutional rights usable**. A right can remain legally intact while becoming practically inaccessible.
+
+### The Third-Generation Failure (Relational Degradation)
+
+- **Generation 1 — Founders:** Dense relationships, established trust, active hosting histories. High relational density.
+- **Generation 2 — Inheritors:** Inherit homes, membership, and institutional rights, but not the relationships that make those rights useful. Declining participation.
+- **Generation 3 — Successors:** The network exists administratively — directory, credits, membership records — but meaningful reciprocal relationships have disappeared. Rights without capacity.
+
+This is more subtle than institutional capture. Nobody violates the constitution. Nobody revokes a right. The infrastructure simply stops working.
+
+### Zone 7: Relational Continuity as Fourth Cost Class
+
+| Cost class | Purpose |
+|---|---|
+| Restoration | Repair existing damage. |
+| System strengthening | Improve institutional capacity. |
+| Sustainability | Maintain long-term operational viability. |
+| **Relational continuity** | Regenerate the relationships required to exercise rights. |
+
+Independently budgeted — otherwise relational maintenance becomes discretionary spending under financial pressure.
+
+**Safeguard:** The town funds *opportunities* for relationships, never mandates friendships. Guarantee recurring opportunities for connection; support reciprocal participation; preserve accessible pathways into existing networks; never require residents to socialize, host, or disclose private relationships to retain rights.
+
+### Renewal Mechanism (Four Components)
+
+1. **Recurring encounters** — regular, accessible opportunities across generations and social groups.
+2. **Network replenishment** — newcomers enter existing reciprocal networks without inheriting founders' social connections.
+3. **Reciprocal exchange** — hosting, lending, helping; voluntary contribution beyond transactional credit balances.
+4. **Generational renewal** — deliberate opportunities for younger residents and newcomers to establish independent relationships.
+
+### Measurement: Institutional Capacity, Not Personal Intimacy
+
+Measure availability and resilience of the infrastructure:
+
+- Are there recurring opportunities for connection?
+- Can newcomers enter established networks?
+- Are relationships distributed across generations?
+- Can residents access the network without relying on a single gatekeeper?
+- Can the network function when founding members leave?
+
+### Placement: Network Layer, Not Town Layer
+
+Relational continuity belongs to the **network of towns**, not to any single town. If it lives inside the town, it is another asset the institution controls — recreating EXTERNAL-ANCHOR's circularity with social fabric instead of housing titles. Placing it in the network means the town contributes to something it cannot unilaterally revoke.
+
+This also resolves the two-dimensional non-reversibility:
+
+- **Protection against subtraction:** The town's job, through the amendment protocol.
+- **Protection against decay:** The network's job, through distributed renewal — decay is exactly what a single institution is worst at noticing in itself.
+
+## Two-Dimensional Non-Reversibility
+
+Non-reversibility has two dimensions:
+
+1. **Protection against subtraction** — the institution cannot revoke the right.
+2. **Protection against decay** — the institution must maintain the conditions necessary for the right to remain exercisable.
+
+This is a stronger standard than conventional rights preservation. Zone 7's function expands: funding not just the survival of the institution, but the continued *usability* of its rights.
+
+## The Regress Problem: Who Attests the Attestor?
+
+A network that measures relational infrastructure across towns is itself an institution with power over the conditions of existence — Millerd's housing-as-asset critique, applied to social capital. The External Anchor principle pushes attestation one level further out, risking infinite regress unless some layer is trusted on **transparency rather than structure**.
+
+Open resolution paths:
+
+- Accept a terminal transparency layer (publicly auditable ledgers, no single certifier).
+- Distribute attestation across multiple independent networks with cross-verification.
+- Treat the regress as a feature: each layer's attestation is itself subject to the three-scale test.
 
 ## Mapping to Edge Esmeralda (Case Study)
 
 | Invariant | Esmeralda's posture | Failure mode observed |
-|---|---|---
+|---|---|---|
 | I-3a Exit | Patronage: floor restored selectively to ~30 of 850 via residencies | Floor depends on institutional goodwill, not obligation |
 | I-3b Asset | Affordable-by-design units; no deed-restricted affordable housing; permanent town clearing regulatory gates | Design density softens but does not break housing-as-asset psyche; No Esmeralda signs as scarcity-defense |
 | I-3c Scale | 25-year development agreement, multi-generational obligations, founding-era residents vs. later arrivals | Transition from selective restoration to continuous guarantee unmodeled |
+| Relational continuity | No mechanism; village density is emergent, not maintained | Third-generation decay unaddressed; Deep Dive residencies are the only peer-organized entry |
 
 **Prediction:** Running any full-ride residency through the three-scale test breaks first at the economic scale — the fellowships are funded by capital that itself depends on the scarcity dynamics the asset invariant prohibits.
 
@@ -106,11 +202,15 @@ Six-Zone Operational Architecture
 2. Does the three-scale test belong in the Constitutional Kernel or in Zone 8 as an escalation input? Placing it in the kernel makes it a gate; placing it in Zone 8 makes it a trigger. The former is stronger but harder to amend into.
 3. Who holds the institution to I-3b when the institution writes its own economic ledger? EXTERNAL-ANCHOR's attestation model covers records and credentials but not the valuation of the asset itself.
 4. Can I-3c's generational test be operationalized without a succession protocol that itself becomes a capture surface?
+5. **[New]** Does the mobility floor's credit/membership ledger need its own attestation protocol, or does EXTERNAL-ANCHOR's existing model extend to it?
+6. **[New]** How is the network-level relational continuity standard itself governed — who writes the measurement criteria when the measurers are also participants?
+7. **[New]** Does the regress problem terminate at transparency, or does each attestation layer require its own three-scale test recursively?
 
 ## Relationship to Existing Files
 
-- **EXTERNAL-ANCHOR.md** — supplies the mechanism (attestation) for I-3a. Open question on transition consent maps to enforceability of all three.
+- **EXTERNAL-ANCHOR.md** — supplies the mechanism (attestation) for I-3a. Open question on transition consent maps to enforceability of all three. The regress problem extends this principle to the network layer.
 - **AMENDMENT-PROTOCOL.md** — supplies the structural trigger for I-3c. Does not cover economic capture.
-- **ZONE-7-FUNDING-CLASSIFICATION.md** — cost taxonomy only; no scarcity analysis. Natural home for I-3b operationalization.
+- **ZONE-7-FUNDING-CLASSIFICATION.md** — cost taxonomy only; no scarcity analysis. Natural home for I-3b operationalization *and* the relational continuity cost class.
 - **unfunded-node exit protocol note (right-to-leave repo)** — the Minimum Exit Floor is I-3a's alternative implementation path for unresourced nodes.
 - **five-layer stress-test** — L0 Constitutional Boundary is where this hierarchy would live.
+- **Kindred (home-swap platform)** — external case study for the Minimum Mobility Floor; market-based proof that access can separate from ownership.
