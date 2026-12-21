@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-21  
 **Source:** Foresight Institute existential-hope-archive (commit 98d4253), curated.json scoring data  
-**Status:** Draft v0.3 — updated after local extraction report  
+**Status:** Draft v0.4 — architectural decisions locked  
 **Zone role:** Zone 4 (research and evidence) artifact with Zone 1 (definitional kernel) dependency  
-**Related:** `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`, `HYPER-ENTITIES-SIX-ZONE-CROSSWALK.md`
+**Related:** `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md` (locked), `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`, `HYPER-ENTITIES-NORMALIZATION-DESIGN-REVIEW.md`, `HYPER-ENTITIES-SIX-ZONE-CROSSWALK.md`
 
 ---
 
@@ -12,11 +12,11 @@
 
 Normalization may change the representation of evidence, but it must never silently change the definition of risk, the qualification standard, or the conditions under which escalation occurs.
 
+**Additional locked constraint:** Enrichment must never silently rewrite history. Recovered or future scores create new versioned assessments; they do not overwrite observed records.
+
 ---
 
 ## 1. Observed Reality (Local Extraction, 2026-12-21)
-
-Local extraction of `curated.json` at commit 98d4253 established the following facts:
 
 - **188 actual entity records** (metadata claimed 189; Tier Two claimed 170, actual 169).
 - **All 188 records use a single top-level scoring structure**:
@@ -24,23 +24,20 @@ Local extraction of `curated.json` at commit 98d4253 established the following f
   - `actionability`
   - `transformative` (0–5)
   - `composite` (= d/acc total + transformative)
-- The **nine-axis Stage 1 scores** described in METHODOLOGY.md are **not present** as structured fields in the scored records.
-- The **Stage 2 impact dimensions** (Governance Lag, Irreversibility, etc.) are **not present** as structured numeric fields.
-- Tier One (19 entities) is produced by a **separate curation mechanism** (d/acc + transformative + foresight connection + TRL + v2 consensus), not by the 18/27 nine-axis threshold.
+- Nine-axis Stage 1 scores and Stage 2 impact dimensions are **not present** as structured fields.
+- Tier One is produced by a **separate curation mechanism**.
 
 **Hard rule:** The 18/27 Stage 1 qualification threshold and the Tier One curation rules are separate decision mechanisms. They must not be collapsed.
 
 ---
 
-## 2. Revised Problem Statement
+## 2. Locked Operational Scoring Contract
 
-The original v0.1–v0.2 problem assumed four incompatible Stage-1 axis schemas requiring conversion tables. That assumption does not hold against the observed data.
+Per `HYPER-ENTITIES-ARCHITECTURAL-DECISIONS.md`:
 
-The actual situation is:
-
-1. A unified observed schema (d/acc + transformative) that is already comparable across all 188 records.
-2. A richer multi-stage scoring apparatus *described* in METHODOLOGY.md and PROMPTS.md that is not materialized in the scored dataset.
-3. Therefore the primary blocker for T1–T8 escalation routing is **missing fields** (especially Governance Lag and Irreversibility), not incompatible scales.
+- **Operational Zone 1 surface (current):** Native composite (d/acc total + transformative).
+- **Contingent enrichment:** Nine-axis model and Stage 2 dimensions. Activated only when underlying evidence and scores become available under the recovery rules.
+- Do not rename or reinterpret the composite as the nine-axis Stage 1 score.
 
 ---
 
@@ -48,12 +45,12 @@ The actual situation is:
 
 | Field | Range / Structure | Notes |
 |-------|-------------------|-------|
-| d/acc Democratic | component of d/acc total | Collective decision-making vs elite concentration |
-| d/acc Decentralized | component of d/acc total | Power distribution / capture resistance |
-| d/acc Defensive | component of d/acc total | Protective vs offensive orientation |
-| d/acc Differential | component of d/acc total | Should this be accelerated? |
+| d/acc Democratic | component (if retained) | Collective decision-making vs elite concentration |
+| d/acc Decentralized | component (if retained) | Power distribution / capture resistance |
+| d/acc Defensive | component (if retained) | Protective vs offensive orientation |
+| d/acc Differential | component (if retained) | Should this be accelerated? |
 | transformative | 0–5 | Breadth / depth of systemic reorganization |
-| composite | d/acc total + transformative | Primary ranking surface used for Tier One |
+| composite | d/acc total + transformative | Primary ranking surface |
 
 This surface is already cross-comparable. No conversion tables are required for the data that exists.
 
@@ -61,7 +58,7 @@ This surface is already cross-comparable. No conversion tables are required for 
 
 ## 4. Methodology-Described but Unavailable Axes
 
-The following remain conceptually important and are retained as a **contingent Zone 1 candidate set**. They become operational only if/when the underlying scores are recovered or regenerated:
+Retained as contingent Zone 1 enrichment candidates only:
 
 | # | Axis | Status |
 |---|------|--------|
@@ -75,52 +72,55 @@ The following remain conceptually important and are retained as a **contingent Z
 | 8 | Transformative scope | Covered by native transformative (0–5) |
 | 9 | Human agency impact | Methodology-described; not in curated.json |
 
-**Severity polarity rule (still binding):** When any of these axes become available, higher = higher risk / greater concentration of power or exclusion.
+**Severity polarity (binding when activated):** Higher = higher risk / greater concentration of power or exclusion.
 
-**Independent catastrophic triggers:** Governance Lag and Irreversibility remain eligible for independent escalation rights even if aggregate scores are low. This rule is preserved for the day the fields appear.
+**Independent catastrophic triggers:** Governance Lag and Irreversibility remain eligible for independent escalation rights (see T7 in the T1–T8 MVP Spec) when recovered under the evidence rules.
 
 ---
 
-## 5. Version Controls and Change Authority (Unchanged)
+## 5. Stage 2 Recovery Rules (Locked)
+
+- Recover only where an existing evidence quote **directly** supports the dimension.
+- No quote → no score. No inference from general description or cluster.
+- Every recovered value carries: quote + location, rationale, confidence, reviewer, version, and status (`recovered` | `absent` | `not assessed`).
+- Recovery creates a new versioned assessment; it does not rewrite the original observed record.
+
+---
+
+## 6. Version Controls and Change Authority
 
 | Component | Change Authority |
 |-----------|------------------|
-| Canonical axes, definitions, severity direction, qualification threshold | Zone 1 amendment |
-| Conversion tables and source mappings (if ever needed) | Zone 4 evidence review |
+| Operational scoring surface definition | Zone 1 amendment |
+| Contingent enrichment schemas | Zone 1 amendment to activate |
+| Conversion / recovery mappings | Zone 4 evidence review |
 | Trigger thresholds and escalation rules | Zone 6 governance approval, subject to Zone 1 constraints |
 
-Every change that affects operational scores must produce an immutable version, before/after comparison, affected-entity list, and explicit approval.
-
-Zone 4 can propose changes to measurement. It cannot independently redefine what constitutes qualification.
+Every change that affects operational scores or triggers must produce an immutable version, before/after comparison, affected-entity list, and explicit approval.
 
 ---
 
-## 6. Implications for T1–T8 Routing
+## 7. Implications for T1–T8 Routing
 
-- **Available today:** Ranking and filtering on composite / d/acc / transformative. Tier One list is usable as a curated watchlist.
-- **Blocked today:** Deterministic escalation on Governance Lag ≥ X or Irreversibility ≥ Y, because those fields do not exist in the data.
-- **Do not impute zeros.** Missing Stage 2 dimensions must be treated as unknown, not as zero risk.
+See `HYPER-ENTITIES-T1-T8-MVP-SPEC.md`.
 
----
-
-## 7. Open Questions (Updated)
-
-1. Should the six-zone model adopt the native d/acc + transformative composite as the *current* Zone 1 scoring surface for hyper-entities, while keeping the nine-axis set as a contingent enrichment?
-2. Is recovery or regeneration of Stage 2 dimensions (especially Governance Lag and Irreversibility) feasible from the existing evidence quotes in the pipeline?
-3. What is the formal process for promoting a methodology-described axis into the operational kernel once scores become available?
-4. Does the observed Tier One concentration on high-Democratic clusters constitute a values bias that Zone 1 should audit?
+- Available today: change detection, composite/transformative threshold crossings, evidence-gap flags, schema-break protection, human escalation.
+- Blocked today: deterministic firing on Governance Lag or Irreversibility values (fields absent).
+- Do not impute zeros for missing dimensions.
 
 ---
 
 ## 8. Next Steps
 
-- [x] Local extraction of curated.json completed (user report, 2026-12-21)
+- [x] Local extraction completed
 - [x] Observed schema documented
-- [ ] Decide whether native d/acc + transformative becomes the operational Zone 1 surface
-- [ ] Explore whether Stage 2 dimensions can be recovered or re-scored from evidence quotes
-- [ ] Update T1–T8 registry design to operate on available fields first, with catastrophic-axis slots reserved
-- [ ] Keep Stage 1 18/27 threshold and Tier One curation as permanently separate mechanisms
+- [x] Architectural decisions locked
+- [x] T1–T8 MVP Spec drafted
+- [ ] Confirm whether d/acc component-level scores are retained (gates T4 and values-bias audit precision)
+- [ ] Set final numeric thresholds for T2
+- [ ] Bounded Stage 2 evidence recovery (quote-supported only)
+- [ ] Values-bias audit (selection vs scoring vs pool concentration)
 
 ---
 
-*v0.3 supersedes the four-schema conversion agenda. The constitutional machinery (version controls, comparability status, independent catastrophic triggers, Zone 1/4/6 separation) remains fully in force.*
+*v0.4 incorporates the locked architectural decisions of 2026-12-21. Operational core is grounded in available evidence; enrichment and catastrophic-axis paths are defined but dormant until evidence exists.*
