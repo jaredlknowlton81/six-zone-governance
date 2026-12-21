@@ -1,9 +1,30 @@
 # Hyper-Entities Normalization Design Review
 
 **Date:** 2026-12-21  
-**Status:** Architectural input for v0.1 → v1.0 promotion  
-**Scope:** Mathematical defensibility, conceptual coherence, statistical meaning, constitutional safety of the axis normalization system  
-**Related:** `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` (v0.1)
+**Status:** Architectural input — still binding  
+**Scope:** Mathematical defensibility, conceptual coherence, statistical meaning, constitutional safety of any axis normalization system  
+**Related:** `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` (now v0.3)
+
+---
+
+## Post-Extraction Note (2026-12-21)
+
+Local extraction of `curated.json` showed that the scored dataset uses a **unified** schema (d/acc + transformative + composite). The four incompatible Stage-1 schemas and the nine-axis Stage 2 scores assumed in the original review are methodology-described but not present as structured fields.
+
+**Consequence:** The immediate engineering problem is missing fields, not scale incompatibility. The four-schema conversion agenda is demoted.
+
+**What remains fully in force from this review:**
+
+- The governing principle (normalization must never silently change the definition of risk or qualification).
+- Equivalence tests and comparability status for any future mapping work.
+- Independent treatment of Democratic access vs Decentralization.
+- Consistent severity polarity.
+- Immutable versioning and Zone 1 / Zone 4 / Zone 6 change-authority separation.
+- Independent catastrophic-axis escalation rights (Governance Lag, Irreversibility).
+- Rejection of pure percentile thresholds.
+- Requirement for historical replay / sensitivity / FP-FN analysis before any threshold is treated as definitive.
+
+These constraints apply to whatever scoring surface is ultimately adopted (native composite today, enriched axes later).
 
 ---
 
@@ -17,7 +38,7 @@ This principle defines the hard boundary between Zone 1 (Constitutional Kernel),
 
 ## 1. Normalization Validity
 
-**Question:** Does converting four different scoring systems into nine canonical axes actually make their scores comparable?
+**Question:** Does converting different scoring systems into a canonical set actually make their scores comparable?
 
 Ordinal preservation is necessary but not sufficient. Semantic overlap alone does not guarantee measurement equivalence.
 
@@ -34,7 +55,7 @@ Ordinal preservation is necessary but not sufficient. Semantic overlap alone doe
 Every source-to-canonical mapping must pass three tests before it can be marked **accepted**:
 
 1. **Construct equivalence** — Does the source axis measure the same underlying phenomenon?
-2. **Scale equivalence** — Do its 0–3 severity anchors mean approximately the same thing?
+2. **Scale equivalence** — Do its severity anchors mean approximately the same thing?
 3. **Evidence equivalence** — Does the source schema require comparable evidence?
 
 A mapping that fails any test is marked **provisional**. Provisional mappings may be used for research but cannot drive operational T1–T8 triggers without explicit review.
@@ -45,7 +66,7 @@ Every canonical score must carry, alongside its numerical value:
 
 - Comparability status: `accepted` | `provisional` | `unmapped`
 - Confidence / equivalence notes
-- Source schema + axis provenance (already required in v0.1)
+- Source schema + axis provenance
 
 ---
 
@@ -53,52 +74,42 @@ Every canonical score must carry, alongside its numerical value:
 
 **Question:** Are democratic access and decentralization genuinely different dimensions?
 
-**Decision:** Keep Axis 4 and Axis 5 independent.
+**Decision:** Keep them independent.
 
 They describe orthogonal properties:
 
 | Axis | Measures |
 |------|----------|
-| Axis 4 — Democratic access | Who gets to participate in decisions? |
-| Axis 5 — Decentralization | Where is operational control located? |
+| Democratic access | Who gets to participate in decisions? |
+| Decentralization | Where is operational control located? |
 
 ### Four Configurations
 
-1. **Democratic + decentralized** — Broad participation + distributed ownership
-2. **Democratic + centralized** — Participation without control
-3. **Undemocratic + decentralized** — Distributed but exclusionary
-4. **Undemocratic + centralized** — Concentrated control
-
-Merging the axes would erase these distinctions.
+1. Democratic + decentralized — Broad participation + distributed ownership
+2. Democratic + centralized — Participation without control
+3. Undemocratic + decentralized — Distributed but exclusionary
+4. Undemocratic + centralized — Concentrated control
 
 ### Severity Direction Consistency
 
-Both axes must use the same risk polarity:
+Both axes (and any future axes) must use the same risk polarity:
 
-- **0** = broad, meaningful participation / distributed control (low risk)
-- **3** = exclusionary participation / concentrated control or hard dependency (high risk)
-
-This makes the aggregate 0–27 score directionally interpretable: higher is always higher concentration-of-power / exclusion risk.
+- **0** = broad / distributed / low risk
+- **High** = exclusionary / concentrated / high risk
 
 ---
 
 ## 3. Threshold Validity
 
-**Question:** Does 18/27 still mean something after normalization?
+**Question:** Does a fixed numeric threshold still mean something after any transformation of scores?
 
-18/27 = 66.67% is mathematically clean, but a mathematically identical threshold does not automatically represent an identical level of risk once conversion methodology is introduced.
+A mathematically identical threshold does not automatically represent an identical level of risk once conversion or enrichment methodology is introduced.
 
 ### Decision
 
-- Retain **18** as the provisional qualification threshold.
-- Do **not** switch to a pure percentile threshold (population composition would then control classification).
-- Subject the threshold to empirical validation before promotion to v1.0.
-
-### Required Validation Tests
-
-1. **Historical replay** — Compare normalized classifications against the original 19 Tier One entities.
-2. **Sensitivity analysis** — Test thresholds of 15, 18, 20, and 22.
-3. **False-positive / false-negative analysis** — Examine which entities change classification and why.
+- Retain fixed thresholds provisionally.
+- Do **not** switch to pure percentile thresholds (population composition would then control classification).
+- Subject any operational threshold to empirical validation (historical replay, sensitivity, FP/FN analysis).
 
 ### Additional Safeguard
 
@@ -110,17 +121,7 @@ Do not allow a high aggregate score to conceal a critical-axis deficiency. Certa
 
 **Question:** Can the evidence layer change the meaning of the constitutional kernel without formally amending it?
 
-This is the highest-stakes architectural issue.
-
-### Danger Pattern
-
-1. Zone 1 defines Axis 2.
-2. Zone 4 changes a source-axis mapping.
-3. Normalized Axis 2 scores rise systematically.
-4. Zone 6 triggers more frequently.
-5. The practical meaning of the constitutional threshold has changed without a kernel amendment.
-
-This is a constitutional change disguised as an evidence update.
+This remains the highest-stakes architectural issue.
 
 ### Required Version Controls
 
@@ -130,7 +131,7 @@ This is a constitutional change disguised as an evidence update.
 | Conversion tables and source mappings | Zone 4 evidence review |
 | Trigger thresholds and escalation rules | Zone 6 governance approval, subject to Zone 1 constraints |
 
-### Every Conversion-Table Change Must Produce
+### Every Measurement Change Must Produce
 
 - A new immutable version
 - A reproducible before/after scoring comparison
@@ -142,34 +143,17 @@ This is a constitutional change disguised as an evidence update.
 
 ---
 
-## 5. Priority Changes for v0.1 → v1.0
+## 5. Standing Requirements (Regardless of Schema)
 
-| Priority | Change |
-|----------|--------|
-| Critical | Introduce mapping confidence and comparability status |
-| Critical | Establish immutable versioning and amendment controls |
-| High | Preserve Axis 4 and Axis 5 independently (with consistent severity direction) |
-| High | Validate the 18-point threshold through historical replay + sensitivity analysis |
-| High | Test the higher-score-wins aggregation rule for systematic upward bias |
-
-### Aggregation Rule Reconsideration
-
-The current “higher-score-wins” rule is conservative in one sense but can inflate aggregate scores. Preferred approach:
-
-- Preserve both observations
-- Apply a documented aggregation rule
-- Flag disagreement for review when the difference exceeds a defined delta
+| Priority | Requirement |
+|----------|-------------|
+| Critical | Mapping confidence / comparability status on any derived score |
+| Critical | Immutable versioning and amendment controls |
+| High | Preserve Democratic vs Decentralization as independent dimensions |
+| High | Validate any threshold through historical replay + sensitivity analysis |
+| High | Test aggregation rules for systematic bias |
+| High | Independent escalation rights for catastrophic axes |
 
 ---
 
-## 6. Implications for Next Artifacts
-
-- Update `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` to v0.2 incorporating the above decisions.
-- Add equivalence-test fields and comparability status to conversion table schema.
-- Define the Zone 1 amendment process for the canonical axis set.
-- Add independent catastrophic-axis triggers to the T1–T8 registry design.
-- Run the three threshold validation tests once curated.json is locally available.
-
----
-
-*This review establishes the conditions under which the normalization system can be considered mathematically defensible, conceptually coherent, statistically meaningful, and constitutionally safe.*
+*This review remains the constitutional standard for any scoring or normalization work on hyper-entities. The shift from multi-schema conversion to unified-schema + missing-fields does not relax these constraints.*
