@@ -17,6 +17,8 @@ Examples already in repo:
 - `HYPER-ENTITIES-BASELINE-DECLARATION-2026-12-21.md`
 - `FORESIGHT-COSMOS-BASELINE-DECLARATION-2026-12-21.md`
 - `ZONE-7-8-BASELINE-DECLARATION-2026-12-21.md`
+- `NOVA-BASELINE-DECLARATION-2026-12-21.md`
+- `LIOS-BASELINE-DECLARATION-2026-12-21.md`
 
 Date is the audit/declaration date in ISO format. Cluster name is uppercase with hyphens, matching the reference material it covers.
 
@@ -36,9 +38,12 @@ Date is the audit/declaration date in ISO format. Cluster name is uppercase with
 | Hyper-Entities | HYPER-ENTITIES-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Read-only audit; 5 locked decisions; 7 open items |
 | Foresight-Cosmos | FORESIGHT-COSMOS-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Classification integrity framing; expires with Jan 2027 Foresight RFP |
 | Zone 7/8 | ZONE-7-8-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Kernel-property decision locked; research/proposal status preserved; 10 open items |
+| Nova | NOVA-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | All extensions remain proposals; Problem 4 unverified |
+| LIOS | LIOS-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Candidate implementation only; six-zone remains compliance target |
 
 ## Open Items for the Series Itself
 
 - [ ] Decide regeneration trigger for Foresight-Cosmos snapshot (new RFP vs. fixed cadence).
-- [x] Decide whether Zone 7/8, Nova, LIOS (and related) clusters warrant baselines under this convention — affirmative; Zone 7/8 complete, Nova and LIOS next.
+- [x] Decide whether Zone 7/8, Nova, LIOS (and related) clusters warrant baselines under this convention — affirmative; all three complete as of 2026-12-21.
 - [ ] Evaluate whether a machine-readable index (YAML/JSON) should supplement this markdown table for automation consumption.
+- [ ] Consider Elysian / CLEAR-VSA / other remaining research clusters for future inclusion.
