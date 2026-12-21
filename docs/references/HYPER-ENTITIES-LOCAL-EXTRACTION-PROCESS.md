@@ -1,72 +1,62 @@
 # Hyper-Entities Local Extraction & Divergence Audit Process
 
-**Date:** 2026-12-21
-**Status:** Blocked on local clone — curated.json (1.6 MB) exceeds GitHub API read limit
-**Depends on:** HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md (commit dd71507)
-**Source:** foresightinstitute/existential-hope-archive @ 98d4253
+**Date:** 2026-12-21  
+**Status:** Extraction complete (user report). Nine-axis harmonization and Stage 2 trigger evaluation blocked by missing fields.  
+**Source:** foresightinstitute/existential-hope-archive @ 98d4253  
+**Related:** `HYPER-ENTITIES-AXIS-NORMALIZATION-SPEC.md` (v0.3), `HYPER-ENTITIES-SIX-ZONE-CROSSWALK.md`
 
-## Goal
+---
 
-Extract the full scored dataset locally, complete the four per-cluster conversion tables left as placeholders in the normalization spec, and run the Tier One divergence audit to test whether harmonized scores can feed the T1–T8 trigger registry.
+## Goal (Original)
 
-## Steps
+Extract the full scored dataset locally, complete conversion tables, and run the Tier One divergence audit to test whether harmonized scores can feed the T1–T8 trigger registry.
 
-### 1. Shallow clone (2 minutes)
+## Outcome
 
-```bash
-git clone --depth 1 https://github.com/foresightinstitute/existential-hope-archive.git
-cd existential-hope-archive
-```
+Extraction completed. Key findings:
 
-### 2. Locate and extract curated.json
+- 188 entity records (not 189); 169 Tier Two (not 170).
+- All records use a **unified** schema: `dacc` + `actionability` + `transformative` (0–5) + `composite`.
+- Stage 1 nine-axis scores and Stage 2 impact dimensions (Governance Lag, Irreversibility, etc.) are **not present** as structured fields.
+- Tier One is a separate curation process from the 18/27 Stage 1 threshold.
 
-Path: `examples/hyper-entities/data/curated.json` (1.6 MB, ~188 candidates).
+**Consequence:** The original conversion-table and nine-axis harmonization agenda is no longer the blocking path. The blocking path is the absence of the Stage 2 trigger dimensions themselves.
 
-Verify structure: top-level array or object keyed by entity ID. Each record should carry `tier`, `cluster` (one of 12 thematic groups), raw axis scores, and source attribution.
+---
 
-### 3. Parse the 12 thematic groups
+## Completed Steps
 
-From METHODOLOGY.md Stage 3 clustering output, extract:
+1. [x] Dataset reconstruction (188 records, 12 clusters, 19 Tier One)
+2. [x] Scoring schema discovery (unified d/acc + transformative)
+3. [x] Tier One inventory with available scores
+4. [x] Documentation of count and Stage 1 vs Tier One discrepancies
+5. [x] Source files confirmed present at pinned commit
 
-- Group name
-- Member entity IDs
-- Native axis set used for scoring (4 distinct schemas across clusters)
-- Tier One count per group
+## Remaining / Revised Steps
 
-Cross-check against the group table already committed in HYPER-ENTITIES-SIX-ZONE-CROSSWALK.md (commit e692abb).
+1. **Decide operational Zone 1 surface**  
+   Adopt native d/acc + transformative composite as the current scoring surface, or retain the nine-axis set as contingent only.
 
-### 4. Build per-cluster conversion tables
+2. **Stage 2 recovery exploration**  
+   Investigate whether Governance Lag, Irreversibility, and related dimensions can be recovered or re-scored from the evidence quotes already extracted by the pipeline.
 
-For each of the 4 axis schemas, map native axes onto the 9-axis canonical set defined in the normalization spec. Follow the 5 conversion rules: provenance sidecar per converted score, conservative divergence handling (flag rather than impute), and record the source schema ID.
+3. **T1–T8 registry on available fields**  
+   Design initial trigger conditions that can fire on composite / d/acc / transformative thresholds, while reserving slots for catastrophic axes when/if they become available.
 
-Output: one conversion table per cluster, committed as `docs/references/hyper-entities-conversion-tables/` or folded back into the normalization spec.
+4. **Values-bias audit**  
+   Formalize the observation that Tier One density tracks the Democratic axis; decide whether Zone 1 requires a neutrality audit.
 
-### 5. Tier One divergence audit (19 entities)
+5. **Do not impute**  
+   Missing Stage 2 values remain unknown. Never treat them as zero.
 
-For each Tier One entity:
+---
 
-- Compute harmonized score under canonical axes
-- Compare against native-schema score
-- Flag any entity whose tier status flips (above/below 18-point threshold) after normalization
-- Flag any entity where Governance Lag or Irreversibility (Stage 2 dims) exceeds trigger thresholds
+## Open Questions (Carried Forward)
 
-This is the first real test of whether T1–T8 can fire on harmonized scores.
+1. Can Stage 2 dimensions be regenerated from existing evidence without a full re-extraction?
+2. Should conversion / normalization machinery be mothballed until multi-schema data reappears, or kept as a standing capability?
+3. What is the lightest viable T1–T8 design that works with only the observed fields?
 
-### 6. Feed into T1–T8 registry
+---
 
-Entities passing the divergence audit with Governance Lag or Irreversibility above threshold route into Zone 6 escalation. Document the routing decision with provenance: source schema, conversion table version, harmonized score, trigger dimension.
-
-## Open Questions
-
-1. Does the 18-point threshold survive normalization, or does it need percentile-based replacement? (Flagged in spec Q1.)
-2. Are the 4 axis schemas stable across Foresight's future extraction runs, or will new clusters introduce schema 5?
-3. Should conversion tables live in six-zone-governance or a dedicated hyper-entities repo?
-
-## Blockers
-
-- DNS blocked in Grok's execution environment; clone must run on local machine.
-- curated.json too large for github___get_file_contents API; local extraction is the only path.
-
-## Estimated effort
-
-~30 minutes for steps 1–3, ~1 hour for step 4, ~30 minutes for step 5, ~15 minutes for step 6.
+*Process document updated 2026-12-21 after local extraction report. Original four-schema conversion agenda superseded by observed unified schema.*
