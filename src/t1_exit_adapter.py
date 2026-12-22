@@ -13,12 +13,14 @@ Acceptance criteria (all must hold):
   6. immutable audit commit
   7. explicit unresolved state on failure — never false success
 
-Honest label: SIMULATED. No live credential store, no real network,
-no hardware I/O. Swap the backend adapters for production.
+Honest label: SIMULATED by default. Pass --backend cedar to swap
+in the Cedar policy engine for revocation; other callables remain
+simulated until their real adapters land.
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import time
@@ -180,25 +182,47 @@ class T1ExitAdapter:
 
 
 # ---------------------------------------------------------------------------
-# Minimal simulated backends for the five-case happy path + case-6 injection.
-# Replace with real adapters (Cedar policy engine, Entra revocation, etc.)
+# Simulated backends. cedar_revoke swaps in via --backend cedar.
 # ---------------------------------------------------------------------------
 
 def _sim_stamp(pid: str) -> dict:
     return {"memory_portable": True, "memory_provenance_intact": True,
             "identity_portable": True, "infrastructure_intact": True}
 
+
 def _sim_revoke(pid: str) -> bool:
     return True
 
+
 def _sim_notify(svc: str, pid: str) -> bool:
     return True
+
 
 def _sim_verify(pid: str) -> bool:
     return True
 
 
+def _build_revoke(backend: str) -> Callable[[str], bool]:
+    if backend == "cedar":
+        from cedar_revoke import cedar_revoke
+        return cedar_revoke
+    if backend == "sim":
+        return _sim_revoke
+    raise ValueError(f"unknown backend: {backend}")
+
+
 if __name__ == "__main__":
-    adapter = T1ExitAdapter(_sim_revoke, _sim_notify, _sim_verify, _sim_stamp)
-    result = adapter.run_exit("participant-alpha", ["irrigation", "inference"])
-    print(result.state.value, result.meaningful_exit_pass, len(result.audit))
+    parser = argparse.ArgumentParser(description="T1 Exit Adapter runner")
+    parser.add_argument("--backend", choices=["sim", "cedar"], default="sim",
+                        help="revocation backend (default: sim)")
+    parser.add_argument("--participant", default="participant-alpha")
+    parser.add_argument("--services", default="irrigation,inference",
+                        help="comma-separated dependent services")
+    args = parser.parse_args()
+
+    revoke_fn = _build_revoke(args.backend)
+    adapter = T1ExitAdapter(revoke_fn, _sim_notify, _sim_verify, _sim_stamp)
+    services = [s.strip() for s in args.services.split(",") if s.strip()]
+    result = adapter.run_exit(args.participant, services)
+    print(result.state.value, result.meaningful_exit_pass,
+          len(result.audit), f"backend={args.backend}")
