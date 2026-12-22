@@ -27,6 +27,8 @@ Every participant retains the ability to choose, adapt, refuse,
 pause, or leave without penalty or loss of ownership over their
 history.
 
+Mechanical enforcement: research/agent-village/t1-exit-verification-spec.md defines the mandatory evidence, independent verification, failure states, and external trust requirements for demonstrating exit sovereignty. Its constitutional requirements are non-waivable.
+
 ## Derivation rule
 An operational rule is legitimate only if it cites at least one
 invariant. A rule that cannot cite one is provisional: it earns
