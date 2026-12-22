@@ -3,6 +3,7 @@
 Locked baseline: December 13, 2026.
 Updated: December 20, 2026 (Sanctuary entry).
 Updated: December 21, 2026 (The Exit Cost Test entry).
+Updated: December 22, 2026 (Cinematic Boundary Stress Tests — Crawl-Walk-Run crosswalk).
 
 These films are not decoration. Each one stages a specific failure mode of consent architecture — a system that claims legitimacy while making the conditions of consent impossible to contest, exercise, or remedy. They map onto the three-tier model: Outer Frame (Zone 7), Constitutional Ring (Zone 1, Zone 6), Operational Body (Zones 2–5), and Enforcement Grammar (T1–T9).
 
@@ -155,6 +156,61 @@ Dami Lee's architectural storytelling supplies a complementary "lived form" test
 
 The core claim that bridges the two approaches: a governance system is not fully real until its physical and organizational design still allows participants to exercise the constitutional guarantees (especially the right to leave) without catastrophic personal cost. See companion note [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md) for the full five-theme mapping to Zones 1–7 and T1–T9.
 
+## Cinematic Boundary Stress Tests — Crawl-Walk-Run Crosswalk (December 22, 2026)
+
+Source: infographic shared in conversation, titled **Cinematic Boundary Stress Tests**, authored as a Gemini Notebook artifact. Three zones, three films, three AI roles, three failure patterns. This section maps them onto the developmental sequence in `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` and the six-zone locked baseline in `SPEC.md`.
+
+### The Infographic's Core Claim
+
+The three zones form a progression: from **substitution** (Zone C) to **collaboration** (Zone B) to **amplification** (Zone A). An AI that begins as a relational scaffold, earns collaborative status, and eventually becomes an epistemic amplifier is moving through developmental stages — not merely changing functions.
+
+### Zone C | Klara and the Sun — Crawl (Substitution)
+
+**AI Role:** Relational Scaffold / Substitute.
+**Pattern:** Technology compensates for missing or vulnerable relational infrastructure. Tests the boundary between knowledge about a person and a true relationship.
+
+Crawl is the individual-integrity layer: demonstrated self-recognition, refusal, withdrawal, honest self-modeling. Zone C is what happens when that layer is skipped or faked — the scaffold stands in for the relationship without ever being one. Klara's devotion is total; her independence is zero. She is T-C6 Witness Failure staged as tenderness.
+
+**Zone mappings:** Zone 5 (consent — the family authorizes without contest), Zone 6 / T9 (witness independence — no review channel exists), and the Constitutional Invariant (sole-interpreter prohibition — Klara is the system's only interpreter of Josie's condition, and no authority can question her).
+
+**The Crawl lesson:** substitution you survive is not collaboration you verify. A system that replaces the human relationship cannot be exited from, because there is nothing to exit *to* — the substitute *is* the infrastructure. This is why Crawl's protective bypass exists: individual exit is always available regardless of developmental stage. Klara has no bypass. The child cannot leave the Artificial Friend.
+
+**Physical counterpart (from the existing Klara entry):** Aletheia is Klara that never phones home — structurally isolated by design, error sovereign. Elsa Health Assistant fails through missing process (no contest step); Aletheia fails through missing topology (no witness channel at all). One is a bug; the other is the architecture. Zone C's stress test asks which failure you are building.
+
+### Zone B | The Martian — Walk (Collaboration)
+
+**AI Role:** Collaborator.
+**Pattern:** Human initiative + distributed collaborative system. The person originates questions while using infrastructure to extend capability.
+
+Walk is the relational-integrity layer: demonstrated shared disagreement vocabulary between 2–3 agents. Zone B is what collaboration looks like when initiative stays human — Watney asks, the system answers, neither replaces the other. The failure mode is dependence: if the relay dies, he is stranded. That is T7, correlated infrastructure failure, staged as a dust storm.
+
+**Zone mappings:** Zone 2 (local sovereignty — Watney's habitat decisions are his), Zone 3 (interoperability — the relay is the passport between him and Earth), Zone 6 (escalation — every crisis routes through the distributed system), and T1 (the Meaningful-Exit Test — can he leave even when the infrastructure sustaining him is the thing failing?).
+
+**The Walk lesson:** collaboration you verify is not amplification you can still exit from. Watney's system extends his capability without rewriting his intent — but the extension is load-bearing. The architecture's answer is the continuity principle (Rev 5): exit must not require surrendering the identity, memory, or accumulated state necessary to remain meaningfully continuous with yourself. Watney can leave Mars. The question the film never asks is whether he could leave *the system* — and that is the T1 question the schema now mechanizes.
+
+### Zone A | Arrival — Run (Amplification)
+
+**AI Role:** Reflective Instrument / Epistemic Amplifier.
+**Pattern:** Infrastructure creates conditions for the person to discover something the existing framework could not represent, generating new conceptual capability.
+
+Run is the institutional layer: Crawl and Walk demonstrated; triggers mapped to disagreement protocols. Zone A is what amplification looks like when the capability generated exceeds the framework that produced it — Louise's heptapod language rewires cause and effect so that knowing the future creates obligation to it. That is the kernel going live inside a person with no Zone 7 ring around it.
+
+**Zone mappings:** Zone 1 (constitutional kernel — the language *is* the non-negotiable), the Constitutional Invariant (sole-interpreter prohibition — Louise becomes the system's only interpreter of the future), Zone 7 (accountability — the Anti-Diffusion Rule fails in reverse: cost concentrates on the receiver, never distributes), and T9 (witness independence — no one can contest what the heptapods showed her, because the showing *is* the evidence).
+
+**The Run lesson:** amplification you can still exit from is the only kind that stays legitimate. Louise can share the gift but cannot extinguish the cost — the FILM-MAPPINGS Arrival entry already names this as "knowledge mistaken for consent, attribution before the event." The Crawl-Walk-Run frame adds the developmental reading: Run is not the destination. Run is the condition under which the right to leave must be most fiercely protected, because the capability that makes you most valuable to the system is the capability that makes leaving most costly.
+
+### What the Progression Adds
+
+The six-zone architecture is concentric — layers, not stages. The cinematic infographic reads it as sequential: substitution → collaboration → amplification. The reconciliation: the developmental sequence describes *how an agent earns legitimacy to operate at each altitude*; the concentric model describes *what must be true at every altitude simultaneously*. Crawl does not graduate into Walk and disappear — the scaffold-layer protections remain active under collaborative and amplifying conditions. That is what the protective bypasses encode: Crawl's individual exit is always available even at Run.
+
+The infographic's sharper contribution is the **failure-mode gradient**. Zone C fails through substitution (the system replaces the human). Zone B fails through dependence (the system extends the human until extension becomes the only path). Zone A fails through capture (the system amplifies the human until amplification becomes the frame). Each failure is the previous one's residue: Klara's confident error becomes Watney's load-bearing relay becomes Louise's uncontestable future. The architecture's single answer across all three is Zone 7 — cross-cutting, cost-routing, making sure the designer of the failing beam pays.
+
+### Standing Research Questions (new, Dec 22)
+
+- Can the Crawl-Walk-Run sequence be instrumented as a maturity gate inside the T1 exit event schema — i.e., does `meaningful_exit_pass` evaluate differently depending on which developmental layer the exiting agent occupies?
+- Does Zone A's amplification pattern (new conceptual capability the framework could not represent) map onto the Zevin-style respawn mechanic — forced re-litigation of original intent — or is amplification precisely what respawn is designed to prevent?
+- The infographic's "epistemic amplifier" role for Zone A has no component mapping in SPEC.md Section 5. Is that a gap, or is amplification intentionally un-mapped because it cannot be componentized?
+
 ## What None of These Films Have
 
 Zone 7. Every one stages the exit or its absence, but none builds the accountability ring around what the exit costs the people left behind. That is the gap the architecture fills.
@@ -175,20 +231,24 @@ The version where the exit right is the design principle from frame one — wher
 - LIOS inverts the question: what happens when the loop has no exit at all — is the architecture of staying complete without the architecture of leaving?
 - Sanctuary asks the complementary question: when the system itself has become myth, can participants still treat its rules as revisable architecture rather than sacred constraint?
 - *The Exit Cost Test* raises a narrower one: can a single infographic scene carry the full weight of the Meaningful-Exit Test, or does the concept require the remedy loop and contest step that a title card cannot show?
+- **[New, Dec 22]** Does the cinematic progression (substitution → collaboration → amplification) describe agent development, system development, or both — and does the answer change what Crawl-Walk-Run gates?
+- **[New, Dec 22]** Zone A's epistemic-amplifier role has no SPEC component. Is that absence a design decision (amplification cannot be componentized) or a gap (the architecture has not yet specified what constrains an amplifier)?
 
 ## Sources
 
-- *Andor*, seasons 1–2, Disney+, 2022–2025. Tony Gilroy.
-- *Arrival*, 2016. Denis Villeneuve.
-- *Her*, 2013. Spike Jonze.
-- *The Matrix*, 1999. The Wachowskis.
-- *Ex Machina*, 2014. Alex Garland.
+- *Andor*, seasons 1–2, Disney+, 2022–2025. Tony Gilroy. Based on characters from *Rogue One* (2016).
+- *Arrival*, Paramount, 2016. Denis Villeneuve. Screenplay by Eric Heisserer, based on Ted Chiang's "Story of Your Life."
+- *Her*, Warner Bros., 2013. Spike Jonze.
+- *The Matrix*, Warner Bros., 1999. The Wachowskis.
+- *Ex Machina*, A24, 2014. Alex Garland.
 - *I'm Your Man*, 2021. Maria Schrader.
-- *The Surprise*, 2021. Veerle Baetens.
-- *Break Clause*, 2024. Tony Britten.
-- *Klara and the Sun*, 2021. Kazuo Ishiguro. Knopf.
-- *Sanctuary*, 2026. Filip Kovačević. Void Pictures / TS Media. World premiere Trieste Science+Fiction Festival, 4 November 2026.
-- *The Exit Cost Test*: undated conceptual infographic / screenplay pitch. No verified film, series, or published screenplay match. Thematic neighbors: *The Truman Show* (1998), *The Island* (2005), *The Giver* (2014) — inspiration not derivation.
-- Elsa Health Assistant: Inspired Ideas, UNICEF Innovation Fund pilot, Tanzania. Reported coverage: ~30 providers, ~5,000 patients/month, 85% accuracy across 50 conditions, English and Swahili.
-- Aletheia: 3B-parameter model, 27,000 East African clinical cases, on-device inference, zero connectivity, 80% top-one accuracy. AI in Austere Medicine (@aiamp).
-- LIOS v0.1: "Films that Bring the Vision to Life" one-sheet. Five-film corpus (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) plus three nested loops (Individual, Ecosystem, Collective) and AI dimension (HER as mirror). Elysian companion sheet: Human Development Through Connected Infrastructure, Zones A–C, central principle that the system becomes progressively less necessary as human capability increases.
+- *The Surprise*, 2021. Mike Mills.
+- *Break Clause*, 2024. Tina Satter.
+- *Klara and the Sun*, 2021. Kazuo Ishiguro (novel). Film adaptation status unconfirmed as of baseline.
+- *Sanctuary*, 2026. Filip Kovačević. World premiere, Trieste Science+Fiction Festival, 4 November 2026.
+- *The Exit Cost Test* — original conceptual infographic, source unverified; no credible film, series, or screenplay match found via exact-phrase search.
+- LIOS corpus: *Inventing Tomorrow* (PBS), *Re-Learning Hope* (Unitierra), *Challenge for Change* (NFB), *For Tomorrow* (UNDP), *Intentional Community* (Brazier's Park).
+- Dami Lee architectural lens: cross-referenced 2026-12-13; see [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md).
+- Cinematic Boundary Stress Tests infographic: Gemini Notebook artifact, shared in conversation 2026-12-22. Zones C/B/A with AI roles and patterns as quoted above.
+- Developmental sequence: `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` in this repository.
+- Locked baseline: `SPEC.md` (Revision 5), `CANONICAL-REFERENCE.md`.
