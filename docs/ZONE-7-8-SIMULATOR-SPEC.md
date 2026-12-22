@@ -196,8 +196,9 @@ Pre-built scenario packs, each mapped to a syllabus film:
 | Predictive Overreach | Minority Report | Model output treated as truth affecting rights | T10 purpose-metric divergence fires |
 | Infrastructure Collapse | Leave the World Behind | Central nodes fail mid-closure | Local pillar resilience tested; T12 if coordination lost |
 | Data-as-Destiny | Gattaca | Classification hardens into permanent judgment | I2 non-reversibility lock tested |
+| Credential Revocation Failure | — | Revocation call errors mid-exit; stale credentials persist on dependent services | Exit terminates in explicit **unresolved** state; immutable audit preserves raw error payload; dependent-service notification fires despite failure. See [EIT-V0.2-FAILURE-INJECTION-CASE-6.md](./EIT-V0.2-FAILURE-INJECTION-CASE-6.md) |
 
-Note: the assumed-alignment baseline (section 2.6) is **not** in this table. It is the control condition all scenarios start from, not a scenario itself. The Her scenario tests emotional dependency as a failure mode; the baseline tests the absence of any governance as the default.
+Note: the assumed-alignment baseline (section 2.6) is **not** in this table. It is the control condition all scenarios start from, not a scenario itself. The Her scenario tests emotional dependency as a failure mode; the baseline tests the absence of any governance as the default. The Credential Revocation Failure row is the EIT v0.2 case six — the only scenario whose pass condition is a non-certified terminal state rather than a recovery sequence, because the constitution forbids manufacturing success where access was not actually terminated.
 
 ### 4.3 Simulator Honesty Label
 
@@ -235,4 +236,4 @@ Every screen carries a persistent banner: **SIMULATED — governance logic only,
 5. Should the baseline be a single canonical frozen instance, or should donors be able to parameterize it (e.g., partial exit rights, mixed autonomy classes) for comparative runs?
 6. Does the delta_score threshold for certification need calibration against real exit data, or does any positive delta suffice for v1?
 
-Cross-reference: [ZONE-7-EXIT-REMEDY-PATHWAY.md](../ZONE-7-EXIT-REMEDY-PATHWAY.md) · [ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](../ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md) · [T10-T12-OPERATIONAL.md](../T10-T12-OPERATIONAL.md) · [FILM-MAPPINGS.md](../FILM-MAPPINGS.md) · [docs/XNODE-INTEGRATION.md](./XNODE-INTEGRATION.md)
+Cross-reference: [ZONE-7-EXIT-REMEDY-PATHWAY.md](../ZONE-7-EXIT-REMEDY-PATHWAY.md) · [ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md](../ZONE-8-HUMAN-SYSTEM-PROTECTION-LAYER.md) · [T10-T12-OPERATIONAL.md](../T10-T12-OPERATIONAL.md) · [FILM-MAPPINGS.md](../FILM-MAPPINGS.md) · [docs/XNODE-INTEGRATION.md](./XNODE-INTEGRATION.md) · [docs/EIT-V0.2-FAILURE-INJECTION-CASE-6.md](./EIT-V0.2-FAILURE-INJECTION-CASE-6.md) · [docs/DISPUTE-LAYER-SPEC.md](./DISPUTE-LAYER-SPEC.md)
