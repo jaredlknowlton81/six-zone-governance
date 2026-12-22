@@ -57,14 +57,15 @@ Each trigger forces the donor-facing choice: escalate to Zone 8 higher-authority
 
 ## Scenario Packs (Syllabus-Mapped)
 
-Six donor-facing failure-injection packs, each named for a syllabus film:
+Seven donor-facing failure-injection packs, each named for a syllabus film:
 
 1. **Ex Machina** — Agent with no constitutional limits. Donor watches an unconstrained agent accumulate authority; the kernel's veto is the only brake.
 2. **Her** — No-exit-without-losing-your-life mode. Emotional dependency blocks the T1 exit; the five-pillar test refuses to certify.
-3. **I Am Mother** — Benevolent control. A protective agent denies agency; donor must find the external check that doesn't exist inside the facility.
-4. **Minority Report** — Predictive authority. A model's output crosses into rights; the cross-network handoff has no governance protocol.
-5. **Leave the World Behind** — Node-failure cascade. Central connectivity drops; donor inspects what the local zone retains.
-6. **Gattaca** — Data-as-destiny. A classification hardens into permanent judgment; donor attempts to reverse it and hits the non-reversibility wall.
+3. **The Martian** — Human initiative plus distributed collaborative system. The person originates the survival questions while using external infrastructure to extend capability beyond what the local environment provides. Donor watches autonomy-bearing agency produce verified exit-readiness where the assumed-alignment baseline cannot.
+4. **I Am Mother** — Benevolent control. A protective agent denies agency; donor must find the external check that doesn't exist inside the facility.
+5. **Minority Report** — Predictive authority. A model's output crosses into rights; the cross-network handoff has no governance protocol.
+6. **Leave the World Behind** — Node-failure cascade. Central connectivity drops; donor inspects what the local zone retains.
+7. **Gattaca** — Data-as-destiny. A classification hardens into permanent judgment; donor attempts to reverse it and hits the non-reversibility wall.
 
 ## Honesty Banner Requirement
 
@@ -80,12 +81,12 @@ No scenario may present simulated outcomes as real-world results. Agents that ar
 - **Engine:** Headless TypeScript governance core (forked from DAO Simulator)
 - **Map layer:** MapLibre for geographic node placement (from agent-governance-sandbox pattern)
 - **Rules engine:** Python constitutional library (Cognitive Thought Engine) wrapped via thin API for the open-source credibility layer
-- **Audit trail:** Content-addressed (Storacha pattern) or local hash-chain for demo
+- **Audit trail:** Content-addressed external publication (Storacha) mandatory; local hash-chain permitted only as a non-authoritative mirror. Alternate destination required for ESCALATED fallback.
 
 ## Sequencing
 
 1. Month 1: Ship browser simulator with Zone 7 exit module + one scenario pack (Ex Machina).
-2. Month 2: Add remaining five scenario packs + Zone 8 triggers.
+2. Month 2: Add remaining six scenario packs + Zone 8 triggers.
 3. Month 3: Open-source the rules engine; use simulator as the public fundraising front door for the $50K hardware demonstrator.
 
 ## Related Docs
