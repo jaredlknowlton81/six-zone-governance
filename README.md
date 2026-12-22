@@ -1,5 +1,7 @@
 # Six-Zone Governance
 
+[![CI](https://github.com/jaredlknowlton81/six-zone-governance/actions/workflows/ci.yml/badge.svg)](https://github.com/jaredlknowlton81/six-zone-governance/actions/workflows/ci.yml)
+
 A governance architecture for multi-agent systems where authority stays local, every inter-zone handoff requires consent, and exit obstruction is a first-class escalation trigger — not an afterthought.
 
 This repository has evolved from a six-zone spec into a three-tier constitutional architecture. The distinction that matters: the machinery of governance versus the conditions that make participation in that machinery legitimate.
@@ -75,7 +77,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. **ETHICS.md mirrored from private pi-brain vault December 19, 2026** — first cross-repo link between the constitutional kernel and the vault's operational layer; the vault's GOVERNANCE.md and ADOPTION.md remain private. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. **ETHICS.md mirrored from private pi-brain vault December 19, 2026** — first cross-repo link between the constitutional kernel and the vault's operational layer; the vault's GOVERNANCE.md and ADOPTION.md remain private. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation. CI now enforces YAML validity for the baseline snapshot index and checks markdown links on every push.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
