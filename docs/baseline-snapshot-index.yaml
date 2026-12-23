@@ -1,8 +1,10 @@
 # Baseline Snapshot Index (machine-readable)
 
 canonical: docs/BASELINE-SNAPSHOT-SERIES.md
-updated: 2026-12-21
+updated: 2026-12-23
 convention: immutable dated snapshots; this file is the automation-consumable mirror
+klara_schema: docs/KLARA-REACHABILITY-SCHEMA.md
+klara_index: research/KLARA-TRIGGER-RUNG-INDEX.yaml
 
 clusters:
   - name: Hyper-Entities
@@ -29,3 +31,6 @@ clusters:
     latest_snapshot: ELYSIAN-CLEAR-VSA-BASELINE-DECLARATION-2026-12-21.md
     date: 2026-12-21
     notes: Fracture Test pending independent review; CLEAR-VSA classified but unrestructured
+
+# klara_classification absent on all six clusters = unmeasured.
+# First pilot measurement pending (see KLARA-REACHABILITY-SCHEMA.md open item 1).
