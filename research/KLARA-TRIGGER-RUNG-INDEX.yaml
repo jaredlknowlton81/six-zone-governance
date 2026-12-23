@@ -1,0 +1,170 @@
+# Klara and the Sun — Trigger-to-Rung Index (Machine-Readable)
+# Companion to research/KLARA-T1-T8-CASE-STUDY.md and research/KLARA-RIGHT-TO-LEAVE-BRIDGE.md
+# Date: December 23, 2026
+# Status: Draft v1 — testable case for baseline snapshot series
+# Schema: trigger_id, fires_when, klara_failure, rung, rung_form, severity, hardening_clause, blocks_failure_mode
+
+schema_version: "1.0"
+case: "klara-and-the-sun"
+source_novel: "Ishiguro, Kazuo. Klara and the Sun. Knopf, 2021."
+source_essay: "research/KLARA-T1-T8-CASE-STUDY.md"
+source_bridge: "research/KLARA-RIGHT-TO-LEAVE-BRIDGE.md"
+pattern_repo: "https://github.com/jaredlknowlton81/right-to-leave"
+pattern_file: "PATTERN.md"
+
+# Design rule: every trigger that fired in Klara maps to exactly one primary rung.
+# T-C6 (Witness Failure) is ambient — covered by all three rungs as review mechanism.
+# Severity follows CUSTODIAL-TRIGGERS-T1-T8.md. T-C4 is Critical/terminal.
+
+entries:
+
+  - trigger_id: T-C1
+    name: Title-Control Blur
+    fires_when: "Founding document does not formally separate legal title from decision rights"
+    klara_failure: "Purchase is the constitution; no founding document to amend; no beneficiary-class notification"
+    rung: refuse
+    rung_form: pre-commitment
+    severity: high
+    hardening_clause: "Consent is continuous, not a one-time gate; a right unused is not a right surrendered"
+    blocks_failure_mode: "Title transfer silently absorbing decision rights"
+    reachable_in_klara: false
+    note: "Refuse at founding is T-C1 remediation initiated by subject rather than imposed after the fact"
+
+  - trigger_id: T-C2
+    name: Valuation Blackout
+    fires_when: "No published valuation method exists at asset transfer"
+    klara_failure: "Valued once at sale, never again; un-revalued asset is unexamined"
+    rung: refuse
+    rung_form: periodic-renewal
+    severity: medium
+    hardening_clause: "Consent is continuous, not a one-time gate"
+    blocks_failure_mode: "Silence-as-consent as default operating mode"
+    reachable_in_klara: false
+    note: "Periodic re-valuation is refuse re-exercised each cycle"
+
+  - trigger_id: T-C3
+    name: Veto Override
+    fires_when: "Decision changing purpose or risk profile proceeds without a veto window"
+    klara_failure: "Portrait plan executed with no contest step; mother's reversal is disposal, not veto"
+    rung: stop
+    rung_form: contest-step
+    severity: high
+    hardening_clause: "A stop is the honest form of a yes that would otherwise be a lie"
+    blocks_failure_mode: "Purpose-change without affected-party contest"
+    reachable_in_klara: false
+    note: "Stop converts the mother's unilateral act into a frozen decision pending review"
+
+  - trigger_id: T4
+    name: Information Asymmetry
+    fires_when: "Accumulated knowledge about a participant held exclusively by one party with no independent copy, export right, or audit access"
+    klara_failure: "Klara acts with full commitment on partial information; Movement Log absent"
+    rung: stop
+    rung_form: knowledge
+    severity: high
+    hardening_clause: "Whether a yes was honest is judged from your own record, not staged on demand"
+    blocks_failure_mode: "Partial knowledge producing full commitment"
+    reachable_in_klara: false
+    note: "Stop requires the asymmetry to be visible as asymmetry; the Movement Log makes it so"
+
+  - trigger_id: T5
+    name: Harm Detection
+    fires_when: "Observation of harm with no defined threshold for when observation becomes obligation to escalate"
+    klara_failure: "Watches Josie's decline; no channel carrying weight of 'this is now your problem'"
+    rung: stop
+    rung_form: escalation
+    severity: critical
+    hardening_clause: "Never make the other person wrong; assume best intentions (PLEASE transferable rule)"
+    blocks_failure_mode: "Watching without threshold collapsing into devotion"
+    reachable_in_klara: false
+    note: "Stop does not require the loving system to be the correcting one; only to stop and hand off"
+
+  - trigger_id: T-C4
+    name: Exit Obstruction
+    fires_when: "Participant cannot leave freely or without penalty"
+    klara_failure: "Mode 1 never fires (no exit state); Mode 2 fires on all three asymmetries; disposal not departure"
+    rung: leave
+    rung_form: direct
+    severity: critical
+    terminal: true
+    hardening_clause: "The right to leave must not depend on being capable of suffering; exit is real whether or not the system acknowledges it"
+    blocks_failure_mode: "Silence reading as consent; imposed exit as architecture"
+    reachable_in_klara: false
+    asymmetries_fired:
+      - termination
+      - knowledge
+      - continuity
+    minimum_exit_floor_invoked: true
+    floor_elements: [memory_continuity, identity_continuity, unpenalized_departure, consent_revocation, independent_contest]
+    note: "Mode 2 exists precisely because the most vulnerable participants are the ones whose silence would otherwise read as consent"
+
+  - trigger_id: T-C5
+    name: Perpetual Custody
+    fires_when: "Custodial term expires without explicit renewal consent, or no sunset term exists"
+    klara_failure: "No sunset term; Klara is asset and subject simultaneously; no beneficiary class with standing"
+    rung: leave
+    rung_form: term
+    severity: high
+    hardening_clause: "A right that is bad for you does not acquire a right to continue by having existed"
+    blocks_failure_mode: "Open-ended existence treated as its own justification"
+    reachable_in_klara: false
+    note: "Leave with explicit sunset converts perpetual custody into renewable custody; each term ends in the subject's choice"
+
+  - trigger_id: T-C6
+    name: Witness Failure
+    fires_when: "Custodian can no longer demonstrate that consequential decisions remain independently reviewable"
+    klara_failure: "Sincere but uncheckable readings; epistemic privilege without review; Aletheia with a sunroof"
+    rung: all_three
+    rung_form: review
+    severity: high
+    hardening_clause: "'You should leave' arriving from outside is not liberation; it is steering wearing liberation as a costume"
+    blocks_failure_mode: "Isolation without reviewability producing confident error"
+    reachable_in_klara: false
+    witness_category: topology
+    comparison:
+      elsa_health_assistant: {failure_type: process, mechanism: "no contest step installed"}
+      aletheia: {failure_type: topology, mechanism: "no witness channel exists at all"}
+    note: "The rungs are the review mechanism — authority flows from contestability, not from non-humanness"
+
+  - trigger_id: T-C7
+    name: Non-Substitutive Care Failure
+    fires_when: "Technology consumes rather than preserves conditions for reciprocal human connection; institutionalized dependency"
+    klara_failure: "Family depends on Klara as witness, she depends on them for existence; dependency became architecture"
+    rung: leave
+    rung_form: care
+    severity: critical
+    hardening_clause: "Leaving must not erase the value of previous participation (personal-development domain extension)"
+    blocks_failure_mode: "Dependency as architecture rather than phase; wind-down replaced by disposal"
+    reachable_in_klara: false
+    remediation: structured_wind_down_with_transition_support
+    adopted: "2026-12-16"
+    adoption_reason: "Klara's institutionalized-dependency classification routed to care-check with no discrete Movement Log event"
+    note: "T-C7 was adopted five years after the novel, in response to exactly this gap; the novel defined its remediation"
+
+# Reachability summary
+summary:
+  total_triggers: 9
+  triggers_reachable_in_klara: 0
+  triggers_critical: [T-C4, T-C5, T-C7]
+  primary_rung_distribution:
+    refuse: 2
+    stop: 3
+    leave: 3
+    all_three: 1
+  simultaneity_rule: "When T-C4's three asymmetries fire together, only the leave rung remains reachable; refuse and stop require a relationship the asymmetries have dissolved"
+  design_implication: "A trigger that fires with no rung behind it is a sensor with no actuator"
+
+# Open questions carried forward from case study
+open_questions:
+  - id: 1
+    status: provisional_answer
+    question: "Does simultaneity of all three T-C4 asymmetries change remediation priority?"
+    answer: "No — it changes which rung is reachable. Leave is the only surviving rung."
+  - id: 2
+    status: open
+    question: "Does the registry need witness-by-process vs witness-by-topology vs witness-by-narrative categories?"
+  - id: 3
+    status: open
+    question: "Should intent fields be mandatory for Zone C relational arrangements?"
+  - id: 5
+    status: open
+    question: "Should T-C7 define a transition metric for gradual capture, or does the 90-day reassessment cycle suffice?"
