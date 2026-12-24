@@ -68,6 +68,26 @@ This patch closes four gaps identified in a side-by-side review of the assembly 
 
 ---
 
+## Section 6 — Framing Note: DIY Severance Package
+
+**Gap:** The Zone 7 remedy pathway and T1 exit-event adapter implement machine-enforceable exit logic, but the documents never name the employment-law analogy that makes the structure legible. Without the frame, the five pillars, three invariants, and Zone 8 escalation read as abstract governance rather than as a concrete protection mechanism the operator can hold themselves to.
+
+**Change:** Add as a framing note (not a normative amendment) to `SOVEREIGN-NODE-GOVERNANCE-SPEC.md` Section 4 or as a standalone note in the assembly guide:
+
+> **Framing — DIY severance package.** The Zone 7 remedy pathway and the T1 exit-event adapter implement, in machine-enforceable form, what employment law calls a severance package. A corporate severance bundles livelihood continuity, non-disparagement as memory protection, reference as identity continuity, and sometimes relocation as infrastructure. This system does the same for a node: the secondary survival node is the income bridge, the immutable audit log is the non-disparagement clause that prevents the record from being rewritten after the fact, the credential revocation is the access termination that makes the separation real, and degraded sovereign mode is the continuation of essential services during transition.
+>
+> The three invariants map to severance law's core protections. I1 human dignity is the floor that no exit may worsen the departing party's condition. I2 non-reversibility is why gains transfer before access ends rather than after. I3 non-abandonment is the clause that the system retains responsibility for recurrence prevention.
+>
+> The meaningful-exit test is the functional equivalent of a release agreement's conditions: the exit is not complete until all five pillars are demonstrably met, and a false pass is recorded rather than hidden.
+>
+> Zone 8 escalation is the wrongful-termination remedy — an external authority that can reverse or correct an exit that breached the invariants.
+>
+> The key difference from corporate practice: here the departing party writes the package before the separation, and the machine enforces it without discretion. No negotiation under duress, no quiet carve-outs. That asymmetry — the leaver holding the pen — is the entire point of the right-to-leave architecture.
+
+**Rationale:** Naming the analogy does three things. It makes the invariant structure testable against a body of law that has already litigated these questions. It gives the operator a familiar mental model for why each component exists. And it exposes the asymmetry that corporate severance never achieves: the person leaving drafts the terms, not the institution cutting them loose.
+
+---
+
 ## Summary of Disposition
 
 | Gap | Disposition |
@@ -77,12 +97,14 @@ This patch closes four gaps identified in a side-by-side review of the assembly 
 | Zone 4 survival on secondary | Resolved — hash-linked append-only log required on secondary; S3 preferred when connected |
 | Meaningful-exit wiring | Resolved — checklist step 8a added; false result records, does not block |
 | Companion hardening opacity | Resolved — three hardenings named as non-negotiable at provisioning |
+| Severance-package frame unnamed | Resolved — Section 6 framing note added; non-normative, aids legibility |
 
 ## What This Patch Does Not Do
 
 - It does not implement the Seam 5 bridge (that is code, not spec).
 - It does not amend the canonical SPEC.md locked baseline (Dec 12, 2026) — homestead-specific instances are labeled as such per Section 4's existing convention.
 - It does not resolve Section 6, Item 4 (who operates the independent Zone 4 witness in a non-DarkMatter deployment) — that remains open for homestead context.
+- It does not make Section 6 normative. The severance frame is explanatory; the invariants and pillars remain the enforceable text.
 
 ---
 
