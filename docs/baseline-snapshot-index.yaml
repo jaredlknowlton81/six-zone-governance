@@ -1,10 +1,12 @@
 # Baseline Snapshot Index (machine-readable)
 
 canonical: docs/BASELINE-SNAPSHOT-SERIES.md
-updated: 2026-12-23
+updated: 2026-12-24
 convention: immutable dated snapshots; this file is the automation-consumable mirror
 klara_schema: docs/KLARA-REACHABILITY-SCHEMA.md
 klara_index: research/KLARA-TRIGGER-RUNG-INDEX.yaml
+t1_exit_drill: docs/T1-EXIT-DRILL-PROTOCOL.md
+maturity_gate: true
 
 clusters:
   - name: Hyper-Entities
@@ -34,3 +36,7 @@ clusters:
 
 # klara_classification absent on all six clusters = unmeasured.
 # First pilot measurement pending (see KLARA-REACHABILITY-SCHEMA.md open item 1).
+#
+# T1 Exit Drill Protocol added 2026-12-24 as operational maturity gate.
+# Cross-references Hyper-Entities Experiments A-D (maturity-by-demonstration).
+# Quarterly cadence; pass-fail criteria are hard requirements in the drill file.
