@@ -43,9 +43,21 @@ Date is the audit/declaration date in ISO format. Cluster name is uppercase with
 | LIOS | LIOS-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Candidate implementation only; six-zone remains compliance target |
 | Elysian / CLEAR-VSA | ELYSIAN-CLEAR-VSA-BASELINE-DECLARATION-2026-12-21.md | 2026-12-21 | — | Fracture Test pending independent review; CLEAR-VSA classified but unrestructured |
 
+## Operational Maturity Gates
+
+Baseline snapshots measure documentation. The T1 Exit Drill Protocol measures behavior. Both are required for a cluster to count as mature:
+
+- **Documentation gate:** a dated baseline snapshot exists and is current per the index above.
+- **Behavioral gate:** `T1-EXIT-DRILL-PROTOCOL.md` has been executed at least once with a clean pass — independent checker confirms termination, audit trail complete, zero false-success states.
+
+This mirrors the Hyper-Entities transfer pattern of maturity-by-demonstration (Experiments A–D as gates): a declared principle that has never been exercised is not yet a demonstrated capability. The drill is the exercise.
+
+Current status: drill protocol committed 2026-12-24 (commit 302ae57). First execution pending — scheduled as the first build milestone for the Sovereign Homestead Compute Node.
+
 ## Open Items for the Series Itself
 
 - [x] Decide regeneration trigger for Foresight-Cosmos snapshot — **resolved 2026-12-21:** event-driven, not fixed cadence. Trigger is publication of the January 2027 Foresight RFP (or any material upstream portfolio change). On trigger, generate a new dated snapshot; do not edit the Dec 21 baseline in place. The Dec 21 snapshot's tracked open item on regeneration is satisfied by this rule.
 - [x] Decide whether Zone 7/8, Nova, LIOS, Elysian/CLEAR-VSA clusters warrant baselines under this convention — affirmative; all complete as of 2026-12-21.
 - [x] Residual clusters (ARC, Baron-Fig, XNODE) assessed 2026-12-21: insufficient volume/depth for independent baselines. ARC folds under Elysian/CLEAR-VSA; Baron-Fig is operational journal tooling; XNODE is simulator integration scaffold. Revisit only if any grows into a multi-document research body.
 - [x] Evaluate machine-readable index — **resolved 2026-12-21:** add `docs/baseline-snapshot-index.yaml` as a supplement, not a replacement. Markdown table remains canonical for human review; YAML mirrors it for automation consumption (daily-brief and tracker Automations can parse it without scraping markdown). Schema: cluster, latest_snapshot, date, notes. Updated in the same commit as any index change.
+- [ ] Run first T1 Exit Drill execution and record result as the behavioral maturity gate for the Sovereign Node cluster.
