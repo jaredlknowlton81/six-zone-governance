@@ -1,9 +1,11 @@
 # Sovereign Node Governance Spec — v0.1
 ## Draft — December 21, 2026
+## Amended — December 24, 2026
 
 **Source:** Homestead Sovereign Compute Node proposal (Dec 21, 2026) mapped onto the locked Six-Zone Native Dialogue & Governance Architecture (SPEC.md, Locked Baseline Dec 12, 2026, Revision 5).
 **Status:** Draft. Zone definitions pulled from canonical SPEC.md. Homestead placeholder zones (Z1–Z6 physical layers) retained as infrastructure substrate, not governance authority.
 **Companion repos:** right-to-leave (public), pi-brain (private, T1 exit event schema).
+**First build task:** sovereign-node-t1-exit-adapter-spec.md (drafted Dec 24, 2026) — T1 exit-event adapter specification, completing seam 5.
 
 ---
 
@@ -62,7 +64,7 @@ Timestamped, hash-linked record of every observation, interpretation, decision, 
 **Homestead application:**
 - This is the research dataset. Every watt-hour, every workload start/stop, every governance decision, every T10–T12 firing is a movement-log entry.
 - S3 Object Lock in compliance mode or DarkMatter sealed proof bundles, stored independently of the compute node. The log must survive the node it describes.
-- SPEC.md seam 5 (T1 exit-transfer event → Zone 4 log) applies directly: the meaningful-exit test's four verifiable fields (`memory_portable`, `memory_provenance_intact`, `identity_portable`, `infrastructure_intact`) and derived `meaningful_exit_pass` must be emitted as hash-linked entries, not self-reported.
+- SPEC.md seam 5 (T1 exit-transfer event → Zone 4 log) applies directly: the meaningful-exit test's four verifiable fields (`memory_portable`, `memory_provenance_intact`, `identity_portable`, `infrastructure_intact`) and derived `meaningful_exit_pass` must be emitted as hash-linked entries, not self-reported. The adapter specification for this seam is now drafted — see sovereign-node-t1-exit-adapter-spec.md.
 
 ### Zone 5 — Local Governance & Consent
 
@@ -133,7 +135,7 @@ From the canonical reference: a capability is mature when demonstrated and valid
 ## 6. Open Items Carried from SPEC.md
 
 1. Seam 1 (Cedar ↔ W3C VC bridge) — required for Zone 3. Weekend prototype.
-2. Seam 5 (T1 exit-event → Zone 4 log) — required for meaningful-exit verification. Schema exists in pi-brain; bridge does not.
+2. Seam 5 (T1 exit-event → Zone 4 log) — **adapter specification drafted Dec 24, 2026** (sovereign-node-t1-exit-adapter-spec.md). Implementation of the seven-step loop with physical-substrate extensions remains the build task.
 3. T9 structural isolation (no-write witness, no-execution kernel) — the independent controller design satisfies this if the emergency shutdown path is hardware-level, not software-mediated.
 4. Who operates the independent witness for Zone 4 provenance in a non-DarkMatter deployment? Open for homestead context.
 
@@ -141,8 +143,8 @@ From the canonical reference: a capability is mature when demonstrated and valid
 
 ## 7. Next Step
 
-Recover the T1 exit event schema from pi-brain and draft the seam-5 adapter specification as the first implementation task. The schema is the authority; the adapter is the bridge.
+The T1 exit-event adapter specification is drafted (sovereign-node-t1-exit-adapter-spec.md, Dec 24, 2026). Next: implement the seven-step loop against the frozen t1-exit-verification-spec.md revision 2, beginning with the initiate and stamp-provenance steps, then credential revocation across all six boundary categories. Seam 1 (Cedar ↔ VC bridge) remains the parallel weekend prototype.
 
 ---
 
-*End of v0.1. Zone definitions sourced from SPEC.md Locked Baseline Dec 12, 2026. Homestead placeholders demoted to infrastructure substrate per Section 1.*
+*End of v0.1 (amended Dec 24, 2026). Zone definitions sourced from SPEC.md Locked Baseline Dec 12, 2026. Homestead placeholders demoted to infrastructure substrate per Section 1. T1 adapter spec referenced as completed first build task.*
