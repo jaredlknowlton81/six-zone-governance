@@ -23,7 +23,7 @@ Sourced from full review of six-zone-governance, right-to-leave, and pi-brain. P
 9. **Tag v0.1 release on right-to-leave** — Release notes exist; no tagged release.
 10. **Pi-brain README drift** — README references vault/ and systems/ folders absent from tree; fix layout section or add folders.
 11. **Developmental Crawl-Walk-Run audit** — README marks pending repository audit and developmental validation.
-12. **Baron-Fig journal decision tree disposition** — Graduate weeks 6–8 into Q1 plan or keep experimental.
+12. **Baron-Fig journal decision tree disposition** — RESOLVED 2026-12-26. Graduated: merged into pi-brain as docs/pi-brain-living-intelligence-nova-baron-fig-merge.md, positioned as the Physical Verification layer under the Living Intelligence Engine. Source decision tree retained at docs/BARON-FIG-JOURNAL-WEEKS-6-8-DECISION-TREE.md.
 13. **Hyper-Entities high-severity open items** — Component-level d/acc field availability; historical replay + sensitivity/FP-FN for T2 thresholds; versioned assessment + trigger-event storage for T6; Stage 2 recovery evidence packages; limitations statement.
 14. **Hyper-Entities Agent Village bridge** — Low severity, untracked.
 15. **Agent-layer Just Culture taxonomy extension** — High in Zone 7/8 baseline.
@@ -35,4 +35,4 @@ Sourced from full review of six-zone-governance, right-to-leave, and pi-brain. P
 
 ---
 
-*Generated 2026-12-21 from cross-repo review. Locked baselines Dec 12–21, 2026 remain authoritative.*
+*Generated 2026-12-21 from cross-repo review. Locked baselines Dec 12–21, 2026 remain authoritative. Item 12 resolved 2026-12-26.*
