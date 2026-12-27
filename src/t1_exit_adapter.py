@@ -1,8 +1,10 @@
-"""T1 Exit-Event Adapter — core loop sketch.
+"""T1 Exit-Event Adapter — canonical executable bridge.
 
+Status: CANONICAL (promoted 2026-12-26, revision 3.1).
 Maps the T1 acceptance criteria from SOVEREIGN-NODE-GOVERNANCE-SPEC.md
 (Section 7, Seam 5) into an executable sequence. The schema is the
-authority; this adapter is the bridge.
+authority; this adapter is the bridge. Cited by P6.8 (Non-Waiver) in
+docs/P6-REVIEWER-INDEPENDENCE-AMENDMENT.md as the executable T1 bridge.
 
 Acceptance criteria (all must hold):
   1. initiate exit
@@ -15,7 +17,10 @@ Acceptance criteria (all must hold):
 
 Honest label: SIMULATED by default. Pass --backend cedar to swap
 in the Cedar policy engine for revocation; other callables remain
-simulated until their real adapters land.
+simulated until their real adapters land. Simulated steps are not
+certified — the UNRESOLVED terminal state and xfail-by-default test
+spec (research/sovereign-node/t1-exit-event-adapter-test-spec.md in
+pi-brain) enforce that distinction.
 """
 
 from __future__ import annotations
