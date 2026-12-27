@@ -93,3 +93,28 @@ Test D is the cleanest falsification test in either document: it proves the syst
 ## 9. Status
 
 Crosswalk complete as of 2026-12-21. No historical PASS/FAIL determination authorized. Next gate: incorporate conjunction-discipline language and the four-outcome matrix into edge-city-exit-test-specification.md v0.2.
+
+---
+
+## 10. Section Fourteen — The Maintainer Independence Test
+**Added:** 2026-12-27
+**Cross-reference:** `research/sovereign-node/bootstrap-exit-independence-test.md` (pi-brain)
+
+Proposition: a system's apparent integrity may depend on invisible human sacrifice.
+
+Three survival tiers, increasingly demanding:
+- **Tier one:** the node survives departure of its founder.
+- **Tier two:** the node survives departure of its maintainers.
+- **Tier three:** the node survives departure of everyone who currently cares about it.
+
+Tier three is the falsifiable core. Test question: can the people who keep the system alive leave without being made responsible for its death?
+
+Pass conditions: essential functions preserved, records intact, governance legitimacy continuous, meaningful exit rights unimpaired, no obligation transferred to unwilling replacements.
+
+Fail conditions: functions degrade into an obligation trap, records become inaccessible, legitimacy collapses into personal charisma, or departure is experienced as betrayal — the Rewarding failure mode.
+
+Connects to Test A and Test B through the shared axis of whether integrity is structural or affective, and to the T1 adapter through step seven: an unresolved state caused by maintainer withdrawal is a legitimacy finding, not a mechanical failure.
+
+**Distinction from Test E:** Test E asks whether coherence survives when the organizer is pulled; tier three asks whether the system survives when everyone who loves it walks — a wider, affective condition, not a duplicate.
+
+**Standing research question (FILM-MAPPINGS):** Does the Maintainer Independence Test's tier-three condition — system survival after withdrawal of all emotionally invested labor — collapse Rewarding's care-direction T1 failure and The Cycle of Love's emergent-kindness exit into a single class, or do they remain distinct because one is infrastructure that captures and the other is infrastructure that was never built?
