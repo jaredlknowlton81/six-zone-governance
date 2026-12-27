@@ -67,6 +67,42 @@ Every arrow in that arc is a zone transition. Every transition is optional.
 
 ---
 
+## Expansion: Chapter 13 — Regenerative Wisdom → Q1 2027 Generosity Pillar
+
+Chapter 13's thesis: move from *knowing* toward *responsible participation* and long-term thinking. That is the book's version of the Generosity pillar in the 2027 Abundance Framework (Identity, Openness, Ease, Opportunity, Growth, Sufficiency), where Q1 focuses on Identity and the capacity allocation is 15%.
+
+### The Mapping
+
+| Book concept (Ch 13) | 2027 Plan element | Zone anchor |
+|---|---|---|
+| From knowledge to stewardship | Generosity pillar — documented acts of giving, volunteering, community project | Accountability and Oversight (Zone 7) |
+| Responsible participation | Three-level habit method: Minimum 5 min / Standard 20–30 / Extended 45–60 | Personal Agency |
+| Long-term thinking | Q1 milestone: sustainable giving/volunteering practice (documented) | Exit and Remedy (Zone 8) — the practice must survive your departure from any single act |
+| Regenerative (not extractive) | Balance guardrail: replace old with new, project cap, weekly review | Consent and Permissions |
+
+### What the Book Supplies That the Plan Lacks
+
+1. **A mechanism for regeneration.** The 2027 plan defines Generosity as acts but not as a cycle. Chapter 13's framing — knowledge becomes stewardship becomes renewed knowledge — gives the pillar a feedback loop: give, observe the effect, let the effect reshape what you know, give again differently.
+2. **A test for whether participation is responsible.** The book grounds stewardship in long-term thinking rather than immediate impact. Applied to Q1: an act counts as Generosity only if it would still make sense if you left the community tomorrow. That is the exit test applied to generosity — it cannot create dependency that outlives your consent to participate.
+3. **Case studies as curriculum (Ch 14).** The book's move from principle to real communities in action parallels the baseline-snapshot series method already used for Hyper-Entities, Foresight-Cosmos, Zone 7/8, Nova, LIOS, and Elysian/CLEAR-VSA. Generosity acts could be captured as mini-baselines: what was given, to whom, under what governance, with what observed effect.
+
+### What the Plan Supplies That the Book Lacks
+
+1. **Enforceable constraints.** The book describes regenerative wisdom; the plan's restart protocol (24-hour rule, three-strike reset, weekly rescue) makes the practice recoverable when it stalls — which it will.
+2. **The journal as observatory.** The Baron Fig DO Work Journal is already positioned as the analog anchor for the three-level habit method. Chapter 13's stewardship loop could be logged there as a monthly review item: what was given, what regenerated, what needs to change.
+3. **Exit semantics for generosity itself.** The standing exit principle — "you are allowed to leave any stage" — extends to Generosity: you can stop a giving practice without it being failure, as long as you notice.
+
+### Proposed Q1 Integration (Weeks 1–5, Foundation)
+
+- **Week 1:** Read Ch 13–14. Define one regenerative giving act at the Minimum level (5 min). Log in Baron Fig.
+- **Week 2–3:** Move to Standard level. Apply the exit test: would this act still be sound if you left tomorrow?
+- **Week 4:** First mini-baseline: document the act, the recipient system, the governance observed, the effect.
+- **Week 5:** Monthly review — did the giving regenerate knowledge? Adjust or exit.
+
+This turns the 15% Generosity allocation from a quota into a cycle with an off-ramp.
+
+---
+
 ## Convergent Finding: The Unanswered Question
 
 Chapter 2, "The Unanswered Question: Facing Uncertainty," frames uncertainty as a condition of reality rather than a problem to eliminate. This maps almost word-for-word onto the **Right to Remain Unresolved** policy in ETHICS.md (pi-brain vault).
@@ -80,6 +116,7 @@ Open question: direct influence or convergent thinking? Worth investigating befo
 1. **No enforcement mechanism.** The book assumes good faith. The six-zone model exists precisely because good faith is not enough under scarcity, network isolation, or organizational stress. The Sovereign Homestead Compute Node project is the attempt to supply what the book lacks.
 2. **AI as mirror vs. AI as sovereign node.** The book's reflective-partner framing does not address agent agency, refusal rights, or exit. The Right-to-Leave repo and T1 exit-event adapter cover this; the book does not.
 3. **No exit semantics.** The book's arc is sequential and developmental but has no concept of leaving a stage. The six-zone model promotes exit to a standing principle: "You are allowed to leave any stage. The only failure is staying in one that no longer fits without noticing."
+4. **Regenerative wisdom is described, not instrumented.** Chapter 13 gives the loop; it does not give the recovery protocol when the loop breaks. The 2027 plan's restart rules fill this.
 
 ---
 
@@ -87,7 +124,7 @@ Open question: direct influence or convergent thinking? Worth investigating befo
 
 The Living Intelligence Model provides the experiential curriculum. The six-zone model provides the constitutional container. Combined: a developmental path through intelligence that is voluntary at every stage, observable at every transition, and enforceable under physical and organizational constraint.
 
-The book's ecosystem conclusion becomes infrastructure. The zones' governance becomes lived practice.
+The book's ecosystem conclusion becomes infrastructure. The zones' governance becomes lived practice. Chapter 13's regenerative loop gives the Generosity pillar a cycle instead of a quota — and the exit principle gives that cycle a clean off-ramp.
 
 ---
 
@@ -96,5 +133,6 @@ The book's ecosystem conclusion becomes infrastructure. The zones' governance be
 - `docs/PHILOSOPHY-TO-SPEC-CROSSWALK.md` — prior philosophy-to-spec mapping
 - `docs/references/FORESIGHT-COSMOS-SIX-ZONE-CROSSWALK.md` — external framework crosswalk pattern
 - `docs/SOVEREIGN-NODE-GOVERNANCE-SPEC.md` — physical substrate overlay
+- `docs/Q1-2027-CLUSTER-PILLAR-ARCHITECTURE.md` — pillar capacity and milestone structure
 - `right-to-leave` repo — T1 exit rights and Unfunded-Node Exit Protocol
 - pi-brain: `ETHICS.md` Invariant 4 (Agency Preservation), Right to Remain Unresolved
