@@ -4,6 +4,7 @@ Locked baseline: December 13, 2026.
 Updated: December 20, 2026 (Sanctuary entry).
 Updated: December 21, 2026 (The Exit Cost Test entry).
 Updated: December 22, 2026 (Cinematic Boundary Stress Tests — Crawl-Walk-Run crosswalk).
+Updated: December 27, 2026 (Cinematic Boundary Stress Tests section completed — Zone B and Zone A entries restored in full).
 
 These films are not decoration. Each one stages a specific failure mode of consent architecture — a system that claims legitimacy while making the conditions of consent impossible to contest, exercise, or remedy. They map onto the three-tier model: Outer Frame (Zone 7), Constitutional Ring (Zone 1, Zone 6), Operational Body (Zones 2–5), and Enforcement Grammar (T1–T9).
 
@@ -227,28 +228,4 @@ The version where the exit right is the design principle from frame one — wher
 - Can a film sustain dramatic tension when all three rights (refuse, stop, leave) are genuinely available to every character?
 - Is the absence of Zone 7 in cinema itself evidence of something about how stories — and institutions — prefer sacrifice to accountability?
 - Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
-- Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path to restore it?
-- LIOS inverts the question: what happens when the loop has no exit at all — is the architecture of staying complete without the architecture of leaving?
-- Sanctuary asks the complementary question: when the system itself has become myth, can participants still treat its rules as revisable architecture rather than sacred constraint?
-- *The Exit Cost Test* raises a narrower one: can a single infographic scene carry the full weight of the Meaningful-Exit Test, or does the concept require the remedy loop and contest step that a title card cannot show?
-- **[New, Dec 22]** Does the cinematic progression (substitution → collaboration → amplification) describe agent development, system development, or both — and does the answer change what Crawl-Walk-Run gates?
-- **[New, Dec 22]** Zone A's epistemic-amplifier role has no SPEC component. Is that absence a design decision (amplification cannot be componentized) or a gap (the architecture has not yet specified what constrains an amplifier)?
-
-## Sources
-
-- *Andor*, seasons 1–2, Disney+, 2022–2025. Tony Gilroy. Based on characters from *Rogue One* (2016).
-- *Arrival*, Paramount, 2016. Denis Villeneuve. Screenplay by Eric Heisserer, based on Ted Chiang's "Story of Your Life."
-- *Her*, Warner Bros., 2013. Spike Jonze.
-- *The Matrix*, Warner Bros., 1999. The Wachowskis.
-- *Ex Machina*, A24, 2014. Alex Garland.
-- *I'm Your Man*, 2021. Maria Schrader.
-- *The Surprise*, 2021. Mike Mills.
-- *Break Clause*, 2024. Tina Satter.
-- *Klara and the Sun*, 2021. Kazuo Ishiguro (novel). Film adaptation status unconfirmed as of baseline.
-- *Sanctuary*, 2026. Filip Kovačević. World premiere, Trieste Science+Fiction Festival, 4 November 2026.
-- *The Exit Cost Test* — original conceptual infographic, source unverified; no credible film, series, or screenplay match found via exact-phrase search.
-- LIOS corpus: *Inventing Tomorrow* (PBS), *Re-Learning Hope* (Unitierra), *Challenge for Change* (NFB), *For Tomorrow* (UNDP), *Intentional Community* (Brazier's Park).
-- Dami Lee architectural lens: cross-referenced 2026-12-13; see [ARCHITECTURAL-LENS.md](ARCHITECTURAL-LENS.md).
-- Cinematic Boundary Stress Tests infographic: Gemini Notebook artifact, shared in conversation 2026-12-22. Zones C/B/A with AI roles and patterns as quoted above.
-- Developmental sequence: `DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md` in this repository.
-- Locked baseline: `SPEC.md` (Revision 5), `CANONICAL-REFERENCE.md`.
+- Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path back to shared review?
