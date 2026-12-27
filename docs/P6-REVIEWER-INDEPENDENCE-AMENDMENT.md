@@ -1,7 +1,7 @@
 # P6 — Reviewer Independence
 ## Status: Proposed amendment. Not merged into canonical specification.
-## Integrated revision 2 — December 26, 2026
-## Incorporates: P6.2.1 (Sufficiency Determination), revised P6.8 (T1 cross-reference), P6.9 (Challenge Right), P6.5.1 (Succession Continuity During Open Challenge)
+## Integrated revision 3 — December 26, 2026
+## Incorporates: P6.2.1 (Sufficiency Determination), revised P6.8 (T1 cross-reference), P6.9 (Challenge Right), P6.5.1 (Succession Continuity During Open Challenge), P6.9.1 (Compelled Restoration), P6.9.2 (Business Day Definition), P6.2.2 (Sufficiency Reconsideration)
 ## Review notes: incorporated from external review, December 26, 2026
 
 ---
@@ -21,6 +21,10 @@ The funding arrangement must provide sufficient resources to complete cases alre
 ### P6.2.1 — Sufficiency Determination
 
 Whether protected funding is sufficient to complete cases already accepted must be determined by the independent party, based on the reviewer's documented resource requirements. The institution's assertion of sufficiency is not controlling. The determination and its basis must be recorded in the audit trail.
+
+### P6.2.2 — Sufficiency Reconsideration
+
+A reviewer who disputes an adverse sufficiency determination under P6.2.1 may request reconsideration by submitting a written request to a succession-eligible independent party other than the originating independent party, within ten business days of the determination. The reconsidering party must issue a written finding within fifteen business days. If the reconsidering party finds the funding insufficient, the determination controls and the originating independent party's finding is recorded as superseded. The institution may not condition or delay funding during reconsideration.
 
 ## P6.3 — Amendment Consent and Open-Case Protection
 
@@ -82,6 +86,8 @@ The following must be independently verifiable:
 - Open-case protection and succession events.
 - Challenge filings and determinations under P6.9.
 - Succession events under P6.5.1, including duration and transfer acknowledgments.
+- Compelled restoration certifications and suspensions under P6.9.1.
+- Sufficiency reconsideration requests and findings under P6.2.2.
 
 Records must be retained in a tamper-evident audit trail.
 
@@ -105,15 +111,29 @@ The institution may not retaliate against a reviewer for filing a challenge. Any
 
 The challenge right is reviewer-exclusive. The independent party may not file challenges on the institution's behalf.
 
+### P6.9.1 — Compelled Restoration
+
+Where the independent party issues a determination finding a breach and ordering restoration, and the institution fails to complete restoration within ten business days of the determination, the reviewer may submit the determination and supporting record to the succession-eligible independent party pool defined under P6.5. Any member of that pool other than the originating independent party may certify non-compliance.
+
+Upon certification, the institution's access to reviewer case materials, funding disbursement authority, and governance participation rights is suspended until restoration is verified in the audit trail by an independent party that did not issue the original determination.
+
+Suspension under this subsection is not a waiver, modification, or adverse amendment under P6.3 or P6.8.
+
+The certification, suspension, and restoration verification must each be recorded as governance events in the tamper-evident audit trail.
+
+### P6.9.2 — Business Day Definition
+
+"Business day" means any day other than a Saturday, Sunday, or day designated as a public holiday in the jurisdiction specified in the implementing governance agreement. Where no jurisdiction is specified, business days are calculated in the jurisdiction where the independent party is seated. The implementing governance agreement must name the applicable jurisdiction; absent such designation, the seat of the independent party controls.
+
 ---
 
-## Open Questions (non-normative, pending resolution)
+## Open Questions (non-normative, status as of revision 3)
 
-1. **P6.2.1 — Challenge to sufficiency determinations.** Can the independent party's sufficiency determination itself be challenged? Currently no mechanism exists for a reviewer to contest an adverse sufficiency finding.
+1. **P6.2.2 — Sufficiency reconsideration.** Resolved in this revision: a second independent party from the succession pool may reconsider an adverse sufficiency finding. Residual question: whether repeated adverse findings from multiple independent parties should trigger an automatic funding top-up mechanism rather than leaving the reviewer to file successive challenges.
 
-2. **P6.9 — Compelled restoration.** A binding determination is not necessarily an enforceable remedy. The implementing agreement needs a mechanism for compelling restoration without giving the institution control over enforcement.
+2. **P6.9.1 — Compelled restoration.** Resolved in this revision: peer certification from the succession pool triggers suspension of institution rights. Residual question: whether suspension duration should be capped or whether it should persist until verified restoration regardless of elapsed time.
 
-3. **P6.9 — Business day definition.** How are business days defined, including holidays and jurisdiction? Ambiguity here could be exploited to stretch or compress deadlines.
+3. **P6.9.2 — Business day definition.** Resolved in this revision: jurisdiction-specified, with independent-party seat as default. Residual question: how holiday calendars interact when the independent party and the institution are seated in different jurisdictions.
 
 ---
 
@@ -124,12 +144,13 @@ P6 protection chain:
 - **Prevention (P6.1–P6.4):** Appointment, removal, funding, and independent-party autonomy.
 - **Continuity (P6.5–P6.6):** Succession and resistance to capture, including P6.5.1 for open-challenge continuity.
 - **Evidence (P6.7–P6.8):** Auditability and non-waiver, including T1.
-- **Enforcement (P6.9):** Reviewer standing, deadlines, restoration, and retaliation protection.
+- **Enforcement (P6.9, P6.9.1):** Reviewer standing, deadlines, restoration, retaliation protection, and peer-certified compulsion.
 - **Failure continuity (P6.5.1):** Protection while independent authority transitions.
+- **Definitional clarity (P6.9.2):** Deadline calculation that cannot be gamed through holiday or jurisdiction ambiguity.
 
-The deeper property emerging is continuity of independent review under hostile conditions: the reviewer must be able to challenge interference, survive the disappearance of the person responsible for hearing that challenge, and obtain restoration without asking the institution under review for permission.
+The deeper property emerging is continuity of independent review under hostile conditions: the reviewer must be able to challenge interference, survive the disappearance of the person responsible for hearing that challenge, obtain restoration without asking the institution under review for permission, and compel that restoration through peer pressure rather than external authority.
 
-Design constraint preserved: no second independent party or additional enforcement body is introduced. Additional authority should only be introduced if testing demonstrates the existing structure cannot resist capture.
+Design constraint preserved: no second independent party or additional enforcement body is introduced as a standing institution. The succession pool is used opportunistically for reconsideration and certification, which keeps the architecture minimal while making P6.6's rotation requirements load-bearing.
 
 ---
 
@@ -139,10 +160,12 @@ Design constraint preserved: no second independent party or additional enforceme
 2. **T1 cross-reference (P6.8)** anchors the forced-exit reference to the operationally defined exit-event adapter rather than a floating term.
 3. **Challenge right (P6.9)** gives the reviewer standing mid-review rather than retrospective audit-trail remedies only. The retaliation presumption flips the burden of proof.
 4. **Asymmetry preservation:** the challenge right is granted to the reviewer only, preventing the institution from weaponizing the mechanism to stall a review it dislikes.
-5. **No new enforcement body:** all patches route through the existing independent party, avoiding enforcer recursion.
+5. **No new enforcement body:** all patches route through the existing independent party or its succession pool, avoiding enforcer recursion.
 6. **Succession continuity (P6.5.1)** closes the gap identified in revision 1: P6.9's deadlines pause during valid succession, elapsed time is credited, and the institution may not benefit from the independent party's unavailability. The successor inherits the complete record.
-7. **Open questions** (sufficiency-challenge path, compelled restoration, business-day definition) are documented but not resolved in this revision.
+7. **Compelled restoration (P6.9.1)** addresses the binding-but-not-enforceable gap: peer certification from the succession pool suspends institution rights the institution cannot unilaterally restore, creating operational cost for non-compliance without external adjudication.
+8. **Business day definition (P6.9.2)** removes the deadline-gaming vector identified in review.
+9. **Open questions** are documented with resolution status. None block canonical merge assessment, but items 1–3 residual questions should be tracked.
 
 ---
 
-*End of integrated P6 amendment, revision 2, December 26, 2026.*
+*End of integrated P6 amendment, revision 3, December 26, 2026.*
