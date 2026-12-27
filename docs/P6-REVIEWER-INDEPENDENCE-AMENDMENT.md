@@ -1,7 +1,8 @@
 # P6 — Reviewer Independence
 ## Status: Proposed amendment. Not merged into canonical specification.
-## Integrated revision — December 26, 2026
-## Incorporates: P6.2.1 (Sufficiency Determination), revised P6.8 (T1 cross-reference), P6.9 (Challenge Right)
+## Integrated revision 2 — December 26, 2026
+## Incorporates: P6.2.1 (Sufficiency Determination), revised P6.8 (T1 cross-reference), P6.9 (Challenge Right), P6.5.1 (Succession Continuity During Open Challenge)
+## Review notes: incorporated from external review, December 26, 2026
 
 ---
 
@@ -43,6 +44,24 @@ A previously established succession mechanism must identify an eligible replacem
 
 Pending valid succession, existing reviewer protections and open-case funding remain in force. The institution may not use the vacancy or succession process to suspend, obstruct, or alter an open review.
 
+### P6.5.1 — Succession Continuity During an Open Challenge
+
+Where an independent party becomes unavailable, compromised, or subject to replacement while a reviewer challenge under P6.9 is pending, the succession mechanism under P6.5 must activate.
+
+The fifteen-business-day determination period under P6.9 is suspended during a valid succession process and resumes upon the successor independent party's formal assumption of authority. Time elapsed before suspension remains credited toward the original deadline.
+
+During succession:
+
+- The reviewer's appointment, funding, access to case materials, and authority remain unchanged.
+- The challenged institution may not benefit from the independent party's unavailability.
+- No pending challenge may be dismissed, withdrawn, or rendered invalid solely because of succession.
+- The successor must receive the complete challenge record and supporting evidence.
+- The successor must acknowledge transfer of responsibility in the audit trail.
+
+Succession must not restart the determination period or erase any prior procedural obligation.
+
+The succession process and its duration must be recorded as governance events in the tamper-evident audit trail.
+
 ## P6.6 — Rotation and Capture Resistance
 
 Independent-party authority must be subject to periodic review and documented conflict assessment.
@@ -61,6 +80,8 @@ The following must be independently verifiable:
 - Independent-party identity and eligibility.
 - Consent, refusal, and amendment records.
 - Open-case protection and succession events.
+- Challenge filings and determinations under P6.9.
+- Succession events under P6.5.1, including duration and transfer acknowledgments.
 
 Records must be retained in a tamper-evident audit trail.
 
@@ -86,15 +107,42 @@ The challenge right is reviewer-exclusive. The independent party may not file ch
 
 ---
 
+## Open Questions (non-normative, pending resolution)
+
+1. **P6.2.1 — Challenge to sufficiency determinations.** Can the independent party's sufficiency determination itself be challenged? Currently no mechanism exists for a reviewer to contest an adverse sufficiency finding.
+
+2. **P6.9 — Compelled restoration.** A binding determination is not necessarily an enforceable remedy. The implementing agreement needs a mechanism for compelling restoration without giving the institution control over enforcement.
+
+3. **P6.9 — Business day definition.** How are business days defined, including holidays and jurisdiction? Ambiguity here could be exploited to stretch or compress deadlines.
+
+---
+
+## Architectural Assessment (non-normative)
+
+P6 protection chain:
+
+- **Prevention (P6.1–P6.4):** Appointment, removal, funding, and independent-party autonomy.
+- **Continuity (P6.5–P6.6):** Succession and resistance to capture, including P6.5.1 for open-challenge continuity.
+- **Evidence (P6.7–P6.8):** Auditability and non-waiver, including T1.
+- **Enforcement (P6.9):** Reviewer standing, deadlines, restoration, and retaliation protection.
+- **Failure continuity (P6.5.1):** Protection while independent authority transitions.
+
+The deeper property emerging is continuity of independent review under hostile conditions: the reviewer must be able to challenge interference, survive the disappearance of the person responsible for hearing that challenge, and obtain restoration without asking the institution under review for permission.
+
+Design constraint preserved: no second independent party or additional enforcement body is introduced. Additional authority should only be introduced if testing demonstrates the existing structure cannot resist capture.
+
+---
+
 ## Design Notes (non-normative)
 
 1. **Sufficiency adjudication (P6.2.1)** closes the self-certification gap: the institution cannot declare its own funding adequate.
 2. **T1 cross-reference (P6.8)** anchors the forced-exit reference to the operationally defined exit-event adapter rather than a floating term.
 3. **Challenge right (P6.9)** gives the reviewer standing mid-review rather than retrospective audit-trail remedies only. The retaliation presumption flips the burden of proof.
 4. **Asymmetry preservation:** the challenge right is granted to the reviewer only, preventing the institution from weaponizing the mechanism to stall a review it dislikes.
-5. **No new enforcement body:** all three patches route through the existing independent party, avoiding enforcer recursion. Consequence: P6.9's deadlines bind only while the independent party is functional — P6.5's succession mechanism is the dependency that must hold.
-6. **Open dependency:** if the independent party is mid-succession under P6.5, P6.9's fifteen-day clock should pause during valid succession rather than create an exploitable gap. Not yet drafted as normative text.
+5. **No new enforcement body:** all patches route through the existing independent party, avoiding enforcer recursion.
+6. **Succession continuity (P6.5.1)** closes the gap identified in revision 1: P6.9's deadlines pause during valid succession, elapsed time is credited, and the institution may not benefit from the independent party's unavailability. The successor inherits the complete record.
+7. **Open questions** (sufficiency-challenge path, compelled restoration, business-day definition) are documented but not resolved in this revision.
 
 ---
 
-*End of integrated P6 amendment, December 26, 2026.*
+*End of integrated P6 amendment, revision 2, December 26, 2026.*
