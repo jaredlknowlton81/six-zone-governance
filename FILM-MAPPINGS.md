@@ -5,6 +5,7 @@ Updated: December 20, 2026 (Sanctuary entry).
 Updated: December 21, 2026 (The Exit Cost Test entry).
 Updated: December 22, 2026 (Cinematic Boundary Stress Tests — Crawl-Walk-Run crosswalk).
 Updated: December 27, 2026 (Cinematic Boundary Stress Tests section completed — Zone B and Zone A entries restored in full).
+Updated: December 27, 2026 (Rewarding and The Cycle of Love entries added).
 
 These films are not decoration. Each one stages a specific failure mode of consent architecture — a system that claims legitimacy while making the conditions of consent impossible to contest, exercise, or remedy. They map onto the three-tier model: Outer Frame (Zone 7), Constitutional Ring (Zone 1, Zone 6), Operational Body (Zones 2–5), and Enforcement Grammar (T1–T9).
 
@@ -26,6 +27,8 @@ These films are not decoration. Each one stages a specific failure mode of conse
 | Contractual obligation mistaken for meaningful consent | *Break Clause* (2024), *The Surprise* (2021) | Exit right on paper, structurally denied |
 | Witness mistaken for understanding | *Klara and the Sun* (2021) | T-C6 Witness Failure — devotion without independent review |
 | Mythology mistaken for architecture | *Sanctuary* (2026) | Forgotten technology re-sacralized; protective authority becomes interpretive monopoly |
+| Care infrastructure failing from inside | *Rewarding* (2026) | Dependence as duty — T1 fails in the care direction |
+| No infrastructure, unilateral exit | *The Cycle of Love* (2025) | Zone 7 as kindness, not architecture — exit built by the person, not granted by the system |
 
 ## Case-by-Case Mappings
 
@@ -114,6 +117,34 @@ The imagery stages institutional control, bureaucratic freedom, and the gap betw
 Assessment: an original conceptual scene, possibly AI-generated, built around a proposed dystopian screenplay. Thematic neighbors include *The Truman Show* (1998), *The Island* (2005), and *The Giver* (2014), but no derivation from any of them can be established.
 
 The distinction that matters for the registry: this is a specification for a film scene, not documentation of an existing movie. It belongs in the "What Has Not Been Made" column — the version where exit cost is the entire subject, not a subplot.
+
+### Rewarding (2026) — Dependence as Duty
+
+Six-part Northern Irish sitcom, BBC Northern Ireland and Wonder Project, created by Matthew McDevitt (who worked in social care himself). Six half-hour episodes, November 13 through December 18, 2026, on BBC iPlayer; US debut on Wonder Project. Disabled and neurodivergent actors hold key resident roles, drawn from lived experience.
+
+Francis (Vittorio Angelone) is the pragmatic veteran, Sinead (Hannah McClean) the idealistic newcomer, both support workers at Beacon Fold, a domiciliary care facility in Mid Ulster facing closure and special measures. The residents — Martina, Cal, Joe — are the easy part. The real adversary is the bureaucracy, the under-resourcing, the inspections, and the colleagues' coping strategies.
+
+**AI Role mapping:** Beacon Fold is the load-bearing relay. Francis and Sinead cannot leave because the clients depend on them, and the system is failing through resource scarcity and inspection regimes, not through malice. That is T7 correlated infrastructure failure staged as a staffing crisis.
+
+**Zone mappings:** Zone 2 (local sovereignty — the carers' daily decisions are theirs), Zone 5 (consent — the clients' care plans are authorized without genuine contest from the residents), Zone 6 (escalation — every crisis routes through Nicola's inspection regime), and T1 (the Meaningful-Exit Test — can they leave when the infrastructure sustaining the clients is the thing failing?).
+
+**The Walk lesson in the care direction:** the Meaningful-Exit Test fails in reverse. In Watney's case the question is whether he can leave the system. In Rewarding the question is whether the carers *should* — because exercising exit means abandoning the people the system exists to protect. Sinead's idealism is the scaffold compensating for missing relational infrastructure, exactly like Klara, except she is human and can contest. Francis is the witness with zero independence from the system he critiques from inside.
+
+**What Rewarding adds that no other film in the set has:** the failure mode where the right to leave is not denied by the system but by the moral weight of the dependency itself. The container does not block the door — the care does.
+
+### The Cycle of Love (2025) — Zone 7 as Kindness
+
+Documentary by Orlando von Einsiedel. Premiered at Telluride, August 29, 2025. Limited US release August 28, 2026. Two Critics Choice Documentary nominations including Best Director. Streaming on Wonder Project. Docudrama — reenactments with actors Chirag Lobo (young PK) and Mina Dale (young Lotta) fill gaps where no archive footage existed.
+
+PK Mahanandia, a Delhi street artist from a Dalit family, met Swedish tourist Lotta von Schedvin in 1975 for a ten-minute portrait session. In 1977 he cycled roughly six thousand miles across India, Pakistan, Afghanistan, Iran, and Turkey to find her in Borås, Sweden — 123 days, eighty dollars sewn into his waistband. They have been together since.
+
+**This film does not fit the failure gradient.** PK had no system. The caste system denied him self-worth; his exit was not a right granted by any framework — it was unilateral, at six thousand miles of personal cost, with no remedy loop and no Zone 7. But the strangers along the route functioned as emergent distributed accountability. Every hug, every meal, every campfire conversation was a witness channel that did not exist in India. That is Zone 7 as kindness rather than architecture.
+
+**Zone mappings:** Zone 1 in negative (no kernel existed to constrain him — his only non-negotiable was internal: the belief that Lotta was his destiny), T1 in pure form (the exit was exercised at maximum personal cost with zero institutional support), T9 in emergent form (the strangers were independent witnesses who could not be captured by any system because no system coordinated them).
+
+**What The Cycle of Love adds:** the positive case for exit that no other film stages. Every cautionary tale in this file shows what happens when a system makes leaving impossible or catastrophic. This one shows a person leaving a system that had already made staying impossible — and the infrastructure of the exit being built entirely by strangers' kindness. It is the LIOS positive case at the individual scale: lateral transfer, no coordinating authority, evidence beating credentials.
+
+**The mesh with Rewarding:** Rewarding shows care infrastructure existing but failing from inside. The Cycle of Love shows no infrastructure existing and the person building the exit himself. The six-zone kernel sits between them — trying to make the first survivable and the second unnecessary.
 
 ## LIOS v0.1 (2026) — The Learning Loop as Film Architecture
 
@@ -211,21 +242,5 @@ The infographic's sharper contribution is the **failure-mode gradient**. Zone C 
 - Can the Crawl-Walk-Run sequence be instrumented as a maturity gate inside the T1 exit event schema — i.e., does `meaningful_exit_pass` evaluate differently depending on which developmental layer the exiting agent occupies?
 - Does Zone A's amplification pattern (new conceptual capability the framework could not represent) map onto the Zevin-style respawn mechanic — forced re-litigation of original intent — or is amplification precisely what respawn is designed to prevent?
 - The infographic's "epistemic amplifier" role for Zone A has no component mapping in SPEC.md Section 5. Is that a gap, or is amplification intentionally un-mapped because it cannot be componentized?
-
-## What None of These Films Have
-
-Zone 7. Every one stages the exit or its absence, but none builds the accountability ring around what the exit costs the people left behind. That is the gap the architecture fills.
-
-## What Has Not Been Made
-
-The version where the exit right is the design principle from frame one — where the whole story is built to test whether the no is real. The pattern doc (*right-to-leave*) is essentially a screenplay treatment waiting for a director.
-
-*The Exit Cost Test* infographic is the closest existing artifact to that unmade film: a scene specification whose entire subject is the gap between formal permission to leave and the capacity to actually leave. It is not cinema. It is the premise, staged.
-
-## Open Questions
-
-- Does any filmmaker treat exit rights as an explicit design principle rather than a plot device?
-- Can a film sustain dramatic tension when all three rights (refuse, stop, leave) are genuinely available to every character?
-- Is the absence of Zone 7 in cinema itself evidence of something about how stories — and institutions — prefer sacrifice to accountability?
-- Klara poses the inverse: what happens when the witness is always present but never reviewable — is continuous observation without contestability a form of soft capture?
-- Aletheia sharpens it: if the witness is offline by design, is the failure mode the isolation or the absence of any path back to shared review?
+- Does Rewarding's care-direction T1 failure (exit blocked by moral weight of dependency rather than system design) require a distinct failure-mode class, or does it collapse into Zone B dependence with a human vector?
+- Can The Cycle of Love's emergent witness channels (strangers as uncoordinated Zone 7) be instrumented, or does witness independence by definition require structural separation from the system being witnessed?
