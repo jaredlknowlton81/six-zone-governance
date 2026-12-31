@@ -6,6 +6,8 @@ A governance architecture for multi-agent systems where authority stays local, e
 
 This repository has evolved from a six-zone spec into a three-tier constitutional architecture. The distinction that matters: the machinery of governance versus the conditions that make participation in that machinery legitimate.
 
+Wall-E (2008) is the newest comparative case — a constitutional failure study where an agent has a directive but no exit, and a population has governance but no meaningful right to leave. See [FILM-MAPPINGS.md](FILM-MAPPINGS.md).
+
 ## The Constitutional Architecture
 
 ### Outer Frame · Constitutional
@@ -48,7 +50,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 | File | Role |
 |------|------|
 | [ETHICS.md](ETHICS.md) | **Principle layer** — three invariants (exit sovereignty, decision provenance, structural observability) plus derivation rule, mirrored verbatim from the private pi-brain vault. Public face of the constitution. |
-| [GOVERNANCE-ARCHITECTURE.md](GOVERNANCE-ARCHITECTURE.md) | **Consolidated textual specification** matching the Dec 17 visual architecture diagram. Primary readable overview. |
+| [GOVERNANCE-ARCHITECTURE.md](GOVERNANCE-ARCHITECTURE.md) | Consolidated textual specification matching the Dec 17 visual architecture diagram. Primary readable overview. |
 | [THREE-INVARIANTS.md](THREE-INVARIANTS.md) | Canonical short form of the three non-negotiable principles. |
 | [ZONE-7-EXIT-REMEDY-PATHWAY.md](ZONE-7-EXIT-REMEDY-PATHWAY.md) | Integrated Zone 7 + Meaningful Exit visual: invariants, five-pillar test, seven-step closure, escalation chain. |
 | [T10-T12-OPERATIONAL.md](T10-T12-OPERATIONAL.md) | Operational definitions for Zone 8 triggers T10–T12. |
@@ -58,7 +60,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 | [DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md](DEVELOPMENTAL-ARCHITECTURE-CRAWL-WALK-RUN.md) | Proposed developmental sequencing: Crawl (individual integrity) → Walk (relational integrity) → Run (institutional integrity). Gates Run activation on demonstrated lower-layer capabilities. Pending audit. |
 | [SPEC.md](SPEC.md) | Original six-zone spec. Locked baseline December 12, 2026. |
 | [AMENDMENT-PROTOCOL.md](AMENDMENT-PROTOCOL.md) | How the constitutional layer evolves without eating itself. Independent review, participant standing, anti-retaliation, constitutional failure trigger. |
-| [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause. Includes LIOS v0.1 five-film corpus mapping (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) — the architecture of staying, complementing right-to-leave. |
+| [FILM-MAPPINGS.md](FILM-MAPPINGS.md) | Comparative film cases stress-testing each layer: Andor, Arrival, Her, The Matrix, Ex Machina, I'm Your Man, The Surprise, Break Clause, Wall-E. Includes LIOS v0.1 five-film corpus mapping (Inventing Tomorrow, Re-Learning Hope, Challenge for Change, For Tomorrow, Intentional Community) — the architecture of staying, complementing right-to-leave. |
 | [ELYSIAN.md](ELYSIAN.md) | Elysian three-zone human development model (Zone C infrastructure-carries-load → Zone B shared → Zone A agency-generates-infrastructure), central principle that the system becomes progressively less necessary, AI companion progression, foundation-of-growth pathway. Cross-references fracture test and audit files. |
 | [ELYSIAN-FRACTURE-T1-AMENDMENT.md](ELYSIAN-FRACTURE-T1-AMENDMENT.md) | Fracture test procedure for Elysian Zone C: Illich fourth criterion as structured ledger entry, resource-exhaustion field. |
 | [MOVEMENT-LOG-ELYSIAN-EXTENSION.md](MOVEMENT-LOG-ELYSIAN-EXTENSION.md) | Movement Log Elysian audit extension: structured zone scores, fracture outcomes, care-check results. |
@@ -77,7 +79,7 @@ Supporting material: **[ZONE-7-VISUAL-RENDERING.md](ZONE-7-VISUAL-RENDERING.md)*
 
 ## Status
 
-Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. **ETHICS.md mirrored from private pi-brain vault December 19, 2026** — first cross-repo link between the constitutional kernel and the vault's operational layer; the vault's GOVERNANCE.md and ADOPTION.md remain private. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation. CI now enforces YAML validity for the baseline snapshot index and checks markdown links on every push.
+Spec and architecture documentation. No implementation. Locked baselines: December 12–13, 2026. Elysian and LIOS extensions added December 15, 2026. Consolidated architecture overview and Zone 8 proposal added December 17, 2026. Zone 7 Exit & Remedy Pathway integrated visual added December 18, 2026. Baron Fig journal decision tree (Q1 operational testing) added December 18, 2026. **ETHICS.md mirrored from private pi-brain vault December 19, 2026** — first cross-repo link between the constitutional kernel and the vault's operational layer; the vault's GOVERNANCE.md and ADOPTION.md remain private. Distinguishes confirmed facts from project claims. Developmental architecture proposal (Crawl → Walk → Run) is pending repository audit and developmental validation. CI now enforces YAML validity for the baseline snapshot index and checks markdown links on every push. Wall-E constitutional failure case referenced December 30, 2026; full entry pending Pi-side append to FILM-MAPPINGS.md.
 
 Related repository: [right-to-leave](https://github.com/jaredlknowlton81/right-to-leave) — the three-rights pattern (refuse, stop, leave) that Zone 1 constitutionalizes.
 
